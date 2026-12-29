@@ -52,3 +52,8 @@
 - Added the raw landscape measurement export from the owner's physical Samsung Galaxy S23 Ultra (Pachat message 452) and a review summary.
 - Added the response transcript for messages 452–453 and recorded the owner's request to upload the new reports.
 - Preserved a discrepancy between the message prose and raw JSON metrics for owner review; retained PENDING REVIEW and did not start P1.
+
+## 2026-12-29 — Measurement scope clarification
+
+- Added Instinct's message 457 clarification that `test.summary` and `live` cover different time windows, not conflicting measurements.
+- Updated the S23 Ultra review summary to label both values and use the post-warmup `test.summary` as the performance reference.

@@ -65,3 +65,8 @@ QA protocol v1.1 (Pachat message 415) is now authoritative for the current revie
 - Instinct supplied a real, non-emulated Samsung Galaxy S23 Ultra landscape measurement in Pachat message 452; the raw JSON and review summary are archived under `SANAA-002/real-device/2026-12-29-landscape/`.
 - The raw export reports `measurementValid = true` and no warnings. Its numeric fields record 77.35 average FPS, 12.4 ms p50, p95 19.3 ms, and 3,680.7 average draw calls; the message prose reports 81.0 FPS and 3,686 calls. The discrepancy is preserved and flagged for owner review.
 - The run was not fullscreen (`fullscreen = false`). This real-device evidence is kept separate from Chromium/headless emulation. P0 remains **PENDING REVIEW** and player-system P1 remains frozen pending explicit owner approval.
+
+## Measurement scope clarification — 2026-12-29
+
+- Instinct clarified in Pachat message 457 that the apparent metric discrepancy is not a conflict: `test.summary` is the post-warmup measurement window (80.96 FPS, 3,686.5 average draw calls), while `live` includes the warmup session (77.35 FPS, 3,680.7 average draw calls).
+- The review summary now records both blocks with explicit scope labels and treats `test.summary` as the performance reference. P0 remains **PENDING REVIEW** and P1 remains frozen.
