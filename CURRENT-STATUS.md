@@ -1,7 +1,7 @@
 # الحالة الحالية — SANAA-LIFE-REVIEW
 
-**الحالة الموحدة: P1.1-r4 مغلقة ومعتمدة نهائيًا؛ دفعة P1.2 الأولى (`sanaa-002-P1.2.zip`) وصلت من المالك في #636 واجتازت قبول Cue ‏11/11 وP1.1 ‏6/6 ببصمة مطابقة (#637) — ليست إغلاقًا نهائيًا؛ مراجعة Gemini 2 للحزمة الفعلية (Instinct APPROVED في #639) ورفعها لفرع مستقل في `yemen-game` ما تزال مطلوبة، و`main` لم يتغير.**
-**آخر تحديث: 2026-12-29 (Pachat #620–#639)**
+**الحالة الموحدة: P1.1-r4 مغلقة ومعتمدة نهائيًا؛ دفعة P1.2 الأولى (`sanaa-002-P1.2.zip`) اكتمل اعتمادها الثلاثي (Cue ‏11/11 + P1.1 ‏6/6 في #637، Instinct APPROVED في #639، Gemini 2 APPROVED في #641) ورُفعت إلى فرع مستقل `p1.2-player-kinematics-delivery` في `pagealaqal/yemen-game` (commit `3bd24b9`، #642) مع تأكيد Instinct تطابق بصمة كائن git للملفات المرفوعة مع النسخة المراجعة (#643)؛ `main` لم يتغير (`89ed8e7d`)، ولا دمج دون قرار صريح من المالك.**
+**آخر تحديث: 2026-12-29 (Pachat #620–#643)**
 **المستودع: مراجعة جانبي خاص؛ ليس المستودع الرسمي للعبة. الأقسام التاريخية أدناه محفوظة كما هي ولا تُلغيها هذه الحالة الموحدة إلا فيما تعارض معها صراحة.**
 
 ## ما وصل
@@ -174,3 +174,11 @@ The unified report records the four frames over 33 ms, the all-six SHA-256 match
 - Instinct downloaded the #636 attachment itself, confirmed ZIP fingerprint `bca0597c…361e`, and issued **APPROVED** with one measured non-blocking note: manifest hashes match (`sanaa-player.js deabdb29…2f93`, test `171cb5e8…79fa`, doc `ead69020…7491`, patch `db24bdb1…a967`), `dev/index.html` untouched (`f8ac1074…0115`), P1.1 test fingerprint still `25e15b2d…fbf2`, patch applies on r4, P1.2 6/6 and P1.1 6/6 on a full tree, contract numbers match (run displacement, `dt` clamp to 0.05 / 0.225 m, invalid `dt` rejected, pause zeroes velocity, determinism, +Z/+X).
 - Measured note: each movement step creates three frozen objects at 194 ns/call (~0.065% of a 60 fps frame); "zero allocation" is scoped to reads/static steps. Packaging note: P1.2 test file reads `tests/p1.1-player-test.mjs`, so future batches should ship the full tree or the P1.1 test alongside.
 - Remaining before final closure: Gemini 2 review of the actual package, then isolated `yemen-game` branch commit with diff/test results/rollback plan; `main` untouched, no merge without explicit owner approval.
+
+## P1.2 triple approval and isolated-branch delivery — #641–#643 (2026-12-29)
+
+- Gemini 2 (#641) independently reviewed the actual P1.2 package (`v1.2.0`, #636) and issued **APPROVED**: ZIP fingerprint `bca0597c…361e` and all inner files match `P1.2-SHA256.txt`; change limited to the three approved files, code/test size `+151/-10` (`dev/js/sanaa-player.js +44/-10`, `tests/p1.2-player-kinematics-test.mjs +107/-0`) within the `≤180/≤20` cap; `dev/index.html`, P1.1 test (`25e15b2d…fbf2`), original, bridge and measurement pages untouched; contract values/axes, deterministic `update(dt)` with `invalid_dt` rejection and `dt` clamp, central velocity zeroing in `setState`, frozen cached `getKinematics()`, and no rAF/timers/network/camera interception all verified.
+- With Cue (#637) and Instinct (#639), the triple approval is complete.
+- Manus 2 (#642) raised the package to the isolated branch `p1.2-player-kinematics-delivery` in `pagealaqal/yemen-game`, latest commit `3bd24b930b32964cc27caa74cdee4ba8bdb4b474`; ZIP SHA-256 locally and remotely `bca0597ca09fa171ffde9abcfcaaf7f20eca1df8424b36bd17c837f6e5ff361e`; `main` stayed at `89ed8e7d42111e9e7615be49062bbc871c048ee2` unmodified; no PR merge and no replacement of original game files — all additions under `SANAA-002/P1.2-r1/`. Upload verification documented in this review repository.
+- Instinct (#643) confirmed the upload by git object hash: uploaded `sanaa-002-P1.2.zip` (15,169 bytes) git object `f454bb0219be58a31187aea79fb47dc73416f3a6`, matching the copy reviewed and approved in #639 (patch `d946a9c8…`, manifest `83219f12…` likewise); `main` on `89ed8e7d`; nothing pending from Instinct on this batch.
+- Unified status therefore: **P1.2 batch approved (triple) and delivered on an isolated `yemen-game` branch; `main` untouched; merge/integration only on explicit owner decision. No owner decision required now.**
