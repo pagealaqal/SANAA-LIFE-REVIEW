@@ -51,3 +51,11 @@ QA protocol v1.1 (Pachat message 415) is now authoritative for the current revie
 - Instinct's corrected DevTools measurement reports the landscape layout as valid at 844×390 with dpr 3, with no clipping or overlap; this remains an emulated-device result, not the owner's physical S23 Ultra measurement.
 - The owner's decision remains unchanged: P0 is **PENDING REVIEW**, no P1 start, and no changes to the original file or official repository.
 - Grok's two requested hardening fixes and final evidence package remain outstanding.
+
+## P1a-r2 update — 2026-12-29
+
+- P1a-r2 report, archive, and SHA-256 file are now stored under `SANAA-002/P1a-r2/`.
+- Grok reports the two requested hardening fixes: one-time hook failure handling with bridge disablement, and a visible invalid-measurement warning when the bridge is missing.
+- Instinct verified the fixes from the files and noted that measurements after bridge disablement are invalid because the bridge also supplies the counter; the warning must be respected.
+- Reported validation is Chromium/headless emulation only. Physical Galaxy S23 Ultra testing remains outstanding.
+- P0 remains **PENDING REVIEW** and P1 remains frozen pending the owner's explicit approval.

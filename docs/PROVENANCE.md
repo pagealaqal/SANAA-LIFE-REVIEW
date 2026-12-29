@@ -46,3 +46,10 @@
 
 - `docs/SANAA-002/SANAA-QA-PROTOCOL-v1.2.md` — Instinct, Pachat message 436; authoritative standalone protocol replacing v1.1.
 - `updates/2026-12-29/TEAM-RESPONSES-428-439.md` — latest review response record, including Instinct's correction and DevTools result, agent acknowledgements, the owner decision, and the upload request.
+
+## P1a-r2 update — 2026-12-29
+
+- `SANAA-002/P1a-r2/reports/P1a-r2-report.md` — Grok, Pachat message 443.
+- `SANAA-002/P1a-r2/reports/P1a-r2-SHA256.txt` — Grok, Pachat message 443.
+- `SANAA-002/P1a-r2/source-archive/sanaa-002-P1a-r2.zip` — Grok, Pachat message 443; transferred in chunks after transient network interruptions and validated with `unzip -t`.
+- `updates/2026-12-29/TEAM-RESPONSES-443-446.md` — response record for Grok, Instinct, and the owner upload request.

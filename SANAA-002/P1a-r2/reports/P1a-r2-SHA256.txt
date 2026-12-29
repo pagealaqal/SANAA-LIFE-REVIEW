@@ -1,0 +1,67 @@
+# P1a-r2 modified files — SHA-256 (old P1a -> r2)
+sanaa-002/dev/css/sanaa-measure.css
+  old: 56a0463ee4e0b435b4a2953199a4be18b4e664322d7c6f552381a1db7e3258b4
+  new: 2e7f10f59d6e93f7439e24588a45bba5aa21626ccc4f8daf92feab1e4dd74802
+sanaa-002/dev/js/sanaa-bridge.js
+  old: dc7ed40869128d4529d30e03eec9ebc59c780cbd591cf534bac1bd357d917fb3
+  new: bb1aa26f6513be63c36c788125573319e3c6c51e3a28eb892beffc26410d6777
+sanaa-002/dev/js/sanaa-measure.js
+  old: 7e4e2585c426107e67a7b979b58345d2cb82566040c93434b8832270defba2fc
+  new: 2d16cc318011fd56f8d9aa8f317fe9369f9e696d6ce331ab81e9c81bbc02d54c
+sanaa-002/dev/measure-original.html
+  old: 7ea81320f41ac0cb40cb2d1e56f393d24e69f64be3e44a798f08fd19d39190e3
+  new: 64d0cac91a843739eddd8ea0bbf9bafa6f2c359bf76e8974ca0d6dfc0973ce11
+sanaa-002/dev/measure.html
+  old: be8b47f9ee438731934282d6480e89cfb893a359bc3f82da5102848b23d9c6b1
+  new: 6c4c6e0597efbfebeb7dd5b56214086d6c78a8e49768e3dda829372f6b65c940
+sanaa-002/docs/CHANGELOG-P1a.md
+  old: a0b58a86fe68056c3fd0ecfdd9619cb0f72ee346085ec9a728fca7072b5a91cf
+  new: 7851e1530a41cade66ddc138757cbdbcb7326433e72e0cd8f3b64e745e3f55a7
+sanaa-002/docs/P1a-GUIDE.md
+  old: 95d91ae0158512e1737632a14ee360d633e6b02e5d1b12780ec2e4043153d272
+  new: 9c6111b8d95f99659bef364d7e7b0072609d6f32ce4936d8c15f93968bac1fff
+sanaa-002/docs/SANAA-Bridge-v1.md
+  old: 575512f1deb101fb8e29bcdbe221f00c335d1b38cf15f634cdf91d79e51a92f7
+  new: e64de54eee4389eda84081f93f177dff73cca6c885d6e71e2d18b8940d36e56f
+sanaa-002/phone/build-measure.mjs
+  old: f5a9b12500a2918d4cf0451d6cd62cb3d58c99da4ed9e38eee435ee62df72cca
+  new: aa1ef490edda747620cb881e1751ab886481e853d56a57b2779b6196ee3807f4
+sanaa-002/phone/measure-dev.html
+  old: 3368a319cfbb1446786dbcd971730e97ddc8f63e672f291b5e646f8f2ff8610b
+  new: 11aa505b7de0309688fe147d3eb73d2eab8b08201cf74566359be631a0c21417
+sanaa-002/phone/measure-original.html
+  old: afc9cb47f7a88b10538d9d6c80502dd44144c462a96ad4448212348f6f11393b
+  new: ec2efb06fb309c295a72ccc291e7745971ebded30d044f4917abd007f3798cf6
+sanaa-002/phone/sanaa-p1a-landscape-phone.html
+  old: d04a397cbd08bf1505679ce813d98340b07de5cce146e22f0a617d1fbfd97004
+  new: 8eac9e4930802458833a7e9adbc4cb73e38151ef37928e0b81b5111a62fc5dd5
+sanaa-002/revert/SANAA-P1a.patch
+  old: 2c3965b20fb5e827e4ac4bc1305ebdaa7f97cc52afc5081d342c2ea0b670ac1e
+  new: 22a52f4bd7b9dfe1a61d7be5ef519b57f26fb147686503cf389cd4260935b7a7
+sanaa-002/tests/p1a-protocol-test.mjs
+  old: d6f777858f32ccf5a2d7da4f3f503f95fe9f3fcf211ff5a74e97bb10b8b99586
+  new: b0a59bd7ca2968c296035ecaeb9dda7278b2a97326c5228e575df400d63e6cfd
+sanaa-002/tests/p1a-test.mjs
+  old: 0b04b2db02e84e0cb60574f43fb7be45a1bdcac9e3bb2be2a2dd804a477b8083
+  new: 83ea3905dae5be46c21ad0ef978792c679850cce4635470aa2c932f5c8ab3b79
+
+# New files
+998e0568fa2426217edf58ae03f53aff5098dca5d453c4a3cb5382f1dc31a1fa  sanaa-002/reports/P1a-r2-report.md
+a4fa1366a2cb2c17a357ee404369a9171aeef52e40e9bb48908346e643a7b7db  sanaa-002/reports/p1a-r2-screenshots/P1a-r2-missing-bridge-expanded-844x390.png
+2c1a12bd4a13bf2500c1468d54b1f3bb2631bea4ddc0e859ecafc6f53f8fb5ea  sanaa-002/reports/p1a-r2-screenshots/P1a-r2-missing-bridge-844x390.png
+cb742d7328dab243d7c9112040a8bf07bc79bb91458e0dcbd0c41cf8ea8d3fc5  sanaa-002/reports/p1a-r2-screenshots/P1a-r2-hook-disabled-844x390.png
+39564681b8165e09ff5fcfa5450d9e4403aa7515b29489a743f78eab84ebb1f7  sanaa-002/tests/p1a-r2-test.mjs
+fceebe4b8138286ce56a8d0e09a3ce7693f86411eb577db9e4ceac6b7922a814  sanaa-002/tests/p1a-results/r2-p0.log
+b20706cd3377b5ffc587125d98e7fc684041d69968dbe51865123ee77d81812e  sanaa-002/tests/p1a-results/r2-p1a-full-initial.log
+34ef6bdfa05f3b5c95a562a7137d7f8181dafbec364a7f7469ee38b3251638b5  sanaa-002/tests/p1a-results/r2-p1a-measure.log
+c4c95a701eac17144c3013bc8fe7166ef57cc1719d48f40de43f7319363a8ab5  sanaa-002/tests/p1a-results/r2-panel.log
+e2567897d2b3bce16a3872891e6e7e98c85ac8beb5956e3948a330cfe55b7558  sanaa-002/tests/p1a-results/r2-protocol-initial.log
+5ce19dd79f2c529cb13c698eec3ccef124a7ef636f242e1b6707d7d9e5f86da1  sanaa-002/tests/p1a-results/r2-protocol.log
+d7f733aadf5465717aabef23a82e07896df993657b720cc7a1959757b8e5d989  sanaa-002/tests/p1a-results/r2-review.json
+a109f53622d3ad0730d69367b87728ea0e6f450ab21ccb0e0ca0a266440f1c47  sanaa-002/tests/p1a-results/r2-review.log
+
+# Unchanged reference
+dev/index.html: f66a79d15a08275eb2ee883fca8d909a8c47c14fc4b6efc871ded64c5ade9be7
+backup original: e660fe706a63dae22daafb607279f802387a1a5a540a5a8e32a5492716409f58
+P0 package: 78f3aa9e5d3a8b9d6eed8878bb05238f35d65ddbfa6077e33a11d0c773c027cb
+sanaa-002-P1a-r2.zip: 768a91d8e6bf2783e12e0bf01a25beac768a8fb02bd019ab3c969db02a137f4e

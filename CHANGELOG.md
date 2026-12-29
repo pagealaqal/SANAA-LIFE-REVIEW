@@ -39,3 +39,10 @@
 - Replaced the active standalone QA protocol v1.1 with v1.2 from Instinct (Pachat message 436).
 - Added the latest review response record for messages 428–439, including the corrected measurement claim, owner decision, agent acknowledgements, and upload request.
 - Recorded the DevTools-based landscape result as emulated-device evidence only; the physical S23 Ultra check remains outstanding.
+
+## 2026-12-29 — P1a-r2 delivery
+
+- Added P1a-r2 report, source archive, and SHA-256 manifest from Grok (Pachat message 443).
+- Added Instinct's file-level verification and Grok's documentation follow-up (messages 444–445).
+- Added the response record for messages 443–446 and preserved the owner's upload request.
+- Kept P0 PENDING REVIEW and did not start player-system P1.

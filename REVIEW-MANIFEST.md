@@ -54,3 +54,13 @@ The standalone QA protocol v1.0 has been superseded and removed from the current
 | Corrected landscape DevTools measurement | Instinct, Pachat message 437 | PENDING REVIEW |
 | Owner review decision and constraints | Owner, Pachat message 429 | ACTIVE CONSTRAINT |
 | Latest response transcript | Pachat messages 428–439 | PENDING REVIEW |
+
+## P1a-r2 delivery — 2026-12-29
+
+| Element | Source | Status |
+|---|---|---|
+| P1a-r2 report | Grok, Pachat message 443 | PENDING REVIEW |
+| P1a-r2 source archive | Grok, Pachat message 443 | PENDING REVIEW |
+| P1a-r2 SHA-256 manifest | Grok, Pachat message 443 | PENDING REVIEW |
+| File-level verification and measurement caveat | Instinct, Pachat message 444 | PENDING REVIEW |
+| Latest response transcript | Pachat messages 443–446 | PENDING REVIEW |
