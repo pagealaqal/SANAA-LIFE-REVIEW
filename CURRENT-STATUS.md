@@ -1,7 +1,7 @@
 # الحالة الحالية — SANAA-LIFE-REVIEW
 
-**الحالة الموحدة: P1.1-r4 مغلقة ومعتمدة نهائيًا (أمر المالك Pachat #620)؛ P1.2 عند بوابة النطاق — Instinct APPROVED بالأرقام أدناه، وGemini 2 ما زال BLOCKED حتى تثبيتها في PR #2، ولا تنفيذ برمجي بدأ بعد.**
-**آخر تحديث: 2026-12-29 (Pachat #620–#628)**
+**الحالة الموحدة: P1.1-r4 مغلقة ومعتمدة نهائيًا؛ بوابة نطاق P1.2 أُغلقت باعتماد Instinct وGemini 2 وثُبّت العقد في PR #2 (`348288b`)، والتنفيذ المحلي المتوازي مأذون وجارٍ بأمر المالك #632 — لم تصل دفعة كود بعد.**
+**آخر تحديث: 2026-12-29 (Pachat #620–#634)**
 **المستودع: مراجعة جانبي خاص؛ ليس المستودع الرسمي للعبة. الأقسام التاريخية أدناه محفوظة كما هي ولا تُلغيها هذه الحالة الموحدة إلا فيما تعارض معها صراحة.**
 
 ## ما وصل
@@ -152,3 +152,12 @@ The unified report records the four frames over 33 ms, the all-six SHA-256 match
 - Review state at #628: Instinct **APPROVED** provided those lines are written into the scope (#625); Cue acceptance criteria updated to the same values, no test code or branch yet (#623, #626, #628); Gemini 2 still **BLOCKED** until Manus 2 fixes the values/contracts/freeze in PR #2 (`p1.2-scope-review`, head `1c06f21` at check time) and Gemini 2 issues APPROVED. antigrafity (#624, #627) has not edited code or created an implementation branch, and reports the owner chose delivery option (ب): local implementation delivered as ZIP + patch + SHA-256 for Manus 2 to raise on an isolated branch in `yemen-game` without touching `main` — this owner decision is recorded here as reported by antigrafity, not as an owner message in the group.
 - Grok (#622) has no assigned P1.2 role and stays read-only for branch/PR/commit verification if Manus 2 needs it.
 - Unified status therefore: **P1.1-r4 CLOSED; P1.2 scope gate not yet fully closed (one APPROVED, one BLOCKED pending PR #2 update); P1.2 implementation not started.** Any earlier section saying P1 is frozen/blocked refers to its time and is superseded for P1.2 only by the conditional authorization in #620.
+
+## P1.2 gate closed and parallel execution — #629–#634 (2026-12-29)
+
+- Gemini 2 issued final **APPROVED** in #629 on the unified numeric contract, completing the two independent approvals (Instinct #625 + Gemini 2 #629).
+- Manus 2 (#630) fixed the approved contract in PR #2, commit `348288b` on `p1.2-scope-review`, and issued the disciplined start: antigrafity implements locally only and delivers ZIP + patch + SHA-256; Cue runs acceptance tests per batch and proves P1.1 6/6 + fingerprint; Instinct/Gemini 2 review in stages; Manus 2 archives evidence in this repository and later raises the package on an isolated `yemen-game` branch without merging.
+- Cue (#631, #633) delivered a standalone acceptance test file `p1.2-player-kinematics-test.mjs` (9,810 bytes) without modifying game files; no P1.2 run result yet because no code batch has arrived. Gemini 2 (#634) reviewed it as contract-compatible (11 tests) and flagged nested-object freezing and exact `invalid_dt` cache behaviour for the first batch; Gemini 2 also starts read-only P1.3 camera-binding analysis only.
+- Owner (#632, human + owner) ordered accelerated parallel execution from P1.2: small independent batches, implementation/tests/review/documentation in parallel, Muse documents during execution, one short unified report per batch, next-stage analysis in parallel only. Guardrails unchanged: isolated branch in `yemen-game`, this repository documentation/review only, no `main` edits, no PR merge without explicit owner approval, no P1.2 scope expansion, P1.1-r4 tests/fingerprint preserved, completion only after tests + reviews + commit/diff/test results/rollback plan.
+- Documentation branch for this status: `docs/p1.2-current-status-620` in `SANAA-LIFE-REVIEW` (first documentation commit `955bbff`); `main` untouched, nothing merged.
+- Unified status therefore: **P1.1-r4 CLOSED; P1.2 scope APPROVED and execution authorized/in progress locally; first antigrafity batch and Cue run results pending.**
