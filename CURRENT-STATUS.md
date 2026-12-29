@@ -133,3 +133,10 @@ The unified report records the four frames over 33 ms, the all-six SHA-256 match
 - The delivery is recorded at `updates/2026-12-29/P1.1-R4-FINAL-REVIEW.md`, including package hash `5232f481…7f0d`, `+249/-0` code/test scope, 6/6 Node tests, and the narrowed performance/allocation claim.
 - P1.2 is now eligible for its own reviewed, controlled start; no P1.2 implementation has been started by this archive update.
 - The official repository, original game files, and out-of-scope camera/rendering/collision/measurement files remain untouched.
+
+## P1.3-r2 final closure — 2026-12-30
+
+- P1.3 is **CLOSED as an isolated module** after four-agent review, exact-commit retesting, and merge of PR #2 into `p1.2-player-kinematics-delivery` at `8691a8b2d6cbec1e8f5f16fffcb78d9bfac2df4c`. PR #1 was marked merged as its `c8ead6c` commit is included in PR #2.
+- Recheck on uploaded `e8433c14c55b56d13764705d754695e9a6b7561c`: P1.3 13/13, P1.2 6/6, and P1.1-r4 6/6 PASS; `git diff --check` passed. Approved package SHA-256: `cabf43d97be58199736dd9e5e35cff21278d64a36c4009344f3696a38b07e2b9`.
+- Four-agent verdicts and raw evidence are recorded in `updates/2026-12-30/P1.3-R2-CLOSEOUT-E8433C1.md` and the linked Pachat archives. `main` remains `89ed8e7d42111e9e7615be49062bbc871c048ee2`.
+- Camera-to-player/game-page wiring remains deferred until the player-addition stage. P1.4a preparation continues separately in parallel; this closeout contains no P1.4 code changes.

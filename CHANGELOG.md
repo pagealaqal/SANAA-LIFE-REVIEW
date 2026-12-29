@@ -110,3 +110,9 @@
 - Recorded delivery commit `831d7a2d51a7b9ac9187daabaafe0d25b04affac`, package SHA-256 `5232f4810778f34c89d8dc3572a5ddcf5aef7a7167c17316641c4208b0747f0d`, `+249/-0` code/test scope, and the six passing Node tests.
 - Recorded final independent approvals from Cue (#580), Gemini 2 (#577), and Instinct (#578). P1.1 is now CLOSED in the review archive.
 - Preserved the boundary that P1.2 requires its own reviewed scope and evidence, and that the official repository and original game files remain untouched.
+
+## 2026-12-30 — P1.3-r2 final closeout
+- Added `updates/2026-12-30/P1.3-R2-CLOSEOUT-E8433C1.md` with upload, PR, four-agent review evidence, exact-commit test recheck, and final package SHA-256.
+- Recorded P1.3 13/13, P1.2 regression 6/6, and P1.1-r4 regression 6/6 passing; the approved archive matches all four remote source files.
+- PR #2 was merged into `p1.2-player-kinematics-delivery` at merge commit `8691a8b2d6cbec1e8f5f16fffcb78d9bfac2df4c`; `main` stayed at `89ed8e7d42111e9e7615be49062bbc871c048ee2`.
+- Closed P1.3 as an isolated module only. Camera/player integration remains deferred until the player-addition stage; P1.4a preparation continues in parallel.
