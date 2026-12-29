@@ -1,0 +1,112 @@
+{
+  "machine": {
+    "platform": "linux",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "kernel": "6.12.115+",
+    "arch": "x64",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "logicalCPUs": 8,
+    "totalMemoryGiB": 15.63,
+    "node": "v24.24.0",
+    "browser": "Google Chrome 157.0.8103.78",
+    "headless": true,
+    "rendering": "ANGLE/SwiftShader software WebGL",
+    "realDeviceTest": false,
+    "chromeFlags": [
+      "--no-sandbox",
+      "--headless=new",
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader",
+      "--enable-precise-memory-info",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--disable-extensions",
+      "--disable-background-networking",
+      "--remote-debugging-port=0",
+      "about:blank"
+    ]
+  },
+  "order": [
+    "dev",
+    "original"
+  ],
+  "dev": {
+    "bootMs": 3128.7,
+    "performance": {
+      "measuredFrames": 20,
+      "fps": 1.02,
+      "frameIntervalMs": {
+        "mean": 977.11,
+        "p50": 976.3,
+        "p95": 1538.9,
+        "p99": 1538.9
+      },
+      "renderCallbackMs": {
+        "mean": 685.52,
+        "p50": 920.2,
+        "p95": 1022.1
+      },
+      "intervalsOver50ms": 18,
+      "intervalsOver200ms": 18,
+      "lastFrameDrawElements": 3363,
+      "lastFrameTriangles": 1771880
+    },
+    "memory": {
+      "performanceMemoryMiB": {
+        "usedJSHeapSize": 4.44,
+        "totalJSHeapSize": 4.93,
+        "jsHeapSizeLimit": 4192
+      },
+      "cdpMiB": {
+        "JSHeapUsedSize": 3.99,
+        "JSHeapTotalSize": 4.44
+      },
+      "cdpDOM": {
+        "Documents": 1,
+        "Nodes": 595,
+        "JSEventListeners": 62
+      }
+    },
+    "logs": []
+  },
+  "original": {
+    "bootMs": 3013.4,
+    "performance": {
+      "measuredFrames": 20,
+      "fps": 1.03,
+      "frameIntervalMs": {
+        "mean": 974.26,
+        "p50": 1019.2,
+        "p95": 1472.1,
+        "p99": 1472.1
+      },
+      "renderCallbackMs": {
+        "mean": 713,
+        "p50": 966.5,
+        "p95": 1065.1
+      },
+      "intervalsOver50ms": 19,
+      "intervalsOver200ms": 18,
+      "lastFrameDrawElements": 3363,
+      "lastFrameTriangles": 1771880
+    },
+    "memory": {
+      "performanceMemoryMiB": {
+        "usedJSHeapSize": 4.24,
+        "totalJSHeapSize": 4.87,
+        "jsHeapSizeLimit": 4192
+      },
+      "cdpMiB": {
+        "JSHeapUsedSize": 3.82,
+        "JSHeapTotalSize": 4.44
+      },
+      "cdpDOM": {
+        "Documents": 1,
+        "Nodes": 592,
+        "JSEventListeners": 62
+      }
+    },
+    "logs": []
+  }
+}

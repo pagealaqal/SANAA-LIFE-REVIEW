@@ -1,0 +1,2323 @@
+{
+  "startedAt": "2026-12-29T13:10:55.885Z",
+  "viewport": {
+    "width": 800,
+    "height": 600,
+    "deviceScaleFactor": 1
+  },
+  "checks": [
+    {
+      "name": "backup SHA-256 matches original",
+      "pass": true
+    },
+    {
+      "name": "workspace original unchanged",
+      "pass": true
+    },
+    {
+      "name": "dev HTML differs only by tagged additive patch lines",
+      "pass": true
+    },
+    {
+      "name": "existing window.__SANAA_API source unchanged",
+      "pass": true
+    },
+    {
+      "name": "original has no SANAA bridge",
+      "pass": true
+    },
+    {
+      "name": "no-op hooks registered during visual comparison fired",
+      "pass": true,
+      "details": {
+        "update": 1,
+        "draw": 1,
+        "shadow": 1
+      }
+    },
+    {
+      "name": "initial getStats identical",
+      "pass": true
+    },
+    {
+      "name": "initial getAudit identical",
+      "pass": true
+    },
+    {
+      "name": "getStats identical after 21 frames",
+      "pass": true
+    },
+    {
+      "name": "getAudit identical after 21 frames",
+      "pass": true,
+      "details": {
+        "original": {
+          "vehicles": 182,
+          "pedestrians": 161,
+          "minVehGap": 5.37,
+          "vehOverlaps": 0,
+          "treesInRoad": 0,
+          "wallRoadOverlaps": 0,
+          "roadPtsInsideWall": 0,
+          "minBastionMargin": 7.06,
+          "signalPhase": "go",
+          "vehCounts": {
+            "suv_landcruiser_tan": 12,
+            "sedan_classic": 18,
+            "pickup_shas_blue": 13,
+            "tuktuk_blue": 22,
+            "taxi": 16,
+            "truck_mini_white": 10,
+            "sedan_modern": 16,
+            "motorcycle_red": 16,
+            "pickup_shas_red": 13,
+            "pickup_shas_white": 22,
+            "bus_dabab": 10,
+            "truck_cargo_ornate": 12,
+            "cart_donkey": 1,
+            "cart_horse": 1
+          },
+          "vehSamples": {
+            "suv_landcruiser_tan": [
+              -287.2,
+              0.1,
+              -5.6,
+              1.58
+            ],
+            "sedan_classic": [
+              -171.2,
+              0.1,
+              -5.6,
+              1.57
+            ],
+            "pickup_shas_blue": [
+              130.2,
+              0.1,
+              15.1,
+              2.51
+            ],
+            "tuktuk_blue": [
+              332,
+              0.1,
+              -10.1,
+              1.79
+            ],
+            "taxi": [
+              349.4,
+              0.1,
+              -115.5,
+              3.14
+            ],
+            "truck_mini_white": [
+              349.4,
+              0.1,
+              -346.7,
+              3.15
+            ],
+            "sedan_modern": [
+              184.4,
+              0.1,
+              -387.8,
+              -1.49
+            ],
+            "motorcycle_red": [
+              -48.2,
+              8,
+              -384.2,
+              -1.57
+            ],
+            "pickup_shas_red": [
+              -279.9,
+              0.1,
+              -384.2,
+              -1.57
+            ],
+            "pickup_shas_white": [
+              -339.4,
+              0.1,
+              -250.4,
+              0
+            ],
+            "bus_dabab": [
+              -227.7,
+              0.1,
+              -376.9,
+              1.56
+            ],
+            "truck_cargo_ornate": [
+              185.1,
+              0.1,
+              148.2,
+              1.57
+            ],
+            "cart_donkey": [
+              -44,
+              0.1,
+              51.9,
+              2.99
+            ],
+            "cart_horse": [
+              44,
+              0.1,
+              53.1,
+              -0.27
+            ]
+          }
+        },
+        "dev": {
+          "vehicles": 182,
+          "pedestrians": 161,
+          "minVehGap": 5.37,
+          "vehOverlaps": 0,
+          "treesInRoad": 0,
+          "wallRoadOverlaps": 0,
+          "roadPtsInsideWall": 0,
+          "minBastionMargin": 7.06,
+          "signalPhase": "go",
+          "vehCounts": {
+            "suv_landcruiser_tan": 12,
+            "sedan_classic": 18,
+            "pickup_shas_blue": 13,
+            "tuktuk_blue": 22,
+            "taxi": 16,
+            "truck_mini_white": 10,
+            "sedan_modern": 16,
+            "motorcycle_red": 16,
+            "pickup_shas_red": 13,
+            "pickup_shas_white": 22,
+            "bus_dabab": 10,
+            "truck_cargo_ornate": 12,
+            "cart_donkey": 1,
+            "cart_horse": 1
+          },
+          "vehSamples": {
+            "suv_landcruiser_tan": [
+              -287.2,
+              0.1,
+              -5.6,
+              1.58
+            ],
+            "sedan_classic": [
+              -171.2,
+              0.1,
+              -5.6,
+              1.57
+            ],
+            "pickup_shas_blue": [
+              130.2,
+              0.1,
+              15.1,
+              2.51
+            ],
+            "tuktuk_blue": [
+              332,
+              0.1,
+              -10.1,
+              1.79
+            ],
+            "taxi": [
+              349.4,
+              0.1,
+              -115.5,
+              3.14
+            ],
+            "truck_mini_white": [
+              349.4,
+              0.1,
+              -346.7,
+              3.15
+            ],
+            "sedan_modern": [
+              184.4,
+              0.1,
+              -387.8,
+              -1.49
+            ],
+            "motorcycle_red": [
+              -48.2,
+              8,
+              -384.2,
+              -1.57
+            ],
+            "pickup_shas_red": [
+              -279.9,
+              0.1,
+              -384.2,
+              -1.57
+            ],
+            "pickup_shas_white": [
+              -339.4,
+              0.1,
+              -250.4,
+              0
+            ],
+            "bus_dabab": [
+              -227.7,
+              0.1,
+              -376.9,
+              1.56
+            ],
+            "truck_cargo_ornate": [
+              185.1,
+              0.1,
+              148.2,
+              1.57
+            ],
+            "cart_donkey": [
+              -44,
+              0.1,
+              51.9,
+              2.99
+            ],
+            "cart_horse": [
+              44,
+              0.1,
+              53.1,
+              -0.27
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "city reference counts",
+      "pass": true,
+      "details": {
+        "buildings": 957,
+        "towers": 17,
+        "innerHouses": 233,
+        "roundabouts": 13,
+        "bridges": 11,
+        "tris": 317200
+      }
+    },
+    {
+      "name": "canvas pixels identical/near-identical: hero-day",
+      "pass": true,
+      "details": {
+        "width": 800,
+        "height": 600,
+        "totalPixels": 480000,
+        "differentPixels": 0,
+        "diffPercent": 0,
+        "pixelsOver2": 0,
+        "maxChannelDiff": 0,
+        "meanAbsoluteChannelDiff": 0,
+        "sampledColors": 1000
+      }
+    },
+    {
+      "name": "page screenshot identical/near-identical: hero-day",
+      "pass": true,
+      "details": {
+        "width": 800,
+        "height": 600,
+        "totalPixels": 480000,
+        "differentPixels": 0,
+        "diffPercent": 0,
+        "pixelsOver2": 0,
+        "maxChannelDiff": 0,
+        "meanAbsoluteChannelDiff": 0,
+        "sampledColors": 1000
+      }
+    },
+    {
+      "name": "canvas pixels identical/near-identical: wall-night",
+      "pass": true,
+      "details": {
+        "width": 800,
+        "height": 600,
+        "totalPixels": 480000,
+        "differentPixels": 0,
+        "diffPercent": 0,
+        "pixelsOver2": 0,
+        "maxChannelDiff": 0,
+        "meanAbsoluteChannelDiff": 0,
+        "sampledColors": 1000
+      }
+    },
+    {
+      "name": "page screenshot identical/near-identical: wall-night",
+      "pass": true,
+      "details": {
+        "width": 800,
+        "height": 600,
+        "totalPixels": 480000,
+        "differentPixels": 0,
+        "diffPercent": 0,
+        "pixelsOver2": 0,
+        "maxChannelDiff": 0,
+        "meanAbsoluteChannelDiff": 0,
+        "sampledColors": 1000
+      }
+    },
+    {
+      "name": "canvas pixels identical/near-identical: gate-close",
+      "pass": true,
+      "details": {
+        "width": 800,
+        "height": 600,
+        "totalPixels": 480000,
+        "differentPixels": 0,
+        "diffPercent": 0,
+        "pixelsOver2": 0,
+        "maxChannelDiff": 0,
+        "meanAbsoluteChannelDiff": 0,
+        "sampledColors": 1000
+      }
+    },
+    {
+      "name": "page screenshot identical/near-identical: gate-close",
+      "pass": true,
+      "details": {
+        "width": 800,
+        "height": 600,
+        "totalPixels": 480000,
+        "differentPixels": 0,
+        "diffPercent": 0,
+        "pixelsOver2": 0,
+        "maxChannelDiff": 0,
+        "meanAbsoluteChannelDiff": 0,
+        "sampledColors": 1000
+      }
+    },
+    {
+      "name": "canvas pixels identical/near-identical: hero-day-noop-hooks",
+      "pass": true,
+      "details": {
+        "width": 800,
+        "height": 600,
+        "totalPixels": 480000,
+        "differentPixels": 0,
+        "diffPercent": 0,
+        "pixelsOver2": 0,
+        "maxChannelDiff": 0,
+        "meanAbsoluteChannelDiff": 0,
+        "sampledColors": 1000
+      }
+    },
+    {
+      "name": "page screenshot identical/near-identical: hero-day-noop-hooks",
+      "pass": true,
+      "details": {
+        "width": 800,
+        "height": 600,
+        "totalPixels": 480000,
+        "differentPixels": 0,
+        "diffPercent": 0,
+        "pixelsOver2": 0,
+        "maxChannelDiff": 0,
+        "meanAbsoluteChannelDiff": 0,
+        "sampledColors": 1000
+      }
+    },
+    {
+      "name": "window.SANAA version 1.0.0 and apiLevel 1",
+      "pass": true
+    },
+    {
+      "name": "update/draw/shadow hooks fire once per frame",
+      "pass": true,
+      "details": {
+        "version": "1.0.0",
+        "apiLevel": 1,
+        "frozen": true,
+        "capabilities": [
+          "world.read",
+          "camera.read",
+          "camera.control",
+          "hooks",
+          "events",
+          "collision",
+          "perf",
+          "traffic.read",
+          "traffic.detach",
+          "peds.read",
+          "peds.detach",
+          "render",
+          "assets",
+          "math",
+          "ui"
+        ],
+        "active": {
+          "update": 5,
+          "draw": 5,
+          "shadow": 5
+        },
+        "advanced": 5,
+        "afterRemoval": {
+          "update": 5,
+          "draw": 5,
+          "shadow": 5
+        },
+        "contexts": [
+          {
+            "dt": 0.016666666666666743,
+            "now": 1416.6666666666683
+          },
+          {
+            "dt": 0.016666666666666743,
+            "now": 1433.333333333335
+          },
+          {
+            "dt": 0.016666666666666743,
+            "now": 1450.0000000000018
+          },
+          {
+            "dt": 0.016666666666666743,
+            "now": 1466.6666666666686
+          },
+          {
+            "dt": 0.016666666666666743,
+            "now": 1483.3333333333353
+          }
+        ],
+        "suspicious": [],
+        "mutationBlocked": true,
+        "counts": {
+          "landmarks": 22,
+          "roads": 217,
+          "routes": 24,
+          "wall": 33,
+          "bastions": 17,
+          "roundabouts": 13,
+          "bridges": 11
+        },
+        "queries": {
+          "inside": true,
+          "outside": false,
+          "road": 0,
+          "wall": 0,
+          "poly": true,
+          "ground": 0.06,
+          "channel": -3.6,
+          "sailaBridge": 0.08,
+          "overpassUpper": 8.44,
+          "overpassLower": 0.06
+        },
+        "factoryRemoved": true,
+        "stats": {
+          "buildings": 957,
+          "towers": 17,
+          "innerHouses": 233,
+          "roundabouts": 13,
+          "bridges": 11,
+          "tris": 317200
+        }
+      }
+    },
+    {
+      "name": "unsubscribed hooks stop firing",
+      "pass": true,
+      "details": {
+        "update": 5,
+        "draw": 5,
+        "shadow": 5
+      }
+    },
+    {
+      "name": "public API and query results do not expose engine internals",
+      "pass": true,
+      "details": []
+    },
+    {
+      "name": "query snapshots are immutable",
+      "pass": true
+    },
+    {
+      "name": "world query counts",
+      "pass": true,
+      "details": {
+        "landmarks": 22,
+        "roads": 217,
+        "routes": 24,
+        "wall": 33,
+        "bastions": 17,
+        "roundabouts": 13,
+        "bridges": 11
+      }
+    },
+    {
+      "name": "geometry and ground queries",
+      "pass": true,
+      "details": {
+        "inside": true,
+        "outside": false,
+        "road": 0,
+        "wall": 0,
+        "poly": true,
+        "ground": 0.06,
+        "channel": -3.6,
+        "sailaBridge": 0.08,
+        "overpassUpper": 8.44,
+        "overpassLower": 0.06
+      }
+    },
+    {
+      "name": "bridge stats match legacy API",
+      "pass": true
+    },
+    {
+      "name": "camera writes denied in explore mode and invalid input rejected",
+      "pass": true
+    },
+    {
+      "name": "play mode controls camera and hides pins",
+      "pass": true
+    },
+    {
+      "name": "play mode captures game keyboard input",
+      "pass": true
+    },
+    {
+      "name": "leaving play mode restores camera and pins",
+      "pass": true,
+      "details": {
+        "before": {
+          "yaw": 0.03,
+          "pitch": 0.19,
+          "dist": 138,
+          "target": [
+            0,
+            11.2,
+            20
+          ],
+          "position": [
+            4.0648877361970115,
+            37.26252750675708,
+            155.45560655673003
+          ],
+          "mode": "explore",
+          "autoOrbit": false
+        },
+        "denied": true,
+        "pinsHidden": true,
+        "controlled": {
+          "yaw": 0.3,
+          "pitch": 0.3,
+          "dist": 20,
+          "target": [
+            0,
+            2,
+            40
+          ],
+          "position": [
+            5.646424733950353,
+            7.910404133226791,
+            58.25335614909678
+          ],
+          "mode": "play",
+          "autoOrbit": false
+        },
+        "afterPlayKey": 0.3,
+        "inputs": [
+          {
+            "type": "keydown",
+            "key": "a",
+            "code": "KeyA",
+            "repeat": false
+          }
+        ],
+        "invalid": true,
+        "restored": {
+          "yaw": 0.03,
+          "pitch": 0.19,
+          "dist": 138,
+          "target": [
+            0,
+            11.2,
+            20
+          ],
+          "position": [
+            4.0648877361970115,
+            37.26252750675708,
+            155.45560655673003
+          ],
+          "mode": "explore",
+          "autoOrbit": false
+        },
+        "pinsRestored": true,
+        "explored": 0.11,
+        "events": [
+          {
+            "mode": "play",
+            "previous": "explore"
+          },
+          {
+            "mode": "explore",
+            "previous": "play"
+          }
+        ]
+      }
+    },
+    {
+      "name": "explore mode retains original keyboard controls",
+      "pass": true
+    },
+    {
+      "name": "vehicle and pedestrian detach/attach",
+      "pass": true,
+      "details": {
+        "vc": 182,
+        "pc": 161,
+        "removed": [
+          181,
+          160
+        ],
+        "va": true,
+        "pa": true,
+        "twice": false,
+        "after": [
+          182,
+          161
+        ],
+        "denied": true,
+        "order": [
+          1,
+          2
+        ],
+        "drawError": null,
+        "shadowCalls": 1,
+        "changed": 27035,
+        "glError": 0
+      }
+    },
+    {
+      "name": "render calls outside draw hook are rejected",
+      "pass": true
+    },
+    {
+      "name": "hook priority ordering",
+      "pass": true,
+      "details": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "custom mesh, person, vehicle and shadow rendering",
+      "pass": true,
+      "details": {
+        "vc": 182,
+        "pc": 161,
+        "removed": [
+          181,
+          160
+        ],
+        "va": true,
+        "pa": true,
+        "twice": false,
+        "after": [
+          182,
+          161
+        ],
+        "denied": true,
+        "order": [
+          1,
+          2
+        ],
+        "drawError": null,
+        "shadowCalls": 1,
+        "changed": 27035,
+        "glError": 0
+      }
+    },
+    {
+      "name": "lazy collision grid builds and detects walls",
+      "pass": true,
+      "details": {
+        "info": {
+          "buildMs": 0,
+          "triangles": 193075,
+          "occupied": 168944,
+          "innerCellSize": 0.5,
+          "outerCellSize": 1,
+          "gridBytes": 6312960
+        },
+        "realBuildMs": 359.8,
+        "bastion": true,
+        "circle": {
+          "hit": true,
+          "nx": -0.8938175235319732,
+          "nz": -0.4484308582459179,
+          "depth": 1.25
+        },
+        "ray": {
+          "hit": true,
+          "x": 60,
+          "z": 33.25,
+          "distance": 21.75,
+          "t": 0.725
+        },
+        "gateBlocked": [],
+        "memoryAfterBuildMiB": {
+          "JSHeapUsedSize": 5.98,
+          "JSHeapTotalSize": 6.69
+        }
+      }
+    },
+    {
+      "name": "Bab Al-Yemen central gate passage is free in collision grid",
+      "pass": true,
+      "details": []
+    },
+    {
+      "name": "failing hook is isolated and disabled after 3 errors",
+      "pass": true,
+      "details": {
+        "failure": {
+          "calls": 3,
+          "frames": 5
+        },
+        "expectedLogs": [
+          {
+            "level": "error",
+            "text": "[SANAA] update callback error (1/3) Error: P0 intentional test error\n    at Object.fn (<anonymous>:3:47)\n    at call (http://127.0.0.1:36365/dev/js/sanaa-bridge.js:264:11)\n    at Object.update (http://127.0.0.1:36365/dev/js/sanaa-bridge.js:879:47)\n    at render (http://127.0.0.1:36365/dev/index.html:8413:46)\n    at batch (<anonymous>:30:13)\n    at Object.step (<anonymous>:79:49)\n    at <anonymous>:5:14\n    at <anonymous>:7:5"
+          },
+          {
+            "level": "error",
+            "text": "[SANAA] update callback error (2/3) Error: P0 intentional test error\n    at Object.fn (<anonymous>:3:47)\n    at call (http://127.0.0.1:36365/dev/js/sanaa-bridge.js:264:11)\n    at Object.update (http://127.0.0.1:36365/dev/js/sanaa-bridge.js:879:47)\n    at render (http://127.0.0.1:36365/dev/index.html:8413:46)\n    at batch (<anonymous>:30:13)\n    at Object.step (<anonymous>:79:49)\n    at <anonymous>:5:14\n    at <anonymous>:7:5"
+          },
+          {
+            "level": "error",
+            "text": "[SANAA] update callback error (3/3) Error: P0 intentional test error\n    at Object.fn (<anonymous>:3:47)\n    at call (http://127.0.0.1:36365/dev/js/sanaa-bridge.js:264:11)\n    at Object.update (http://127.0.0.1:36365/dev/js/sanaa-bridge.js:879:47)\n    at render (http://127.0.0.1:36365/dev/index.html:8413:46)\n    at batch (<anonymous>:30:13)\n    at Object.step (<anonymous>:79:49)\n    at <anonymous>:5:14\n    at <anonymous>:7:5"
+          },
+          {
+            "level": "error",
+            "text": "[SANAA] update callback disabled after 3 errors"
+          }
+        ]
+      }
+    },
+    {
+      "name": "original: no console errors",
+      "pass": true,
+      "details": []
+    },
+    {
+      "name": "dev: no console errors",
+      "pass": true,
+      "details": []
+    },
+    {
+      "name": "dev works when opened directly via file://",
+      "pass": true,
+      "details": []
+    },
+    {
+      "name": "missing bridge script falls back to original behavior",
+      "pass": true,
+      "details": {
+        "fallback": {
+          "bridge": false,
+          "buildings": 957,
+          "frames": 3
+        },
+        "logs": [
+          {
+            "level": "error",
+            "text": "Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:36365/missing/js/sanaa-bridge.js"
+          }
+        ]
+      }
+    },
+    {
+      "name": "standalone phone performance build: original",
+      "pass": true,
+      "details": {
+        "initial": {
+          "method": "SANAA-PERF-1",
+          "build": "original",
+          "recordedAt": "2026-12-29T13:12:35.605Z",
+          "bridgeVersion": null,
+          "firstFrameMs": 1000,
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "devicePixelRatio": 1
+          },
+          "canvas": {
+            "width": 390,
+            "height": 844
+          },
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+          "hardwareConcurrency": 8,
+          "deviceMemoryGiB": 16,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "live": {
+            "samples": 3,
+            "fps": 60,
+            "mean": 16.666666666666668,
+            "p50": 16.66666666666663,
+            "p95": 16.666666666666742,
+            "p99": 16.666666666666742,
+            "over50": 0,
+            "over200": 0
+          },
+          "recording": {
+            "active": true,
+            "elapsedMs": 50.000000000000114,
+            "samples": 3,
+            "fps": 60,
+            "mean": 16.666666666666668,
+            "p50": 16.66666666666663,
+            "p95": 16.666666666666742,
+            "p99": 16.666666666666742,
+            "over50": 0,
+            "over200": 0,
+            "meanDrawCalls": 3685.3333333333335
+          },
+          "draws": {
+            "drawCalls": 3686,
+            "drawElements": 3410,
+            "drawArrays": 276,
+            "triangles": 1773351,
+            "shadowDrawCalls": 187,
+            "mainDrawCalls": 3499
+          },
+          "bridge": null,
+          "memory": {
+            "usedJSHeapSize": 37184853,
+            "totalJSHeapSize": 107376909
+          },
+          "stats": {
+            "buildings": 957,
+            "towers": 17,
+            "innerHouses": 233,
+            "roundabouts": 13,
+            "bridges": 11,
+            "tris": 317200
+          },
+          "sunHour": null,
+          "camera": null
+        },
+        "engineCounts": {
+          "start": 4307.5,
+          "end": 5734.70000000298,
+          "duration": 1427.2000000029802,
+          "draws": 3410,
+          "triangles": 1772800
+        },
+        "bridgeDisabled": null,
+        "ui": {
+          "text": "قياس أداء صنعاء — الأصل\nإخفاء\nFPS\n60.0\nزمن الإطار\n16.7 ms\np50 / p95\n16.7 / 16.7 ms\nنداءات الرسم / إطار\n3686\nظلال / رئيسي\n187 / 3499\nالمثلثات / إطار\n1,773,351\nذاكرة JavaScript\n35.5 MiB\nأول إطار\n1.00 s\nدقة العرض\n390×844 @1.00\nتثبيت المشهد المرجعيتسجيل 30 ثانيةعرض / حفظ النتيجة\nاكتمل التسجيل: 60.0 FPS، ‏p95 = 16.7 ms",
+          "left": 6,
+          "right": 316,
+          "top": 76,
+          "bottom": 366.078125
+        },
+        "logs": []
+      }
+    },
+    {
+      "name": "standalone phone performance build: dev",
+      "pass": true,
+      "details": {
+        "initial": {
+          "method": "SANAA-PERF-1",
+          "build": "dev",
+          "recordedAt": "2026-12-29T13:12:41.994Z",
+          "bridgeVersion": "1.0.0",
+          "firstFrameMs": 1000,
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "devicePixelRatio": 1
+          },
+          "canvas": {
+            "width": 390,
+            "height": 844
+          },
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+          "hardwareConcurrency": 8,
+          "deviceMemoryGiB": 16,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "live": {
+            "samples": 3,
+            "fps": 60,
+            "mean": 16.666666666666668,
+            "p50": 16.66666666666663,
+            "p95": 16.666666666666742,
+            "p99": 16.666666666666742,
+            "over50": 0,
+            "over200": 0
+          },
+          "recording": {
+            "active": true,
+            "elapsedMs": 50.000000000000114,
+            "samples": 3,
+            "fps": 60,
+            "mean": 16.666666666666668,
+            "p50": 16.66666666666663,
+            "p95": 16.666666666666742,
+            "p99": 16.666666666666742,
+            "over50": 0,
+            "over200": 0,
+            "meanDrawCalls": 3685.3333333333335
+          },
+          "draws": {
+            "drawCalls": 3686,
+            "drawElements": 3410,
+            "drawArrays": 276,
+            "triangles": 1773351,
+            "shadowDrawCalls": 187,
+            "mainDrawCalls": 3499
+          },
+          "bridge": {
+            "enabled": true,
+            "frames": 4,
+            "samples": 3,
+            "fps": 60,
+            "frameTimeMs": {
+              "mean": 16.666666666666668,
+              "p50": 16.66666666666663,
+              "p95": 16.666666666666742,
+              "p99": 16.666666666666742
+            },
+            "drawCalls": 3686,
+            "drawElements": 3410,
+            "drawArrays": 276,
+            "triangles": 1773351,
+            "shadowDrawCalls": 187,
+            "mainDrawCalls": 3499,
+            "canvas": {
+              "width": 390,
+              "height": 844
+            },
+            "memory": {
+              "usedJSHeapSize": 37385111,
+              "totalJSHeapSize": 107420115
+            }
+          },
+          "memory": {
+            "usedJSHeapSize": 201262818,
+            "totalJSHeapSize": 253213378
+          },
+          "stats": {
+            "buildings": 957,
+            "towers": 17,
+            "innerHouses": 233,
+            "roundabouts": 13,
+            "bridges": 11,
+            "tris": 317200
+          },
+          "sunHour": 9.5,
+          "camera": {
+            "yaw": 0.03,
+            "pitch": 0.19,
+            "dist": 138,
+            "target": [
+              0,
+              11.2,
+              20
+            ],
+            "position": [
+              4.0648877361970115,
+              37.26252750675708,
+              155.45560655673003
+            ],
+            "mode": "explore",
+            "autoOrbit": false
+          }
+        },
+        "engineCounts": {
+          "start": 2920.7000000029802,
+          "end": 4987.0999999940395,
+          "duration": 2066.3999999910593,
+          "draws": 3410,
+          "triangles": 1772800
+        },
+        "bridgeDisabled": {
+          "before": true,
+          "disabled": true,
+          "after": {
+            "enabled": true,
+            "frames": 2,
+            "samples": 1,
+            "fps": 59.99999999999973,
+            "frameTimeMs": {
+              "mean": 16.666666666666742,
+              "p50": 16.666666666666742,
+              "p95": 16.666666666666742,
+              "p99": 16.666666666666742
+            },
+            "drawCalls": 3687,
+            "drawElements": 3411,
+            "drawArrays": 276,
+            "triangles": 1773371,
+            "shadowDrawCalls": 187,
+            "mainDrawCalls": 3500,
+            "canvas": {
+              "width": 390,
+              "height": 844
+            },
+            "memory": {
+              "usedJSHeapSize": 54761911,
+              "totalJSHeapSize": 107682259
+            }
+          }
+        },
+        "ui": {
+          "text": "قياس أداء صنعاء — P0 تطوير\nإخفاء\nFPS\n60.0\nزمن الإطار\n16.7 ms\np50 / p95\n16.7 / 16.7 ms\nنداءات الرسم / إطار\n3687\nظلال / رئيسي\n187 / 3500\nالمثلثات / إطار\n1,773,371\nذاكرة JavaScript\n52.2 MiB\nأول إطار\n1.00 s\nدقة العرض\n390×844 @1.00\nتثبيت المشهد المرجعيتسجيل 30 ثانيةعرض / حفظ النتيجة\nاكتمل التسجيل: 60.0 FPS، ‏p95 = 16.7 ms",
+          "left": 6,
+          "right": 316,
+          "top": 76,
+          "bottom": 366.078125
+        },
+        "logs": []
+      }
+    },
+    {
+      "name": "backup SHA-256 unchanged after tests",
+      "pass": true
+    },
+    {
+      "name": "workspace original unchanged after tests",
+      "pass": true
+    }
+  ],
+  "machine": {
+    "platform": "linux",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "kernel": "6.12.115+",
+    "arch": "x64",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "logicalCPUs": 8,
+    "totalMemoryGiB": 15.63,
+    "node": "v24.24.0",
+    "browser": "Google Chrome 157.0.8103.78",
+    "headless": true,
+    "rendering": "ANGLE/SwiftShader software WebGL",
+    "realDeviceTest": false,
+    "chromeFlags": [
+      "--no-sandbox",
+      "--headless=new",
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader",
+      "--enable-precise-memory-info",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--disable-extensions",
+      "--disable-background-networking",
+      "--remote-debugging-port=0",
+      "about:blank"
+    ]
+  },
+  "warmup": {
+    "page": "original",
+    "bootMs": 5094.3
+  },
+  "original": {
+    "bootMs": 2751,
+    "initial": {
+      "stats": {
+        "buildings": 957,
+        "towers": 17,
+        "innerHouses": 233,
+        "roundabouts": 13,
+        "bridges": 11,
+        "tris": 317200
+      },
+      "audit": {
+        "vehicles": 182,
+        "pedestrians": 161,
+        "minVehGap": 5.74,
+        "vehOverlaps": 0,
+        "treesInRoad": 0,
+        "wallRoadOverlaps": 0,
+        "roadPtsInsideWall": 0,
+        "minBastionMargin": 7.06,
+        "signalPhase": "go",
+        "vehCounts": {
+          "suv_landcruiser_tan": 12,
+          "sedan_classic": 18,
+          "pickup_shas_blue": 13,
+          "tuktuk_blue": 22,
+          "taxi": 16,
+          "truck_mini_white": 10,
+          "sedan_modern": 16,
+          "motorcycle_red": 16,
+          "pickup_shas_red": 13,
+          "pickup_shas_white": 22,
+          "bus_dabab": 10,
+          "truck_cargo_ornate": 12,
+          "cart_donkey": 1,
+          "cart_horse": 1
+        },
+        "vehSamples": {
+          "suv_landcruiser_tan": [
+            -289.6,
+            0.1,
+            -5.6,
+            1.58
+          ],
+          "sedan_classic": [
+            -173.4,
+            0.1,
+            -5.6,
+            1.57
+          ],
+          "pickup_shas_blue": [
+            128.8,
+            0.1,
+            16.9,
+            2.48
+          ],
+          "tuktuk_blue": [
+            330.9,
+            0.1,
+            -9.8,
+            1.79
+          ],
+          "taxi": [
+            349.4,
+            0.1,
+            -113,
+            3.14
+          ],
+          "truck_mini_white": [
+            349.4,
+            0.1,
+            -345.3,
+            3.15
+          ],
+          "sedan_modern": [
+            186.9,
+            0.1,
+            -388,
+            -1.49
+          ],
+          "motorcycle_red": [
+            -45.2,
+            8.2,
+            -384.2,
+            -1.57
+          ],
+          "pickup_shas_red": [
+            -277.6,
+            0.1,
+            -384.2,
+            -1.57
+          ],
+          "pickup_shas_white": [
+            -339.4,
+            0.1,
+            -252.7,
+            0
+          ],
+          "bus_dabab": [
+            -229.8,
+            0.1,
+            -377,
+            1.56
+          ],
+          "truck_cargo_ornate": [
+            183.3,
+            0.1,
+            148.2,
+            1.57
+          ],
+          "cart_donkey": [
+            -44,
+            0.1,
+            52.1,
+            3.12
+          ],
+          "cart_horse": [
+            44,
+            0.1,
+            52.7,
+            -0.03
+          ]
+        }
+      }
+    },
+    "simulated": {
+      "stats": {
+        "buildings": 957,
+        "towers": 17,
+        "innerHouses": 233,
+        "roundabouts": 13,
+        "bridges": 11,
+        "tris": 317200
+      },
+      "audit": {
+        "vehicles": 182,
+        "pedestrians": 161,
+        "minVehGap": 5.37,
+        "vehOverlaps": 0,
+        "treesInRoad": 0,
+        "wallRoadOverlaps": 0,
+        "roadPtsInsideWall": 0,
+        "minBastionMargin": 7.06,
+        "signalPhase": "go",
+        "vehCounts": {
+          "suv_landcruiser_tan": 12,
+          "sedan_classic": 18,
+          "pickup_shas_blue": 13,
+          "tuktuk_blue": 22,
+          "taxi": 16,
+          "truck_mini_white": 10,
+          "sedan_modern": 16,
+          "motorcycle_red": 16,
+          "pickup_shas_red": 13,
+          "pickup_shas_white": 22,
+          "bus_dabab": 10,
+          "truck_cargo_ornate": 12,
+          "cart_donkey": 1,
+          "cart_horse": 1
+        },
+        "vehSamples": {
+          "suv_landcruiser_tan": [
+            -287.2,
+            0.1,
+            -5.6,
+            1.58
+          ],
+          "sedan_classic": [
+            -171.2,
+            0.1,
+            -5.6,
+            1.57
+          ],
+          "pickup_shas_blue": [
+            130.2,
+            0.1,
+            15.1,
+            2.51
+          ],
+          "tuktuk_blue": [
+            332,
+            0.1,
+            -10.1,
+            1.79
+          ],
+          "taxi": [
+            349.4,
+            0.1,
+            -115.5,
+            3.14
+          ],
+          "truck_mini_white": [
+            349.4,
+            0.1,
+            -346.7,
+            3.15
+          ],
+          "sedan_modern": [
+            184.4,
+            0.1,
+            -387.8,
+            -1.49
+          ],
+          "motorcycle_red": [
+            -48.2,
+            8,
+            -384.2,
+            -1.57
+          ],
+          "pickup_shas_red": [
+            -279.9,
+            0.1,
+            -384.2,
+            -1.57
+          ],
+          "pickup_shas_white": [
+            -339.4,
+            0.1,
+            -250.4,
+            0
+          ],
+          "bus_dabab": [
+            -227.7,
+            0.1,
+            -376.9,
+            1.56
+          ],
+          "truck_cargo_ornate": [
+            185.1,
+            0.1,
+            148.2,
+            1.57
+          ],
+          "cart_donkey": [
+            -44,
+            0.1,
+            51.9,
+            2.99
+          ],
+          "cart_horse": [
+            44,
+            0.1,
+            53.1,
+            -0.27
+          ]
+        }
+      }
+    },
+    "performance": {
+      "measuredFrames": 20,
+      "fps": 1.09,
+      "frameIntervalMs": {
+        "mean": 919.61,
+        "p50": 955,
+        "p95": 1206.5,
+        "p99": 1206.5
+      },
+      "renderCallbackMs": {
+        "mean": 819.67,
+        "p50": 946.8,
+        "p95": 994.6
+      },
+      "intervalsOver50ms": 19,
+      "intervalsOver200ms": 18,
+      "lastFrameDrawElements": 3363,
+      "lastFrameTriangles": 1771880
+    },
+    "memory": {
+      "performanceMemoryMiB": {
+        "usedJSHeapSize": 4.25,
+        "totalJSHeapSize": 4.87,
+        "jsHeapSizeLimit": 4192
+      },
+      "cdpMiB": {
+        "JSHeapUsedSize": 3.83,
+        "JSHeapTotalSize": 4.44
+      },
+      "cdpDOM": {
+        "Documents": 1,
+        "Nodes": 592,
+        "JSEventListeners": 62
+      }
+    },
+    "webgl": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "vendor": "Google Inc. (Google)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "canvas": [
+        800,
+        600
+      ]
+    },
+    "logs": []
+  },
+  "dev": {
+    "bootMs": 2970.8,
+    "initial": {
+      "stats": {
+        "buildings": 957,
+        "towers": 17,
+        "innerHouses": 233,
+        "roundabouts": 13,
+        "bridges": 11,
+        "tris": 317200
+      },
+      "audit": {
+        "vehicles": 182,
+        "pedestrians": 161,
+        "minVehGap": 5.74,
+        "vehOverlaps": 0,
+        "treesInRoad": 0,
+        "wallRoadOverlaps": 0,
+        "roadPtsInsideWall": 0,
+        "minBastionMargin": 7.06,
+        "signalPhase": "go",
+        "vehCounts": {
+          "suv_landcruiser_tan": 12,
+          "sedan_classic": 18,
+          "pickup_shas_blue": 13,
+          "tuktuk_blue": 22,
+          "taxi": 16,
+          "truck_mini_white": 10,
+          "sedan_modern": 16,
+          "motorcycle_red": 16,
+          "pickup_shas_red": 13,
+          "pickup_shas_white": 22,
+          "bus_dabab": 10,
+          "truck_cargo_ornate": 12,
+          "cart_donkey": 1,
+          "cart_horse": 1
+        },
+        "vehSamples": {
+          "suv_landcruiser_tan": [
+            -289.6,
+            0.1,
+            -5.6,
+            1.58
+          ],
+          "sedan_classic": [
+            -173.4,
+            0.1,
+            -5.6,
+            1.57
+          ],
+          "pickup_shas_blue": [
+            128.8,
+            0.1,
+            16.9,
+            2.48
+          ],
+          "tuktuk_blue": [
+            330.9,
+            0.1,
+            -9.8,
+            1.79
+          ],
+          "taxi": [
+            349.4,
+            0.1,
+            -113,
+            3.14
+          ],
+          "truck_mini_white": [
+            349.4,
+            0.1,
+            -345.3,
+            3.15
+          ],
+          "sedan_modern": [
+            186.9,
+            0.1,
+            -388,
+            -1.49
+          ],
+          "motorcycle_red": [
+            -45.2,
+            8.2,
+            -384.2,
+            -1.57
+          ],
+          "pickup_shas_red": [
+            -277.6,
+            0.1,
+            -384.2,
+            -1.57
+          ],
+          "pickup_shas_white": [
+            -339.4,
+            0.1,
+            -252.7,
+            0
+          ],
+          "bus_dabab": [
+            -229.8,
+            0.1,
+            -377,
+            1.56
+          ],
+          "truck_cargo_ornate": [
+            183.3,
+            0.1,
+            148.2,
+            1.57
+          ],
+          "cart_donkey": [
+            -44,
+            0.1,
+            52.1,
+            3.12
+          ],
+          "cart_horse": [
+            44,
+            0.1,
+            52.7,
+            -0.03
+          ]
+        }
+      }
+    },
+    "simulated": {
+      "stats": {
+        "buildings": 957,
+        "towers": 17,
+        "innerHouses": 233,
+        "roundabouts": 13,
+        "bridges": 11,
+        "tris": 317200
+      },
+      "audit": {
+        "vehicles": 182,
+        "pedestrians": 161,
+        "minVehGap": 5.37,
+        "vehOverlaps": 0,
+        "treesInRoad": 0,
+        "wallRoadOverlaps": 0,
+        "roadPtsInsideWall": 0,
+        "minBastionMargin": 7.06,
+        "signalPhase": "go",
+        "vehCounts": {
+          "suv_landcruiser_tan": 12,
+          "sedan_classic": 18,
+          "pickup_shas_blue": 13,
+          "tuktuk_blue": 22,
+          "taxi": 16,
+          "truck_mini_white": 10,
+          "sedan_modern": 16,
+          "motorcycle_red": 16,
+          "pickup_shas_red": 13,
+          "pickup_shas_white": 22,
+          "bus_dabab": 10,
+          "truck_cargo_ornate": 12,
+          "cart_donkey": 1,
+          "cart_horse": 1
+        },
+        "vehSamples": {
+          "suv_landcruiser_tan": [
+            -287.2,
+            0.1,
+            -5.6,
+            1.58
+          ],
+          "sedan_classic": [
+            -171.2,
+            0.1,
+            -5.6,
+            1.57
+          ],
+          "pickup_shas_blue": [
+            130.2,
+            0.1,
+            15.1,
+            2.51
+          ],
+          "tuktuk_blue": [
+            332,
+            0.1,
+            -10.1,
+            1.79
+          ],
+          "taxi": [
+            349.4,
+            0.1,
+            -115.5,
+            3.14
+          ],
+          "truck_mini_white": [
+            349.4,
+            0.1,
+            -346.7,
+            3.15
+          ],
+          "sedan_modern": [
+            184.4,
+            0.1,
+            -387.8,
+            -1.49
+          ],
+          "motorcycle_red": [
+            -48.2,
+            8,
+            -384.2,
+            -1.57
+          ],
+          "pickup_shas_red": [
+            -279.9,
+            0.1,
+            -384.2,
+            -1.57
+          ],
+          "pickup_shas_white": [
+            -339.4,
+            0.1,
+            -250.4,
+            0
+          ],
+          "bus_dabab": [
+            -227.7,
+            0.1,
+            -376.9,
+            1.56
+          ],
+          "truck_cargo_ornate": [
+            185.1,
+            0.1,
+            148.2,
+            1.57
+          ],
+          "cart_donkey": [
+            -44,
+            0.1,
+            51.9,
+            2.99
+          ],
+          "cart_horse": [
+            44,
+            0.1,
+            53.1,
+            -0.27
+          ]
+        }
+      }
+    },
+    "performance": {
+      "measuredFrames": 20,
+      "fps": 1.04,
+      "frameIntervalMs": {
+        "mean": 964.69,
+        "p50": 976.3,
+        "p95": 1520.3,
+        "p99": 1520.3
+      },
+      "renderCallbackMs": {
+        "mean": 793.4,
+        "p50": 943.5,
+        "p95": 1062.7
+      },
+      "intervalsOver50ms": 18,
+      "intervalsOver200ms": 18,
+      "lastFrameDrawElements": 3363,
+      "lastFrameTriangles": 1771880
+    },
+    "memory": {
+      "performanceMemoryMiB": {
+        "usedJSHeapSize": 4.44,
+        "totalJSHeapSize": 4.93,
+        "jsHeapSizeLimit": 4192
+      },
+      "cdpMiB": {
+        "JSHeapUsedSize": 3.99,
+        "JSHeapTotalSize": 4.44
+      },
+      "cdpDOM": {
+        "Documents": 1,
+        "Nodes": 595,
+        "JSEventListeners": 62
+      }
+    },
+    "webgl": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "vendor": "Google Inc. (Google)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "canvas": [
+        800,
+        600
+      ]
+    },
+    "logsBeforeBridgeTests": [],
+    "logs": []
+  },
+  "images": [
+    {
+      "view": "hero-day",
+      "settings": {
+        "name": "hero-day",
+        "preset": "hero",
+        "hour": 9.5
+      },
+      "canvas": {
+        "width": 800,
+        "height": 600,
+        "totalPixels": 480000,
+        "differentPixels": 0,
+        "diffPercent": 0,
+        "pixelsOver2": 0,
+        "maxChannelDiff": 0,
+        "meanAbsoluteChannelDiff": 0,
+        "sampledColors": 1000
+      },
+      "screenshot": {
+        "width": 800,
+        "height": 600,
+        "totalPixels": 480000,
+        "differentPixels": 0,
+        "diffPercent": 0,
+        "pixelsOver2": 0,
+        "maxChannelDiff": 0,
+        "meanAbsoluteChannelDiff": 0,
+        "sampledColors": 1000
+      },
+      "originalFile": "tests/results/original-hero-day.png",
+      "devFile": "tests/results/dev-hero-day.png"
+    },
+    {
+      "view": "wall-night",
+      "settings": {
+        "name": "wall-night",
+        "preset": "wall",
+        "hour": 22
+      },
+      "canvas": {
+        "width": 800,
+        "height": 600,
+        "totalPixels": 480000,
+        "differentPixels": 0,
+        "diffPercent": 0,
+        "pixelsOver2": 0,
+        "maxChannelDiff": 0,
+        "meanAbsoluteChannelDiff": 0,
+        "sampledColors": 1000
+      },
+      "screenshot": {
+        "width": 800,
+        "height": 600,
+        "totalPixels": 480000,
+        "differentPixels": 0,
+        "diffPercent": 0,
+        "pixelsOver2": 0,
+        "maxChannelDiff": 0,
+        "meanAbsoluteChannelDiff": 0,
+        "sampledColors": 1000
+      },
+      "originalFile": "tests/results/original-wall-night.png",
+      "devFile": "tests/results/dev-wall-night.png"
+    },
+    {
+      "view": "gate-close",
+      "settings": {
+        "name": "gate-close",
+        "cam": [
+          0.08,
+          0.24,
+          70,
+          [
+            0,
+            5,
+            42
+          ]
+        ],
+        "hour": 17.6
+      },
+      "canvas": {
+        "width": 800,
+        "height": 600,
+        "totalPixels": 480000,
+        "differentPixels": 0,
+        "diffPercent": 0,
+        "pixelsOver2": 0,
+        "maxChannelDiff": 0,
+        "meanAbsoluteChannelDiff": 0,
+        "sampledColors": 1000
+      },
+      "screenshot": {
+        "width": 800,
+        "height": 600,
+        "totalPixels": 480000,
+        "differentPixels": 0,
+        "diffPercent": 0,
+        "pixelsOver2": 0,
+        "maxChannelDiff": 0,
+        "meanAbsoluteChannelDiff": 0,
+        "sampledColors": 1000
+      },
+      "originalFile": "tests/results/original-gate-close.png",
+      "devFile": "tests/results/dev-gate-close.png"
+    },
+    {
+      "view": "hero-day-noop-hooks",
+      "settings": {
+        "name": "hero-day",
+        "preset": "hero",
+        "hour": 9.5
+      },
+      "canvas": {
+        "width": 800,
+        "height": 600,
+        "totalPixels": 480000,
+        "differentPixels": 0,
+        "diffPercent": 0,
+        "pixelsOver2": 0,
+        "maxChannelDiff": 0,
+        "meanAbsoluteChannelDiff": 0,
+        "sampledColors": 1000
+      },
+      "screenshot": {
+        "width": 800,
+        "height": 600,
+        "totalPixels": 480000,
+        "differentPixels": 0,
+        "diffPercent": 0,
+        "pixelsOver2": 0,
+        "maxChannelDiff": 0,
+        "meanAbsoluteChannelDiff": 0,
+        "sampledColors": 1000
+      },
+      "originalFile": "tests/results/original-next-hero-day.png",
+      "devFile": "tests/results/dev-noop-hooks-hero-day.png"
+    }
+  ],
+  "bridge": {
+    "version": "1.0.0",
+    "apiLevel": 1,
+    "frozen": true,
+    "capabilities": [
+      "world.read",
+      "camera.read",
+      "camera.control",
+      "hooks",
+      "events",
+      "collision",
+      "perf",
+      "traffic.read",
+      "traffic.detach",
+      "peds.read",
+      "peds.detach",
+      "render",
+      "assets",
+      "math",
+      "ui"
+    ],
+    "active": {
+      "update": 5,
+      "draw": 5,
+      "shadow": 5
+    },
+    "advanced": 5,
+    "afterRemoval": {
+      "update": 5,
+      "draw": 5,
+      "shadow": 5
+    },
+    "contexts": [
+      {
+        "dt": 0.016666666666666743,
+        "now": 1416.6666666666683
+      },
+      {
+        "dt": 0.016666666666666743,
+        "now": 1433.333333333335
+      },
+      {
+        "dt": 0.016666666666666743,
+        "now": 1450.0000000000018
+      },
+      {
+        "dt": 0.016666666666666743,
+        "now": 1466.6666666666686
+      },
+      {
+        "dt": 0.016666666666666743,
+        "now": 1483.3333333333353
+      }
+    ],
+    "suspicious": [],
+    "mutationBlocked": true,
+    "counts": {
+      "landmarks": 22,
+      "roads": 217,
+      "routes": 24,
+      "wall": 33,
+      "bastions": 17,
+      "roundabouts": 13,
+      "bridges": 11
+    },
+    "queries": {
+      "inside": true,
+      "outside": false,
+      "road": 0,
+      "wall": 0,
+      "poly": true,
+      "ground": 0.06,
+      "channel": -3.6,
+      "sailaBridge": 0.08,
+      "overpassUpper": 8.44,
+      "overpassLower": 0.06
+    },
+    "factoryRemoved": true,
+    "stats": {
+      "buildings": 957,
+      "towers": 17,
+      "innerHouses": 233,
+      "roundabouts": 13,
+      "bridges": 11,
+      "tris": 317200
+    }
+  },
+  "camera": {
+    "before": {
+      "yaw": 0.03,
+      "pitch": 0.19,
+      "dist": 138,
+      "target": [
+        0,
+        11.2,
+        20
+      ],
+      "position": [
+        4.0648877361970115,
+        37.26252750675708,
+        155.45560655673003
+      ],
+      "mode": "explore",
+      "autoOrbit": false
+    },
+    "denied": true,
+    "pinsHidden": true,
+    "controlled": {
+      "yaw": 0.3,
+      "pitch": 0.3,
+      "dist": 20,
+      "target": [
+        0,
+        2,
+        40
+      ],
+      "position": [
+        5.646424733950353,
+        7.910404133226791,
+        58.25335614909678
+      ],
+      "mode": "play",
+      "autoOrbit": false
+    },
+    "afterPlayKey": 0.3,
+    "inputs": [
+      {
+        "type": "keydown",
+        "key": "a",
+        "code": "KeyA",
+        "repeat": false
+      }
+    ],
+    "invalid": true,
+    "restored": {
+      "yaw": 0.03,
+      "pitch": 0.19,
+      "dist": 138,
+      "target": [
+        0,
+        11.2,
+        20
+      ],
+      "position": [
+        4.0648877361970115,
+        37.26252750675708,
+        155.45560655673003
+      ],
+      "mode": "explore",
+      "autoOrbit": false
+    },
+    "pinsRestored": true,
+    "explored": 0.11,
+    "events": [
+      {
+        "mode": "play",
+        "previous": "explore"
+      },
+      {
+        "mode": "explore",
+        "previous": "play"
+      }
+    ]
+  },
+  "entitiesAndRendering": {
+    "vc": 182,
+    "pc": 161,
+    "removed": [
+      181,
+      160
+    ],
+    "va": true,
+    "pa": true,
+    "twice": false,
+    "after": [
+      182,
+      161
+    ],
+    "denied": true,
+    "order": [
+      1,
+      2
+    ],
+    "drawError": null,
+    "shadowCalls": 1,
+    "changed": 27035,
+    "glError": 0
+  },
+  "collision": {
+    "info": {
+      "buildMs": 0,
+      "triangles": 193075,
+      "occupied": 168944,
+      "innerCellSize": 0.5,
+      "outerCellSize": 1,
+      "gridBytes": 6312960
+    },
+    "realBuildMs": 359.8,
+    "bastion": true,
+    "circle": {
+      "hit": true,
+      "nx": -0.8938175235319732,
+      "nz": -0.4484308582459179,
+      "depth": 1.25
+    },
+    "ray": {
+      "hit": true,
+      "x": 60,
+      "z": 33.25,
+      "distance": 21.75,
+      "t": 0.725
+    },
+    "gateBlocked": [],
+    "memoryAfterBuildMiB": {
+      "JSHeapUsedSize": 5.98,
+      "JSHeapTotalSize": 6.69
+    }
+  },
+  "expectedErrorIsolationLogs": [
+    {
+      "level": "error",
+      "text": "[SANAA] update callback error (1/3) Error: P0 intentional test error\n    at Object.fn (<anonymous>:3:47)\n    at call (http://127.0.0.1:36365/dev/js/sanaa-bridge.js:264:11)\n    at Object.update (http://127.0.0.1:36365/dev/js/sanaa-bridge.js:879:47)\n    at render (http://127.0.0.1:36365/dev/index.html:8413:46)\n    at batch (<anonymous>:30:13)\n    at Object.step (<anonymous>:79:49)\n    at <anonymous>:5:14\n    at <anonymous>:7:5"
+    },
+    {
+      "level": "error",
+      "text": "[SANAA] update callback error (2/3) Error: P0 intentional test error\n    at Object.fn (<anonymous>:3:47)\n    at call (http://127.0.0.1:36365/dev/js/sanaa-bridge.js:264:11)\n    at Object.update (http://127.0.0.1:36365/dev/js/sanaa-bridge.js:879:47)\n    at render (http://127.0.0.1:36365/dev/index.html:8413:46)\n    at batch (<anonymous>:30:13)\n    at Object.step (<anonymous>:79:49)\n    at <anonymous>:5:14\n    at <anonymous>:7:5"
+    },
+    {
+      "level": "error",
+      "text": "[SANAA] update callback error (3/3) Error: P0 intentional test error\n    at Object.fn (<anonymous>:3:47)\n    at call (http://127.0.0.1:36365/dev/js/sanaa-bridge.js:264:11)\n    at Object.update (http://127.0.0.1:36365/dev/js/sanaa-bridge.js:879:47)\n    at render (http://127.0.0.1:36365/dev/index.html:8413:46)\n    at batch (<anonymous>:30:13)\n    at Object.step (<anonymous>:79:49)\n    at <anonymous>:5:14\n    at <anonymous>:7:5"
+    },
+    {
+      "level": "error",
+      "text": "[SANAA] update callback disabled after 3 errors"
+    }
+  ],
+  "fileBootMs": 3135.5,
+  "fallback": {
+    "bridge": false,
+    "buildings": 957,
+    "frames": 3,
+    "expectedLogs": [
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:36365/missing/js/sanaa-bridge.js"
+      }
+    ]
+  },
+  "phoneBuilds": {
+    "original": {
+      "emulatedMobileViewport": true,
+      "bootMs": 3706.9,
+      "snapshot": {
+        "method": "SANAA-PERF-1",
+        "build": "original",
+        "recordedAt": "2026-12-29T13:12:35.605Z",
+        "bridgeVersion": null,
+        "firstFrameMs": 1000,
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "devicePixelRatio": 1
+        },
+        "canvas": {
+          "width": 390,
+          "height": 844
+        },
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "hardwareConcurrency": 8,
+        "deviceMemoryGiB": 16,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "live": {
+          "samples": 3,
+          "fps": 60,
+          "mean": 16.666666666666668,
+          "p50": 16.66666666666663,
+          "p95": 16.666666666666742,
+          "p99": 16.666666666666742,
+          "over50": 0,
+          "over200": 0
+        },
+        "recording": {
+          "active": true,
+          "elapsedMs": 50.000000000000114,
+          "samples": 3,
+          "fps": 60,
+          "mean": 16.666666666666668,
+          "p50": 16.66666666666663,
+          "p95": 16.666666666666742,
+          "p99": 16.666666666666742,
+          "over50": 0,
+          "over200": 0,
+          "meanDrawCalls": 3685.3333333333335
+        },
+        "draws": {
+          "drawCalls": 3686,
+          "drawElements": 3410,
+          "drawArrays": 276,
+          "triangles": 1773351,
+          "shadowDrawCalls": 187,
+          "mainDrawCalls": 3499
+        },
+        "bridge": null,
+        "memory": {
+          "usedJSHeapSize": 37184853,
+          "totalJSHeapSize": 107376909
+        },
+        "stats": {
+          "buildings": 957,
+          "towers": 17,
+          "innerHouses": 233,
+          "roundabouts": 13,
+          "bridges": 11,
+          "tris": 317200
+        },
+        "sunHour": null,
+        "camera": null
+      },
+      "bridgeDisabled": null,
+      "ui": {
+        "text": "قياس أداء صنعاء — الأصل\nإخفاء\nFPS\n60.0\nزمن الإطار\n16.7 ms\np50 / p95\n16.7 / 16.7 ms\nنداءات الرسم / إطار\n3686\nظلال / رئيسي\n187 / 3499\nالمثلثات / إطار\n1,773,351\nذاكرة JavaScript\n35.5 MiB\nأول إطار\n1.00 s\nدقة العرض\n390×844 @1.00\nتثبيت المشهد المرجعيتسجيل 30 ثانيةعرض / حفظ النتيجة\nاكتمل التسجيل: 60.0 FPS، ‏p95 = 16.7 ms",
+        "left": 6,
+        "right": 316,
+        "top": 76,
+        "bottom": 366.078125
+      },
+      "logs": []
+    },
+    "dev": {
+      "emulatedMobileViewport": true,
+      "bootMs": 2742.3,
+      "snapshot": {
+        "method": "SANAA-PERF-1",
+        "build": "dev",
+        "recordedAt": "2026-12-29T13:12:41.994Z",
+        "bridgeVersion": "1.0.0",
+        "firstFrameMs": 1000,
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "devicePixelRatio": 1
+        },
+        "canvas": {
+          "width": 390,
+          "height": 844
+        },
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "hardwareConcurrency": 8,
+        "deviceMemoryGiB": 16,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "live": {
+          "samples": 3,
+          "fps": 60,
+          "mean": 16.666666666666668,
+          "p50": 16.66666666666663,
+          "p95": 16.666666666666742,
+          "p99": 16.666666666666742,
+          "over50": 0,
+          "over200": 0
+        },
+        "recording": {
+          "active": true,
+          "elapsedMs": 50.000000000000114,
+          "samples": 3,
+          "fps": 60,
+          "mean": 16.666666666666668,
+          "p50": 16.66666666666663,
+          "p95": 16.666666666666742,
+          "p99": 16.666666666666742,
+          "over50": 0,
+          "over200": 0,
+          "meanDrawCalls": 3685.3333333333335
+        },
+        "draws": {
+          "drawCalls": 3686,
+          "drawElements": 3410,
+          "drawArrays": 276,
+          "triangles": 1773351,
+          "shadowDrawCalls": 187,
+          "mainDrawCalls": 3499
+        },
+        "bridge": {
+          "enabled": true,
+          "frames": 4,
+          "samples": 3,
+          "fps": 60,
+          "frameTimeMs": {
+            "mean": 16.666666666666668,
+            "p50": 16.66666666666663,
+            "p95": 16.666666666666742,
+            "p99": 16.666666666666742
+          },
+          "drawCalls": 3686,
+          "drawElements": 3410,
+          "drawArrays": 276,
+          "triangles": 1773351,
+          "shadowDrawCalls": 187,
+          "mainDrawCalls": 3499,
+          "canvas": {
+            "width": 390,
+            "height": 844
+          },
+          "memory": {
+            "usedJSHeapSize": 37385111,
+            "totalJSHeapSize": 107420115
+          }
+        },
+        "memory": {
+          "usedJSHeapSize": 201262818,
+          "totalJSHeapSize": 253213378
+        },
+        "stats": {
+          "buildings": 957,
+          "towers": 17,
+          "innerHouses": 233,
+          "roundabouts": 13,
+          "bridges": 11,
+          "tris": 317200
+        },
+        "sunHour": 9.5,
+        "camera": {
+          "yaw": 0.03,
+          "pitch": 0.19,
+          "dist": 138,
+          "target": [
+            0,
+            11.2,
+            20
+          ],
+          "position": [
+            4.0648877361970115,
+            37.26252750675708,
+            155.45560655673003
+          ],
+          "mode": "explore",
+          "autoOrbit": false
+        }
+      },
+      "bridgeDisabled": {
+        "before": true,
+        "disabled": true,
+        "after": {
+          "enabled": true,
+          "frames": 2,
+          "samples": 1,
+          "fps": 59.99999999999973,
+          "frameTimeMs": {
+            "mean": 16.666666666666742,
+            "p50": 16.666666666666742,
+            "p95": 16.666666666666742,
+            "p99": 16.666666666666742
+          },
+          "drawCalls": 3687,
+          "drawElements": 3411,
+          "drawArrays": 276,
+          "triangles": 1773371,
+          "shadowDrawCalls": 187,
+          "mainDrawCalls": 3500,
+          "canvas": {
+            "width": 390,
+            "height": 844
+          },
+          "memory": {
+            "usedJSHeapSize": 54761911,
+            "totalJSHeapSize": 107682259
+          }
+        }
+      },
+      "ui": {
+        "text": "قياس أداء صنعاء — P0 تطوير\nإخفاء\nFPS\n60.0\nزمن الإطار\n16.7 ms\np50 / p95\n16.7 / 16.7 ms\nنداءات الرسم / إطار\n3687\nظلال / رئيسي\n187 / 3500\nالمثلثات / إطار\n1,773,371\nذاكرة JavaScript\n52.2 MiB\nأول إطار\n1.00 s\nدقة العرض\n390×844 @1.00\nتثبيت المشهد المرجعيتسجيل 30 ثانيةعرض / حفظ النتيجة\nاكتمل التسجيل: 60.0 FPS، ‏p95 = 16.7 ms",
+        "left": 6,
+        "right": 316,
+        "top": 76,
+        "bottom": 366.078125
+      },
+      "logs": []
+    }
+  },
+  "finishedAt": "2026-12-29T13:12:46.255Z",
+  "summary": {
+    "total": 47,
+    "passed": 47,
+    "failed": 0
+  }
+}

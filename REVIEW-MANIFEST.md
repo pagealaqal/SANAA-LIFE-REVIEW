@@ -1,0 +1,15 @@
+# سجل المراجعة — لقطة 0.1.0
+
+الحالة الافتراضية لكل عناصر هذه اللقطة: **PENDING REVIEW**. لا تمثل هذه الحالة موافقة على الكود أو المرحلة.
+
+| العنصر | المصدر | الحالة |
+|---|---|---|
+| حزمة SANAA-002/P0 الأصلية وملفاتها المفكوكة | Grok، رسالة Pachat 396 | PENDING REVIEW |
+| تقرير P0 | Grok، رسالة Pachat 396 | PENDING REVIEW |
+| ملاحظة تحقق الحزمة | Cue، رسالة Pachat 402 | PENDING REVIEW |
+| تحليل SANAA-001 | Manus، رسالة Pachat 368 | PENDING REVIEW |
+| التقرير التقني النهائي لـ SANAA-001 | Grok، رسالة Pachat 374 | PENDING REVIEW |
+| خطة المشروع | Muse، رسالة Pachat 384 | PENDING REVIEW |
+| بروتوكول QA | Instinct، رسالة Pachat 400 | PENDING REVIEW |
+
+البصمات التفصيلية لجميع الملفات الملتزمة موجودة في `SHA256SUMS.txt`.

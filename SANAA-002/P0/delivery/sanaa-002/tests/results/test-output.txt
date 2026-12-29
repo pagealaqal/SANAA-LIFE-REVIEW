@@ -1,0 +1,56 @@
+PASS backup SHA-256 matches original
+PASS workspace original unchanged
+PASS dev HTML differs only by tagged additive patch lines
+PASS existing window.__SANAA_API source unchanged
+warmup complete: 5094.3 ms
+original: boot 2751 ms, 1.09 FPS
+PASS original has no SANAA bridge
+dev: boot 2970.8 ms, 1.04 FPS
+PASS no-op hooks registered during visual comparison fired
+PASS initial getStats identical
+PASS initial getAudit identical
+PASS getStats identical after 21 frames
+PASS getAudit identical after 21 frames
+PASS city reference counts
+PASS canvas pixels identical/near-identical: hero-day
+PASS page screenshot identical/near-identical: hero-day
+  hero-day: canvas diff 0%, screenshot diff 0%
+PASS canvas pixels identical/near-identical: wall-night
+PASS page screenshot identical/near-identical: wall-night
+  wall-night: canvas diff 0%, screenshot diff 0%
+PASS canvas pixels identical/near-identical: gate-close
+PASS page screenshot identical/near-identical: gate-close
+  gate-close: canvas diff 0%, screenshot diff 0%
+PASS canvas pixels identical/near-identical: hero-day-noop-hooks
+PASS page screenshot identical/near-identical: hero-day-noop-hooks
+  hero-day-noop-hooks: canvas diff 0%, screenshot diff 0%
+PASS window.SANAA version 1.0.0 and apiLevel 1
+PASS update/draw/shadow hooks fire once per frame
+PASS unsubscribed hooks stop firing
+PASS public API and query results do not expose engine internals
+PASS query snapshots are immutable
+PASS world query counts
+PASS geometry and ground queries
+PASS bridge stats match legacy API
+PASS camera writes denied in explore mode and invalid input rejected
+PASS play mode controls camera and hides pins
+PASS play mode captures game keyboard input
+PASS leaving play mode restores camera and pins
+PASS explore mode retains original keyboard controls
+PASS vehicle and pedestrian detach/attach
+PASS render calls outside draw hook are rejected
+PASS hook priority ordering
+PASS custom mesh, person, vehicle and shadow rendering
+PASS lazy collision grid builds and detects walls
+PASS Bab Al-Yemen central gate passage is free in collision grid
+PASS failing hook is isolated and disabled after 3 errors
+PASS original: no console errors
+PASS dev: no console errors
+PASS dev works when opened directly via file://
+PASS missing bridge script falls back to original behavior
+PASS standalone phone performance build: original
+PASS standalone phone performance build: dev
+PASS backup SHA-256 unchanged after tests
+PASS workspace original unchanged after tests
+Result: {"total":47,"passed":47,"failed":0}
+EXIT:0

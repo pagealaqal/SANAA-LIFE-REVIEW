@@ -1,0 +1,55 @@
+diff --git a/backup/old-sanaa-original.html b/dev/index.html
+index b48ff17..0a42134 100644
+--- a/dev/index.html
++++ b/dev/index.html
+@@ -998,6 +998,7 @@
+   </dialog>
+ 
+   <p id="live-status" class="sr-only" role="status" aria-live="polite"></p>
++  <script src="js/sanaa-bridge.js"></script><!-- [SANAA-PATCH 0] -->
+   <script>
+   (() => {
+     'use strict';
+@@ -8409,6 +8410,7 @@
+           });
+         }
+ 
++        try { if (__sanaaHooks) __sanaaHooks.update(dt, now); } catch (e) { console.error('[SANAA] update failed', e); } // [SANAA-PATCH 1]
+         // Compute Camera matrices
+         const cp = Math.cos(state.cam.pitch), sp = Math.sin(state.cam.pitch);
+         const cy = Math.cos(state.cam.yaw), sy = Math.sin(state.cam.yaw);
+@@ -8461,6 +8463,7 @@
+           if (state.showTraffic) {
+             for (const v of vehTransforms) drawSh(v.spec.parts[1].mesh, v.mat);
+           }
++          try { if (__sanaaHooks) __sanaaHooks.shadow(drawSh, lightVP, now, dt); } catch (e) { console.error('[SANAA] shadow failed', e); } // [SANAA-PATCH 2]
+           gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+         }
+ 
+@@ -8594,6 +8597,7 @@
+           gl.useProgram(mainProg);
+         }
+ 
++        try { if (__sanaaHooks) __sanaaHooks.draw(vp, camPos, now, dt); } catch (e) { console.error('[SANAA] draw failed', e); } // [SANAA-PATCH 3]
+         // ---- Project Floating Landmark Pins into CSS Viewport Coordinates ----
+         if (state.showPins) {
+           const vw = window.innerWidth;
+@@ -8616,6 +8620,18 @@
+         requestAnimationFrame(render);
+       }
+ 
++      // [SANAA-PATCH 4] bridge install (additive)
++      let __sanaaHooks = null; // [SANAA-PATCH 4]
++      if (window.SanaaBridgeFactory) { // [SANAA-PATCH 4]
++        try { // [SANAA-PATCH 4]
++          __sanaaHooks = window.SanaaBridgeFactory({ apiLevel: 1, gl, canvas, state, vehicles, vehMeshes, // [SANAA-PATCH 4]
++            peds, pedParts, pedArchetypes, meshes, stats, drawMesh, sampleLoopAt, flyTo, Mat4, MeshBuilder, // [SANAA-PATCH 4]
++            mainProg, shadowProg, texCityDiff, texCityEmis, // [SANAA-PATCH 4]
++            geo: { pointInPoly, distToWall, distToRoad, bridgeDeckY, WALL_LOOP, BASTION_CIRCLES, ROAD_PTS, // [SANAA-PATCH 4]
++              OVERPASS_BRIDGES, SAILA_BRIDGE_ZS, SAILA_X, SAILA_HALF_W, SAILA_DEPTH, SAILA_Z_MIN, SAILA_Z_MAX, // [SANAA-PATCH 4]
++              ROUNDABOUTS, LANDMARKS, CAM_PRESETS } }); // [SANAA-PATCH 4]
++        } catch (e) { __sanaaHooks = null; console.error('[SANAA] bridge disabled', e); } // [SANAA-PATCH 4]
++      } // [SANAA-PATCH 4]
+       // First frame ready — gracefully fade loading veil!
+       requestAnimationFrame((now) => {
+         render(now);

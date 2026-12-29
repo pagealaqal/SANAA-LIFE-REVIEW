@@ -1,0 +1,126 @@
+# SANAA-002 — CHANGELOG
+
+## P0 — SANAA Bridge 1.0.0 — 2026-12-29
+
+The original file and its backup are unchanged. All HTML changes are in dev/index.html.
+
+**16 added lines in 5 locations; 0 original lines deleted or modified.**
+
+Every insertion occurs immediately before the listed original line. Removing the lines tagged [SANAA-PATCH n] reconstructs the original byte for byte. Line numbers are 1-based.
+
+| Patch | Original line before insertion | Development lines | Purpose |
+|---|---|---|---|
+| 0 | 1001 | 1001 | Load external bridge script |
+| 1 | 8412 | 8413 | Update hook before camera matrices |
+| 2 | 8464 | 8466 | Shadow hook at end of shadow pass |
+| 3 | 8597 | 8600 | Draw hook after traffic and main scene |
+| 4 | 8619 | 8623–8634 | Install bridge before first frame |
+
+### Patch 0 — Load external bridge script
+
+**Before** (original line 1001):
+
+```html
+  <script>
+```
+
+**After** (development lines 1001–1002):
+
+```html
+  <script src="js/sanaa-bridge.js"></script><!-- [SANAA-PATCH 0] -->
+  <script>
+```
+
+### Patch 1 — Update hook before camera matrices
+
+**Before** (original line 8412):
+
+```js
+        // Compute Camera matrices
+```
+
+**After** (development lines 8413–8414):
+
+```js
+        try { if (__sanaaHooks) __sanaaHooks.update(dt, now); } catch (e) { console.error('[SANAA] update failed', e); } // [SANAA-PATCH 1]
+        // Compute Camera matrices
+```
+
+### Patch 2 — Shadow hook at end of shadow pass
+
+**Before** (original line 8464):
+
+```js
+          gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+```
+
+**After** (development lines 8466–8467):
+
+```js
+          try { if (__sanaaHooks) __sanaaHooks.shadow(drawSh, lightVP, now, dt); } catch (e) { console.error('[SANAA] shadow failed', e); } // [SANAA-PATCH 2]
+          gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+```
+
+### Patch 3 — Draw hook after traffic and main scene
+
+**Before** (original line 8597):
+
+```js
+        // ---- Project Floating Landmark Pins into CSS Viewport Coordinates ----
+```
+
+**After** (development lines 8600–8601):
+
+```js
+        try { if (__sanaaHooks) __sanaaHooks.draw(vp, camPos, now, dt); } catch (e) { console.error('[SANAA] draw failed', e); } // [SANAA-PATCH 3]
+        // ---- Project Floating Landmark Pins into CSS Viewport Coordinates ----
+```
+
+### Patch 4 — Install bridge before first frame
+
+**Before** (original line 8619):
+
+```js
+      // First frame ready — gracefully fade loading veil!
+```
+
+**After** (development lines 8623–8635):
+
+```js
+      // [SANAA-PATCH 4] bridge install (additive)
+      let __sanaaHooks = null; // [SANAA-PATCH 4]
+      if (window.SanaaBridgeFactory) { // [SANAA-PATCH 4]
+        try { // [SANAA-PATCH 4]
+          __sanaaHooks = window.SanaaBridgeFactory({ apiLevel: 1, gl, canvas, state, vehicles, vehMeshes, // [SANAA-PATCH 4]
+            peds, pedParts, pedArchetypes, meshes, stats, drawMesh, sampleLoopAt, flyTo, Mat4, MeshBuilder, // [SANAA-PATCH 4]
+            mainProg, shadowProg, texCityDiff, texCityEmis, // [SANAA-PATCH 4]
+            geo: { pointInPoly, distToWall, distToRoad, bridgeDeckY, WALL_LOOP, BASTION_CIRCLES, ROAD_PTS, // [SANAA-PATCH 4]
+              OVERPASS_BRIDGES, SAILA_BRIDGE_ZS, SAILA_X, SAILA_HALF_W, SAILA_DEPTH, SAILA_Z_MIN, SAILA_Z_MAX, // [SANAA-PATCH 4]
+              ROUNDABOUTS, LANDMARKS, CAM_PRESETS } }); // [SANAA-PATCH 4]
+        } catch (e) { __sanaaHooks = null; console.error('[SANAA] bridge disabled', e); } // [SANAA-PATCH 4]
+      } // [SANAA-PATCH 4]
+      // First frame ready — gracefully fade loading veil!
+```
+
+## New files
+
+- dev/js/sanaa-bridge.js: bridge implementation (new file; no previous content).
+- backup/: read-only original and SHA-256 checksum.
+- tests/: automated browser comparison and recorded results.
+- docs/, reports/: documentation and Arabic P0 report.
+- tools-apply-patches.mjs, tools-patches.json: reproducible patch generation and patch manifest.
+- revert/: patch and restore script.
+
+## Differences from the proposed SANAA-001 implementation details
+
+- File paths follow the SANAA-002 delivery layout: dev/js/sanaa-bridge.js instead of src/core/bridge.js.
+- Collision data is read privately from existing GPU buffers only on the first collision query. This avoids retaining CPU mesh builders and removes the need to modify the scene return/destructuring lines. The initial P0 trial retained those builders and increased JavaScript heap use from 4.24 to 64.54 MiB; the final implementation avoids that overhead.
+- Existing people and vehicle meshes are reused through cached opaque asset handles, so new pedestrian/vehicle builder functions are not passed to the bridge.
+- The bridge supports both the report registration names (onUpdate/onDraw/onShadow) and on("update" | "draw" | "shadow", ...).
+- No game character controller, missions, saving, or automatic mode-switch button was added; these belong to later phases.
+
+## Additional performance support
+
+Added optional SANAA.perf monitoring, disabled by default, and separate standalone phone test builds generated by phone/build.mjs. The phone panel source is phone/perf-panel.js. These additions did not change the HTML patch locations.
+
+Buildings, landmarks, streets, textures, shaders, lighting, and the existing window.__SANAA_API were not changed. No existing function was deleted.
