@@ -126,3 +126,10 @@ The unified report records the four frames over 33 ms, the all-six SHA-256 match
 - The architecture map now contains a revised scope: an isolated player state machine and input adapter only; exact candidate files are listed, measurement files and bridge/landscape internals are out of scope, and no implementation has started.
 - The revised acceptance budget is p50/p95 frame-time increase no greater than 2%, no more than 50 additional draw calls, no more than 50,000 additional triangles, and no JavaScript/runtime failures. Any breach requires owner decision.
 - P1.1 remains blocked pending Gemini 2 review and explicit owner approval of the revised scope. P1.2–P1.4 remain unstarted.
+
+## P1.1-r4 final closure — 2026-12-29
+
+- P1.1-r4 (`v1.1.3`, commit `831d7a2`) is **CLOSED** in the review archive after final independent approvals from Cue (#580), Gemini 2 (#577), and Instinct (#578).
+- The delivery is recorded at `updates/2026-12-29/P1.1-R4-FINAL-REVIEW.md`, including package hash `5232f481…7f0d`, `+249/-0` code/test scope, 6/6 Node tests, and the narrowed performance/allocation claim.
+- P1.2 is now eligible for its own reviewed, controlled start; no P1.2 implementation has been started by this archive update.
+- The official repository, original game files, and out-of-scope camera/rendering/collision/measurement files remain untouched.

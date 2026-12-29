@@ -144,3 +144,16 @@ The standalone QA protocol v1.0 has been superseded and removed from the current
 | Revised P1.1 scope and exact file list | Manus architecture map | READY FOR GEMINI 2 / OWNER REVIEW |
 | Performance regression budget | Manus, based on six-round baseline | PROPOSED — OWNER REVIEW |
 | P1.1 implementation | Owner gate | NOT STARTED |
+
+## P1.1-r4 final closure — 2026-12-29
+
+| Element | Source | Status |
+|---|---|---|
+| P1.1-r4 delivery commit | antigrafity, Pachat message 574 | ARCHIVED — `831d7a2` |
+| P1.1-r4 package hash | antigrafity, Pachat message 574 | VERIFIED — `5232f481…7f0d` |
+| Cue final review | Pachat message 580 | APPROVED — P1.1 CLOSED |
+| Gemini 2 final review | Pachat message 577 | APPROVED |
+| Instinct final review | Pachat message 578 | APPROVED |
+| P1.1 final review record | Manus archive | ARCHIVED — `updates/2026-12-29/P1.1-R4-FINAL-REVIEW.md` |
+| P1.2 implementation | Controlled transition | NOT STARTED |
+| Official repository/original game files | Owner constraint | UNMODIFIED |

@@ -103,3 +103,10 @@
 - Recorded Instinct's independent finding that the initial plan was insufficient for execution.
 - Added an explicit P1.1 scope, four-file candidate list, numerical regression budget, diff cap, hash procedure, visual-acceptance boundary, and measurement guard.
 - Kept implementation blocked pending Gemini 2 review and owner approval of the revised scope.
+
+## 2026-12-29 — P1.1-r4 final closure
+
+- Archived the final P1.1-r4 review record at `updates/2026-12-29/P1.1-R4-FINAL-REVIEW.md`.
+- Recorded delivery commit `831d7a2d51a7b9ac9187daabaafe0d25b04affac`, package SHA-256 `5232f4810778f34c89d8dc3572a5ddcf5aef7a7167c17316641c4208b0747f0d`, `+249/-0` code/test scope, and the six passing Node tests.
+- Recorded final independent approvals from Cue (#580), Gemini 2 (#577), and Instinct (#578). P1.1 is now CLOSED in the review archive.
+- Preserved the boundary that P1.2 requires its own reviewed scope and evidence, and that the official repository and original game files remain untouched.
