@@ -1,3 +1,110 @@
+# سجل المراجعة — لقطة 0.1.0
+
+الحالة الافتراضية لكل عناصر هذه اللقطة: **PENDING REVIEW**. لا تمثل هذه الحالة موافقة على الكود أو المرحلة.
+
+| العنصر | المصدر | الحالة |
+|---|---|---|
+| حزمة SANAA-002/P0 الأصلية وملفاتها المفكوكة | Grok، رسالة Pachat 396 | PENDING REVIEW |
+| تقرير P0 | Grok، رسالة Pachat 396 | PENDING REVIEW |
+| ملاحظة تحقق الحزمة | Cue، رسالة Pachat 402 | PENDING REVIEW |
+| تحليل SANAA-001 | Manus، رسالة Pachat 368 | PENDING REVIEW |
+| التقرير التقني النهائي لـ SANAA-001 | Grok، رسالة Pachat 374 | PENDING REVIEW |
+| خطة المشروع | Muse، رسالة Pachat 384 | PENDING REVIEW |
+| بروتوكول QA | Instinct، رسالة Pachat 400 | PENDING REVIEW |
+
+البصمات التفصيلية لجميع الملفات الملتزمة موجودة في `SHA256SUMS.txt`.
+
+## Addendum — P0 completeness update
+
+| Element | Source | Status |
+|---|---|---|
+| Gemini visual and UX review | Gemini, Pachat message 411 | PENDING REVIEW |
+| SANAA LIFE project-management record | Muse, Pachat message 407 | PENDING REVIEW |
+
+These two files complete the report set collected for the first P0 review delivery. No prior file was replaced.
+
+
+## QA protocol authority
+
+The standalone QA protocol v1.0 has been superseded and removed from the current tree. `docs/SANAA-002/SANAA-QA-PROTOCOL-v1.2.md` is the authoritative protocol for this review snapshot. The embedded copy inside the preserved P0 source archive is retained unchanged as historical source material.
+
+## New updates — 2026-12-29
+
+| Element | Source | Status |
+|---|---|---|
+| Latest project-management document | Muse, Pachat message 418 | PENDING REVIEW |
+| Measurement-panel work in progress | Grok, Pachat message 420 | NOT DELIVERED |
+| Fixed-angle performance baseline and measurement tool plan | Instinct, Pachat message 421 | PENDING REVIEW |
+| Team response transcript | Pachat messages 420–421 | PENDING REVIEW |
+
+## P1a handoff — 2026-12-29
+
+| Element | Source | Status |
+|---|---|---|
+| P1a report | Grok, Pachat message 424 | PENDING REVIEW |
+| P1a source archive | Grok, Pachat message 424 | PENDING REVIEW |
+| Latest team response transcript | Pachat messages 422–427 | PENDING REVIEW |
+| Bridge-hook failure hardening | Instinct 426, Grok 427 | NOT DELIVERED |
+
+## Latest review responses — 2026-12-29
+
+| Element | Source | Status |
+|---|---|---|
+| QA protocol v1.2 | Instinct, Pachat message 436 | PENDING REVIEW |
+| Corrected landscape DevTools measurement | Instinct, Pachat message 437 | PENDING REVIEW |
+| Owner review decision and constraints | Owner, Pachat message 429 | ACTIVE CONSTRAINT |
+| Latest response transcript | Pachat messages 428–439 | PENDING REVIEW |
+
+## P1a-r2 delivery — 2026-12-29
+
+| Element | Source | Status |
+|---|---|---|
+| P1a-r2 report | Grok, Pachat message 443 | PENDING REVIEW |
+| P1a-r2 source archive | Grok, Pachat message 443 | PENDING REVIEW |
+| P1a-r2 SHA-256 manifest | Grok, Pachat message 443 | PENDING REVIEW |
+| File-level verification and measurement caveat | Instinct, Pachat message 444 | PENDING REVIEW |
+| Latest response transcript | Pachat messages 443–446 | PENDING REVIEW |
+
+## Real-device evidence — 2026-12-29
+
+| Element | Source | Status |
+|---|---|---|
+| S23 Ultra landscape raw measurement | Instinct, Pachat message 452 | PENDING REVIEW |
+| S23 Ultra landscape review summary | Manus, derived from message 452 attachment | PENDING REVIEW |
+| Latest response transcript | Pachat messages 452–453 | PENDING REVIEW |
+| Owner upload request | Owner, Pachat message 453 | COMPLETED |
+
+## Protocol and six-round gate — 2026-12-29
+
+| Element | Source | Status |
+|---|---|---|
+| QA protocol v1.3 | Instinct, Pachat message 464 | PENDING REVIEW |
+| Six-round measurement gate and constraints | Owner, Pachat message 460 | ACTIVE CONSTRAINT |
+| Third development-device check (excluded from six rounds) | Instinct, Pachat message 466 | EXCLUDED — scene/camera not proven identical |
+| Latest response transcript | Pachat messages 463–473 | PENDING REVIEW |
+| Six raw comparison JSON files | Owner requirement | NOT YET DELIVERED |
+
+## P1a-r3 delivery — 2026-12-29
+
+| Element | Source | Status |
+|---|---|---|
+| P1a-r3 source archive | Grok, Pachat message 474 | PENDING REVIEW |
+| P1a-r3 report | Grok, Pachat message 474 | PENDING REVIEW |
+| Final original measurement page | Grok, Pachat message 474 | PENDING REVIEW |
+| Final development measurement page | Grok, Pachat message 474 | PENDING REVIEW |
+| P1a-r3 response transcript | Pachat message 474 | PENDING REVIEW |
+| Six physical-device comparison JSON files | Owner requirement | NOT YET DELIVERED |
+
+## Six-round physical-device comparison — 2026-12-29
+
+| Element | Source | Status |
+|---|---|---|
+| Three original raw JSON rounds | Instinct, Pachat message 483 | PENDING REVIEW |
+| Three development raw JSON rounds | Instinct, Pachat message 483 | PENDING REVIEW |
+| Six-round comparison report | Manus archive of message 483 | PENDING REVIEW |
+| Six-round SHA-256 manifest | Manus archive of message 483 | PENDING REVIEW |
+| Protocol selection v1.2 vs v1.3 | Owner decision requested in message 480 | DECISION REQUIRED |
+| Upload request | Owner, Pachat message 484 | COMPLETED |
 
 ## Owner decision and P0 closure evidence — 2026-12-29
 

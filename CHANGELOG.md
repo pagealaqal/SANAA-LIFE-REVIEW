@@ -1,3 +1,81 @@
+# CHANGELOG — SANAA-LIFE-REVIEW
+
+## 2026-12-29 — review snapshot 0.1.0 — PENDING REVIEW
+
+- إنشاء مستودع مراجعة مستقل للمرحلة P0، مع تنظيم الملفات بحسب المرحلة والمصدر.
+- استيراد حزمة P0 الأصلية من Grok وحفظها كما وردت، وفك نسخة تصفح مطابقة؛ لم تُنفّذ سكربتات الحزمة.
+- إضافة تقرير P0، تقرير Manus، التقرير التقني النهائي من Grok، خطة Muse، وبروتوكول QA من Instinct، وملاحظة Cue.
+- إضافة بيان الحالة، المصدر، والبصمات.
+- لا تغييرات برمجية أجراها Manus على المنتج؛ لم تُعدل نسخة المدينة الأصلية.
+
+## 2026-12-29 — P0 completeness addendum
+
+- Added the Gemini visual/UX review from Pachat message 411.
+- Added the latest SANAA LIFE project-management record from Pachat message 407.
+- Preserved the existing P0 snapshot and marked the added records PENDING REVIEW.
+- No official project file was modified and no merge was performed.
+
+## 2026-12-29 — QA protocol 1.1
+
+- Replaced the standalone QA protocol v1.0 with v1.1 from Instinct (Pachat message 415).
+- Recorded v1.1 as the authoritative protocol for the current review tree.
+- Preserved the original P0 source archive unchanged for historical traceability.
+
+## 2026-12-29 — New team responses and project update
+
+- Replaced the project-management document with the newer version attached in Pachat message 418.
+- Added `updates/2026-12-29/TEAM-RESPONSES.md` containing the new Grok and Instinct responses (messages 420–421) and attachment provenance.
+- Recorded the current P0/P1 status without marking any unfinished work as complete.
+
+## 2026-12-29 — P1a handoff and latest responses
+
+- Added the P1a report and source archive from Grok (Pachat message 424).
+- Added the latest team response record for messages 422–427.
+- Recorded the two engineering follow-ups from Instinct message 426 and Grok's pending corrected package in message 427.
+- Kept the transition to the player-system P1 explicitly pending owner phone validation and approval.
+
+## 2026-12-29 — QA protocol 1.2 and latest review responses
+
+- Replaced the active standalone QA protocol v1.1 with v1.2 from Instinct (Pachat message 436).
+- Added the latest review response record for messages 428–439, including the corrected measurement claim, owner decision, agent acknowledgements, and upload request.
+- Recorded the DevTools-based landscape result as emulated-device evidence only; the physical S23 Ultra check remains outstanding.
+
+## 2026-12-29 — P1a-r2 delivery
+
+- Added P1a-r2 report, source archive, and SHA-256 manifest from Grok (Pachat message 443).
+- Added Instinct's file-level verification and Grok's documentation follow-up (messages 444–445).
+- Added the response record for messages 443–446 and preserved the owner's upload request.
+- Kept P0 PENDING REVIEW and did not start player-system P1.
+
+## 2026-12-29 — Real-device S23 Ultra report
+
+- Added the raw landscape measurement export from the owner's physical Samsung Galaxy S23 Ultra (Pachat message 452) and a review summary.
+- Added the response transcript for messages 452–453 and recorded the owner's request to upload the new reports.
+- Preserved a discrepancy between the message prose and raw JSON metrics for owner review; retained PENDING REVIEW and did not start P1.
+
+## 2026-12-29 — Measurement scope clarification
+
+- Added Instinct's message 457 clarification that `test.summary` and `live` cover different time windows, not conflicting measurements.
+- Updated the S23 Ultra review summary to label both values and use the post-warmup `test.summary` as the performance reference.
+
+## 2026-12-29 — QA protocol v1.3 and six-round gate
+
+- Archived Instinct's QA protocol v1.3 from Pachat message 464 without replacing v1.2.
+- Recorded the owner's requirement for three original and three development rounds on the same Galaxy S23 Ultra under identical conditions.
+- Recorded that the third development check is excluded from the six-round comparison because scene/camera identity was not proven; Grok is preparing protocol-version and camera-state evidence before the six rounds.
+- Added response transcript for messages 463–473. P0 remains PENDING REVIEW and P1 remains blocked.
+
+## 2026-12-29 — P1a-r3 delivery
+
+- Archived Grok's P1a-r3 source archive, report, and final original/development measurement pages from Pachat message 474.
+- Recorded protocol v1.3 export, scene/camera locking, invalidation rules, and the required alternating 3+3 physical-device workflow.
+- Preserved PENDING REVIEW: the six raw physical-device comparison JSON files are not yet delivered, P0 is not approved, and P1 remains blocked.
+
+## 2026-12-29 — P1a-r3 operational verification
+
+- Added Instinct's operational verification of both P1a-r3 measurement pages from Pachat message 477.
+- Recorded matching engine-derived camera state, v1.3 exports, valid measurements, and the original/r3 development fingerprints.
+- Marked the six-round gate open while preserving the outstanding six physical-device JSON requirement and PENDING REVIEW status.
 
 ## 2026-12-29 — owner protocol decision and P0 closure evidence
 
