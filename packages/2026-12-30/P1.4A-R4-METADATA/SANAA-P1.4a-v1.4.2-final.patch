@@ -1,0 +1,279 @@
+diff --git a/SANAA-002/P1.4a/DELIVERY-METADATA.md b/SANAA-002/P1.4a/DELIVERY-METADATA.md
+new file mode 100644
+index 0000000..ff1f28f
+--- /dev/null
++++ b/SANAA-002/P1.4a/DELIVERY-METADATA.md
+@@ -0,0 +1,13 @@
++# P1.4a-r2 isolated delivery — Player Collision & Grounding (`v1.4.2`)
++
++- Canonical implementation: `resolveMove(prevPos, nextPos, opts)` matching the real bridge signatures `isBlocked(x,z,y)`, `queryCircle(x,z,r,y) -> {hit,nx,nz,depth}`, `raycast2D(x0,z0,x1,z1,y)`, `groundHeightAt(x,z,refY)`, and `bounds`.
++- Branch: `p1.4a-collision-delivery`; base remains approved P1.3-r3 `e8433c14c55b56d13764705d754695e9a6b7561c`.
++- r2 fixes: full rollback to exact `prevPos`, `MAX_DEPTH_RATIO=2`, reject previous positions outside bounds, `MAX_SUBSTEPS=32`, and explicit degraded output when `raycast2D` is absent.
++- Cue #804 / Instinct #815 contract correction: `queryCircle` may return bare `{hit:false}`; omitted contact fields are valid only in that no-hit case. Present non-finite `nx`, `nz`, or `depth` values fail closed with `invalid_circle_result`; `hit:true` requires all three fields to be present and finite.
++- Integration note: `substeps_exceeded` is a collision-resolution rejection for ordinary movement. Respawn/teleport callers must use direct validated placement rather than silently treating teleport as a normal movement step.
++- Actual acceptance command: `node --test SANAA-002/P1.4a/tests/p1.4a-collision-test.mjs`.
++- No `main`, r1, P1.2, P1.3, `sanaa-bridge.js`, or camera/player wiring is changed. No merge has occurred.
++- Security scope: no timers, animation frames, listeners, network, secret reads, `eval`, or process execution in the new module.
++- Size decision: the owner delegated the technical decision to Manus 2. The original `<=180` line cap is waived for this isolated delivery because the 129-line resolver and 88-line acceptance test keep the bridge contract, fail-closed checks, and reproductions readable; no line compression will be used to hide safety logic. The measured total is 217 new lines for those two files.
++- Delivery artifacts are regenerated from the current branch base; any earlier patch based on another commit is not authoritative.
++- Rollback: reset the isolated branch to `e8433c14c55b56d13764705d754695e9a6b7561c` or revert the P1.4a commits.
+diff --git a/SANAA-002/P1.4a/P1.4a-SHA256.txt b/SANAA-002/P1.4a/P1.4a-SHA256.txt
+new file mode 100644
+index 0000000..d8b012b
+--- /dev/null
++++ b/SANAA-002/P1.4a/P1.4a-SHA256.txt
+@@ -0,0 +1,4 @@
++cefa2a901116cd4f372ab3e976905479a947f361a8bedadd85fbb38ab062638d  SANAA-002/P1.4a/dev/js/sanaa-collision.js
++32c1be46a2c30c8a6f7fccb9d5bff1852bdbbcf92f834d9f052d5d3fbd8b23ef  SANAA-002/P1.4a/tests/p1.4a-collision-test.mjs
++ff2807d07dba7e31ad836d3c7205535727e34f96405e8d02185d98193d47db62  SANAA-002/P1.4a/docs/P1.4A-COLLISION.md
++36f1e7c653a8fc69b02fe779cbf804f7a1c9ad4bce8357c4a78f65eb896577dd  SANAA-002/P1.4a/DELIVERY-METADATA.md
+diff --git a/SANAA-002/P1.4a/dev/js/sanaa-collision.js b/SANAA-002/P1.4a/dev/js/sanaa-collision.js
+new file mode 100644
+index 0000000..b394749
+--- /dev/null
++++ b/SANAA-002/P1.4a/dev/js/sanaa-collision.js
+@@ -0,0 +1,129 @@
++(() => {
++  'use strict';
++
++  const DEFAULT_BOUNDS = Object.freeze({ minX: -1050, maxX: 750, minZ: -1050, maxZ: 1260 });
++  const CONFIG = Object.freeze({
++    PLAYER_RADIUS: 0.35, GROUND_EPS: 0.05, MAX_RESOLVE_ITERS: 3, MAX_SUBSTEP_DIST: 0.35, MAX_SUBSTEPS: 32, MAX_DEPTH_RATIO: 2,
++  });
++  const isFin = (v) => typeof v === 'number' && Number.isFinite(v);
++  const validVec3 = (p) => Boolean(p && typeof p === 'object' && isFin(p.x) && isFin(p.y) && isFin(p.z));
++  const validBounds = (b, r) => Boolean(b && typeof b === 'object' && isFin(b.minX) && isFin(b.maxX) && isFin(b.minZ) && isFin(b.maxZ) && b.minX + r <= b.maxX - r && b.minZ + r <= b.maxZ - r);
++  const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
++  const freezeRes = (ok, reason, pos, blocked, grounded, groundY, hit, nx, nz, depth, clamped, degraded, degReason) => Object.freeze({
++    ok, reason: reason || null, position: Object.freeze({ x: pos.x, y: pos.y, z: pos.z }), blocked: Boolean(blocked), grounded: Boolean(grounded), groundY,
++    hit: Boolean(hit), normal: Object.freeze({ x: nx, z: nz }), depth, clampedByBounds: Boolean(clamped), degraded: Boolean(degraded), degradedReason: degReason || null,
++  });
++
++  function createCollisionSystem(deps) {
++    const d = deps && typeof deps === 'object' ? deps : {};
++    const defaultBounds = d.bounds || DEFAULT_BOUNDS;
++    const isBlockedFn = typeof d.isBlocked === 'function' ? d.isBlocked : null;
++    const queryCircleFn = typeof d.queryCircle === 'function' ? d.queryCircle : null;
++    const raycast2DFn = typeof d.raycast2D === 'function' ? d.raycast2D : null;
++    const groundHeightAtFn = typeof d.groundHeightAt === 'function' ? d.groundHeightAt : null;
++    const degraded = !raycast2DFn;
++    const degReason = degraded ? 'missing_raycast2d' : null;
++
++    const safeGround = (x, z, refY) => {
++      if (!groundHeightAtFn) return { ok: false, reason: 'missing_ground_fn' };
++      try { const y = groundHeightAtFn(x, z, refY); return isFin(y) ? { ok: true, y } : { ok: false, reason: 'invalid_ground_y' }; } catch (_) { return { ok: false, reason: 'ground_query_error' }; }
++    };
++    const safeBlocked = (x, z, y) => {
++      if (!isBlockedFn) return { ok: false, reason: 'missing_blocked_fn' };
++      try { const b = isBlockedFn(x, z, y); return typeof b === 'boolean' ? { ok: true, blocked: b } : { ok: false, reason: 'invalid_blocked_result' }; } catch (_) { return { ok: false, reason: 'blocked_query_error' }; }
++    };
++    const safeCircle = (x, z, r, y) => {
++      if (!queryCircleFn) return { ok: false, reason: 'missing_circle_fn' };
++      try {
++        const c = queryCircleFn(x, z, r, y);
++        if (!c || typeof c !== 'object' || typeof c.hit !== 'boolean') return { ok: false, reason: 'invalid_circle_result' };
++        const has = (key) => Object.prototype.hasOwnProperty.call(c, key);
++        if ((!has('nx') || !isFin(c.nx)) && has('nx')) return { ok: false, reason: 'invalid_circle_result' };
++        if ((!has('nz') || !isFin(c.nz)) && has('nz')) return { ok: false, reason: 'invalid_circle_result' };
++        if ((!has('depth') || !isFin(c.depth)) && has('depth')) return { ok: false, reason: 'invalid_circle_result' };
++        if (!c.hit) return { ok: true, hit: false, nx: 0, nz: 0, depth: 0 };
++        if (!has('nx') || !has('nz') || !has('depth') || c.depth < 0) return { ok: false, reason: 'invalid_circle_result' };
++        if (c.depth > r * CONFIG.MAX_DEPTH_RATIO) return { ok: false, reason: 'invalid_circle_depth' };
++        const nl = Math.hypot(c.nx, c.nz);
++        return isFin(nl) && nl > 1e-6 ? { ok: true, hit: true, nx: c.nx / nl, nz: c.nz / nl, depth: c.depth } : { ok: false, reason: 'invalid_circle_normal' };
++      } catch (_) { return { ok: false, reason: 'circle_query_error' }; }
++    };
++    const safeRay = (x0, z0, x1, z1, y) => {
++      if (!raycast2DFn) return { ok: true, skip: true };
++      try {
++        const res = raycast2DFn(x0, z0, x1, z1, y);
++        if (!res || typeof res !== 'object' || typeof res.hit !== 'boolean') return { ok: false, reason: 'invalid_ray_result' };
++        if (!res.hit) return { ok: true, hit: false };
++        return isFin(res.x) && isFin(res.z) && isFin(res.t) && res.t >= 0 && res.t <= 1 ? { ok: true, hit: true, t: res.t } : { ok: false, reason: 'invalid_ray_result' };
++      } catch (_) { return { ok: false, reason: 'ray_query_error' }; }
++    };
++
++    function resolveMove(prevPos, nextPos, opts) {
++      const o = opts && typeof opts === 'object' ? opts : {};
++      const fb = validVec3(prevPos) ? { x: prevPos.x, y: prevPos.y, z: prevPos.z } : { x: 0, y: 0, z: 0 };
++      const fail = (reason) => freezeRes(false, reason, fb, true, false, fb.y, false, 0, 0, 0, false, degraded, degReason);
++      if (!validVec3(prevPos) || !validVec3(nextPos)) return fail('invalid_position');
++      const r = o.radius === undefined ? CONFIG.PLAYER_RADIUS : o.radius;
++      if (!isFin(r) || r <= 0 || r > 20) return fail('invalid_radius');
++      const b = o.bounds || defaultBounds;
++      if (!validBounds(b, r)) return fail('invalid_bounds');
++      const refY = prevPos.y, minX = b.minX + r, maxX = b.maxX - r, minZ = b.minZ + r, maxZ = b.maxZ - r;
++      if (prevPos.x < minX || prevPos.x > maxX || prevPos.z < minZ || prevPos.z > maxZ) return fail('prev_out_of_bounds');
++      let tx = clamp(nextPos.x, minX, maxX), tz = clamp(nextPos.z, minZ, maxZ);
++      let clamped = tx !== nextPos.x || tz !== nextPos.z;
++      const moveDist = Math.hypot(tx - prevPos.x, tz - prevPos.z);
++      if (!isFin(moveDist)) return fail('non_finite_position');
++      let blocked = clamped, hitAny = false, lastNx = 0, lastNz = 0, maxDepth = 0;
++      if (moveDist > 0) {
++        const ray = safeRay(prevPos.x, prevPos.z, tx, tz, refY);
++        if (!ray.ok) return fail(ray.reason);
++        if (ray.hit) {
++          const backT = Math.max(0, ray.t - Math.min(0.02, r / Math.max(moveDist, 1e-6)));
++          tx = prevPos.x + (tx - prevPos.x) * backT; tz = prevPos.z + (tz - prevPos.z) * backT; blocked = true; hitAny = true;
++        }
++      }
++      const remDist = Math.hypot(tx - prevPos.x, tz - prevPos.z);
++      const steps = Math.max(1, Math.ceil(remDist / CONFIG.MAX_SUBSTEP_DIST));
++      if (steps > CONFIG.MAX_SUBSTEPS) return fail('substeps_exceeded');
++      let sx = prevPos.x, sz = prevPos.z;
++      for (let s = 1; s <= steps; s++) {
++        const f = s / steps; const rawX = prevPos.x + (tx - prevPos.x) * f, rawZ = prevPos.z + (tz - prevPos.z) * f;
++        let cx = clamp(rawX, minX, maxX), cz = clamp(rawZ, minZ, maxZ);
++        if (cx !== rawX || cz !== rawZ) clamped = true;
++        let stepOk = false;
++        for (let it = 0; it < CONFIG.MAX_RESOLVE_ITERS; it++) {
++          const qc = safeCircle(cx, cz, r, refY);
++          if (!qc.ok) return fail(qc.reason);
++          if (!qc.hit) { stepOk = true; break; }
++          hitAny = true; blocked = true; lastNx = qc.nx; lastNz = qc.nz; if (qc.depth > maxDepth) maxDepth = qc.depth;
++          cx = clamp(cx + qc.nx * qc.depth, minX, maxX); cz = clamp(cz + qc.nz * qc.depth, minZ, maxZ);
++          if (!isFin(cx) || !isFin(cz)) return fail('non_finite_position');
++        }
++        if (!stepOk) {
++          const recheck = safeCircle(cx, cz, r, refY);
++          if (!recheck.ok) return fail(recheck.reason);
++          if (recheck.hit) return fail('resolve_exhausted');
++        }
++        const blk = safeBlocked(cx, cz, refY);
++        if (!blk.ok) return fail(blk.reason);
++        if (blk.blocked) { blocked = true; hitAny = true; break; }
++        sx = cx; sz = cz;
++      }
++      sx = clamp(sx, minX, maxX); sz = clamp(sz, minZ, maxZ);
++      const finalBlk = safeBlocked(sx, sz, refY);
++      if (!finalBlk.ok || finalBlk.blocked) return fail(finalBlk.ok ? 'final_blocked' : finalBlk.reason);
++      const g = safeGround(sx, sz, refY);
++      if (!g.ok) return fail(g.reason);
++      const grounded = prevPos.y >= nextPos.y && nextPos.y <= g.y + CONFIG.GROUND_EPS;
++      return freezeRes(true, null, { x: sx, y: grounded ? g.y : nextPos.y, z: sz }, blocked, grounded, g.y, hitAny, lastNx, lastNz, maxDepth, clamped, degraded, degReason);
++    }
++
++    return Object.freeze({ version: '1.4.2', CONFIG, DEFAULT_BOUNDS, resolveMove });
++  }
++
++  const core = { version: '1.4.2', CONFIG, DEFAULT_BOUNDS, createCollisionSystem };
++  if (typeof module !== 'undefined' && module.exports) module.exports = core;
++  if (typeof window !== 'undefined' && !window.SanaaCollision) {
++    try { Object.defineProperty(window, 'SanaaCollision', { value: Object.freeze({ ...core }), writable: false, configurable: false, enumerable: true }); } catch (err) { try { console.error('[SANAA] P1.4a-r2 collision init failed safely', err); } catch (_) {} }
++  }
++})();
+diff --git a/SANAA-002/P1.4a/docs/P1.4A-COLLISION.md b/SANAA-002/P1.4a/docs/P1.4A-COLLISION.md
+new file mode 100644
+index 0000000..687e4e4
+--- /dev/null
++++ b/SANAA-002/P1.4a/docs/P1.4A-COLLISION.md
+@@ -0,0 +1,15 @@
++# SANAA-002 / P1.4a-r2 — Player Collision & Grounding (`v1.4.2`)
++
++## Scope & Bridge Contract (`#731`, `#736`, `#787`, `#789`, `#792`, `#793`, `#794`, `#795`)
++- Single canonical implementation matching real `sanaa-bridge.js` API: `resolveMove(prevPos, nextPos, opts)` with injected `{ isBlocked(x, z, y), queryCircle(x, z, r, y) -> {hit, nx, nz, depth}, raycast2D(x0, z0, x1, z1, y), groundHeightAt(x, z, refY), bounds }`.
++- Isolated module under `SANAA-002/P1.4a/` (zero edits to `main`, `P1.1–P1.3`, or `sanaa-bridge.js`; separate from `P1.4b` `interact`).
++- **Constants:** `PLAYER_RADIUS=0.35 m`, `GROUND_EPS=0.05 m`, `MAX_RESOLVE_ITERS=3`, `MAX_SUBSTEP_DIST=0.35 m`, `MAX_SUBSTEPS=32`, `MAX_DEPTH_RATIO=2` (`depth <= 2*r`), `DEFAULT_BOUNDS={ minX:-1050, maxX:750, minZ:-1050, maxZ:1260 }`.
++- **r2 fixes:**
++  1. Full rollback to exact `prevPos` (`ok:false, reason:'resolve_exhausted'`) if 3 push-out iterations are exhausted on any substep (including after earlier substeps succeeded).
++  2. `depth` upper cap (`<= 2 * radius`); larger values return `ok:false, reason:'invalid_circle_depth'` and `prevPos`.
++  3. Reject `prevPos` outside bounds (`ok:false, reason:'prev_out_of_bounds'`) instead of teleporting inside.
++  4. Hard `MAX_SUBSTEPS=32` cap (`ok:false, reason:'substeps_exceeded'`) preventing 286-substep frame spikes.
++  5. Explicit `degraded: true, degradedReason: 'missing_raycast2d'` when `raycast2D` is omitted (no silent degradation).
++- **Cue #804 / Instinct #815 contract correction:** when `hit:false`, omitted `nx`, `nz`, or `depth` fields are valid because no contact normal or penetration depth exists; any field that is present but non-finite still fails closed with `invalid_circle_result` and the exact `prevPos`. When `hit:true`, all three fields are required and finite, with non-negative `depth` and a non-zero finite normal.
++- **Respawn/teleport:** `substeps_exceeded` is a rejection for ordinary movement resolution. Respawn and scene-transfer callers must use a separate direct, validated placement path rather than silently passing a long teleport through collision movement.
++- **Rollback:** restore `a6108f0ee6f5a5c6ed171ab9dc467365b29ee59b` or delete the `p1.4a-collision` branch.
+diff --git a/SANAA-002/P1.4a/tests/p1.4a-collision-test.mjs b/SANAA-002/P1.4a/tests/p1.4a-collision-test.mjs
+new file mode 100644
+index 0000000..2ff7d0a
+--- /dev/null
++++ b/SANAA-002/P1.4a/tests/p1.4a-collision-test.mjs
+@@ -0,0 +1,88 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import path from 'node:path';
++import { fileURLToPath } from 'node:url';
++import { createRequire } from 'node:module';
++
++const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
++const src = fs.readFileSync(path.join(root, 'dev/js/sanaa-collision.js'), 'utf8');
++const { createCollisionSystem, CONFIG, DEFAULT_BOUNDS, version } = createRequire(import.meta.url)('../dev/js/sanaa-collision.js');
++const noRay = (extra = {}) => ({ isBlocked: () => false, queryCircle: () => ({ hit: false, nx: 0, nz: 0, depth: 0 }), groundHeightAt: () => 0.06, ...extra });
++const fullDeps = (extra = {}) => noRay({ raycast2D: () => ({ hit: false }), ...extra });
++const near = (a, b, eps = 1e-6) => Math.abs(a - b) < eps;
++
++test('exports, deep freeze, non-mutation, raycast2D degraded disclosure, and static guarantees', () => {
++  assert.equal(version, '1.4.2');
++  assert.deepEqual(CONFIG, { PLAYER_RADIUS: 0.35, GROUND_EPS: 0.05, MAX_RESOLVE_ITERS: 3, MAX_SUBSTEP_DIST: 0.35, MAX_SUBSTEPS: 32, MAX_DEPTH_RATIO: 2 });
++  assert.deepEqual(DEFAULT_BOUNDS, { minX: -1050, maxX: 750, minZ: -1050, maxZ: 1260 });
++  const prev = { x: 0, y: 0.06, z: 0 }, next = { x: 1, y: 0.06, z: 2 };
++  const rOk = createCollisionSystem(fullDeps()).resolveMove(prev, next);
++  assert.equal(rOk.ok && !rOk.degraded && rOk.degradedReason === null && rOk.grounded && !rOk.blocked, true);
++  assert.equal(Object.isFrozen(rOk) && Object.isFrozen(rOk.position) && Object.isFrozen(rOk.normal), true);
++  assert.deepEqual([prev.x, prev.y, prev.z, next.x, next.y, next.z], [0, 0.06, 0, 1, 0.06, 2]);
++  const rDeg = createCollisionSystem(noRay()).resolveMove(prev, next);
++  assert.equal(rDeg.ok && rDeg.degraded === true && rDeg.degradedReason === 'missing_raycast2d', true);
++  assert.equal(/requestAnimationFrame|setInterval|setTimeout|addEventListener|preventDefault|stopPropagation|https?:\/\/|fetch\(|child_process|eval\(|process\.env/.test(src), false);
++});
++
++test('bounds clamp on all 4 sides and reject prevPos outside bounds', () => {
++  const sys = createCollisionSystem(fullDeps()), b = { minX: -10, maxX: 10, minZ: -10, maxZ: 10 }, r = CONFIG.PLAYER_RADIUS;
++  assert.equal(near(sys.resolveMove({ x: 0, y: 0.06, z: 0 }, { x: -20, y: 0.06, z: 0 }, { bounds: b }).position.x, -10 + r), true);
++  assert.equal(near(sys.resolveMove({ x: 0, y: 0.06, z: 0 }, { x: 20, y: 0.06, z: 0 }, { bounds: b }).position.x, 10 - r), true);
++  assert.equal(near(sys.resolveMove({ x: 0, y: 0.06, z: 0 }, { x: 0, y: 0.06, z: -20 }, { bounds: b }).position.z, -10 + r), true);
++  assert.equal(near(sys.resolveMove({ x: 0, y: 0.06, z: 0 }, { x: 0, y: 0.06, z: 20 }, { bounds: b }).position.z, 10 - r), true);
++  const outPrev = sys.resolveMove({ x: -20, y: 0.06, z: 0 }, { x: -19, y: 0.06, z: 0 }, { bounds: b });
++  assert.equal(outPrev.ok === false && outPrev.reason === 'prev_out_of_bounds' && outPrev.position.x === -20 && outPrev.blocked, true);
++});
++
++test('anti-tunneling (substeps & raycast2D) and hard MAX_SUBSTEPS=32 cap', () => {
++  const rSub = createCollisionSystem(noRay({ isBlocked: (x, z) => z >= 2.0 && z <= 2.2 })).resolveMove({ x: 0, y: 0.06, z: 0 }, { x: 0, y: 0.06, z: 5 });
++  assert.equal(rSub.ok && rSub.blocked && rSub.position.z < 2.0, true);
++  const rRay = createCollisionSystem(fullDeps({ raycast2D: (x0, z0, x1, z1) => ({ hit: true, x: 0, z: 2.0, t: (2.0 - z0) / (z1 - z0) }) })).resolveMove({ x: 0, y: 0.06, z: 0 }, { x: 0, y: 0.06, z: 10 });
++  assert.equal(rRay.ok && rRay.blocked && rRay.hit && rRay.position.z < 2.0, true);
++  const rCap = createCollisionSystem(noRay()).resolveMove({ x: 0, y: 0.06, z: 0 }, { x: 0, y: 0.06, z: 20 });
++  assert.equal(rCap.ok === false && rCap.reason === 'substeps_exceeded' && rCap.position.z === 0, true);
++});
++
++test('grounding respects descending/GROUND_EPS and passes refY for two elevation layers', () => {
++  const seen = [];
++  const sys = createCollisionSystem(fullDeps({ groundHeightAt: (x, z, refY) => { seen.push(refY); return refY > 3 ? 5.0 : 0.06; } }));
++  const up = sys.resolveMove({ x: 0, y: 0.06, z: 0 }, { x: 0, y: 0.1, z: 0.5 });
++  const deck = sys.resolveMove({ x: 0, y: 5.02, z: 0 }, { x: 0, y: 5.01, z: 0.5 });
++  assert.equal(up.ok && !up.grounded && near(up.position.y, 0.1) && deck.ok && deck.grounded && near(deck.position.y, 5.0), true);
++  assert.deepEqual(seen, [0.06, 5.02]);
++});
++
++test('full rollback on later substep exhaustion, depth cap, bad/throwing deps, and invalid inputs', () => {
++  // Reproduces Cue #787: substep 1 passes (z<0.6), later substep exhausts 3 iters -> MUST return exact prevPos (z=0).
++  const rLater = createCollisionSystem(fullDeps({ queryCircle: (x, z) => (z >= 0.6 ? { hit: true, nx: 0, nz: -1, depth: 0.01 } : { hit: false, nx: 0, nz: 0, depth: 0 }) })).resolveMove({ x: 0, y: 0.06, z: 0 }, { x: 0, y: 0.06, z: 1 });
++  assert.equal(rLater.ok === false && rLater.reason === 'resolve_exhausted' && rLater.blocked && rLater.position.z === 0, true);
++  // Reproduces muse2 #789: absurd depth=1e9 rejected cleanly with ok:false and prevPos.
++  let once = true;
++  const rHuge = createCollisionSystem(fullDeps({ queryCircle: () => (once ? (once = false, { hit: true, nx: 1, nz: 0, depth: 1e9 }) : { hit: false, nx: 0, nz: 0, depth: 0 }) })).resolveMove({ x: 0, y: 0.06, z: 0 }, { x: 0.5, y: 0.06, z: 0 });
++  assert.equal(rHuge.ok === false && rHuge.reason === 'invalid_circle_depth' && rHuge.position.x === 0, true);
++  const badDeps = [
++    fullDeps({ queryCircle: () => ({ hit: true, nx: 0, nz: 0, depth: 0.2 }) }),
++    fullDeps({ queryCircle: () => ({ hit: true, nx: 1, nz: 0, depth: NaN }) }),
++    fullDeps({ queryCircle: () => { throw new Error('boom'); } }),
++    fullDeps({ groundHeightAt: () => Infinity }),
++    fullDeps({ isBlocked: () => { throw new Error('boom'); } }),
++    fullDeps({ raycast2D: () => ({ hit: true, x: 0, z: 0, t: NaN }) }),
++  ];
++  for (const deps of badDeps) {
++    const r = createCollisionSystem(deps).resolveMove({ x: 2, y: 0.06, z: 3 }, { x: 2.2, y: 0.06, z: 3 });
++    assert.equal(r.ok === false && r.blocked && r.position.x === 2 && r.position.z === 3, true);
++  }
++  for (const bad of [{ hit: false, nx: NaN, nz: 0, depth: 0 }, { hit: false, nx: 0, nz: Infinity, depth: 0 }, { hit: false, nx: 0, nz: 0, depth: NaN }]) {
++    const r = createCollisionSystem(fullDeps({ queryCircle: () => bad })).resolveMove({ x: 2, y: 0.06, z: 3 }, { x: 2.2, y: 0.06, z: 3 });
++    assert.equal(r.ok === false && r.reason === 'invalid_circle_result' && r.position.x === 2 && r.position.z === 3, true);
++  }
++  const bareNoHit = createCollisionSystem(fullDeps({ queryCircle: () => ({ hit: false }) })).resolveMove({ x: 2, y: 0.06, z: 3 }, { x: 2.2, y: 0.06, z: 3 });
++  assert.equal(bareNoHit.ok && bareNoHit.position.x > 2 && bareNoHit.reason === null, true);
++  const hitMissing = createCollisionSystem(fullDeps({ queryCircle: () => ({ hit: true, nx: 1, nz: 0 }) })).resolveMove({ x: 2, y: 0.06, z: 3 }, { x: 2.2, y: 0.06, z: 3 });
++  assert.equal(hitMissing.ok === false && hitMissing.reason === 'invalid_circle_result' && hitMissing.position.x === 2, true);
++  assert.equal(createCollisionSystem(fullDeps()).resolveMove({ x: NaN, y: 0, z: 0 }, { x: 0, y: 0, z: 0 }).ok, false);
++  assert.equal(createCollisionSystem(fullDeps()).resolveMove({ x: 0, y: 0, z: 0 }, { x: 1, y: 0, z: 0 }, { radius: -1 }).ok, false);
++  assert.equal(createCollisionSystem(fullDeps()).resolveMove({ x: 0, y: 0, z: 0 }, { x: 1, y: 0, z: 0 }, { bounds: { minX: 0, maxX: 0.2, minZ: 0, maxZ: 10 } }).ok, false);
++});
