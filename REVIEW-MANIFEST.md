@@ -64,3 +64,12 @@ The standalone QA protocol v1.0 has been superseded and removed from the current
 | P1a-r2 SHA-256 manifest | Grok, Pachat message 443 | PENDING REVIEW |
 | File-level verification and measurement caveat | Instinct, Pachat message 444 | PENDING REVIEW |
 | Latest response transcript | Pachat messages 443–446 | PENDING REVIEW |
+
+## Real-device evidence — 2026-12-29
+
+| Element | Source | Status |
+|---|---|---|
+| S23 Ultra landscape raw measurement | Instinct, Pachat message 452 | PENDING REVIEW |
+| S23 Ultra landscape review summary | Manus, derived from message 452 attachment | PENDING REVIEW |
+| Latest response transcript | Pachat messages 452–453 | PENDING REVIEW |
+| Owner upload request | Owner, Pachat message 453 | COMPLETED |

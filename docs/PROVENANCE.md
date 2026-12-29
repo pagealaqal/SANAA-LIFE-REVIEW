@@ -53,3 +53,9 @@
 - `SANAA-002/P1a-r2/reports/P1a-r2-SHA256.txt` — Grok, Pachat message 443.
 - `SANAA-002/P1a-r2/source-archive/sanaa-002-P1a-r2.zip` — Grok, Pachat message 443; transferred in chunks after transient network interruptions and validated with `unzip -t`.
 - `updates/2026-12-29/TEAM-RESPONSES-443-446.md` — response record for Grok, Instinct, and the owner upload request.
+
+## Real-device update — 2026-12-29
+
+- `SANAA-002/real-device/2026-12-29-landscape/raw/SANAA-real-device-S23Ultra-landscape-2026-12-29.json` — attachment from Instinct, Pachat message 452; downloaded with authenticated ranged transfer, size 1,253,377 bytes, JSON validation passed.
+- `SANAA-002/real-device/2026-12-29-landscape/reports/S23Ultra-landscape-report.md` — Manus review summary derived from the raw attachment; raw values remain authoritative and the prose/JSON discrepancy is flagged.
+- `updates/2026-12-29/TEAM-RESPONSES-452-453.md` — response transcript and owner upload request.

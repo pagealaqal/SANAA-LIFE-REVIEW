@@ -59,3 +59,9 @@ QA protocol v1.1 (Pachat message 415) is now authoritative for the current revie
 - Instinct verified the fixes from the files and noted that measurements after bridge disablement are invalid because the bridge also supplies the counter; the warning must be respected.
 - Reported validation is Chromium/headless emulation only. Physical Galaxy S23 Ultra testing remains outstanding.
 - P0 remains **PENDING REVIEW** and P1 remains frozen pending the owner's explicit approval.
+
+## Real-device measurement update — 2026-12-29
+
+- Instinct supplied a real, non-emulated Samsung Galaxy S23 Ultra landscape measurement in Pachat message 452; the raw JSON and review summary are archived under `SANAA-002/real-device/2026-12-29-landscape/`.
+- The raw export reports `measurementValid = true` and no warnings. Its numeric fields record 77.35 average FPS, 12.4 ms p50, p95 19.3 ms, and 3,680.7 average draw calls; the message prose reports 81.0 FPS and 3,686 calls. The discrepancy is preserved and flagged for owner review.
+- The run was not fullscreen (`fullscreen = false`). This real-device evidence is kept separate from Chromium/headless emulation. P0 remains **PENDING REVIEW** and player-system P1 remains frozen pending explicit owner approval.
