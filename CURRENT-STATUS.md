@@ -90,3 +90,11 @@ QA protocol v1.1 (Pachat message 415) is now authoritative for the current revie
 - Instinct executed both P1a-r3 measurement pages and verified JSON/CSV export, `measurementValid = true`, protocol v1.3, and identical engine-derived camera state (`hero`, yaw 0.03, pitch 0.19, dist 138, hour 12, `pinnedThroughout = true`).
 - The operational check preserved the original fingerprint `e660fe70…9f58` and recorded the r3 development fingerprint `02add8ed…4803`; it is not one of the six physical-device baseline rounds.
 - The six-round gate is now open, but the six raw S23 Ultra JSON exports (3 original + 3 development) remain undelivered. P0 remains **PENDING REVIEW** and P1 remains blocked.
+
+## Six-round physical-device result — 2026-12-29
+
+- The six Galaxy S23 Ultra JSON exports are now archived under `SANAA-002/real-device/2026-12-29-six-rounds/`; all six report valid measurements, v1.3, identical fullscreen geometry, and the same engine-derived camera state.
+- Median comparison from `test.summary`: original 55.32 FPS vs development 54.72 (-1.1%); p50 18.00 vs 18.10 ms; p95 23.20 vs 23.50 ms; p99 26.70 vs 27.00 ms; Draw Calls 3644 vs 3645; triangles approximately 1.77 million in both.
+- Instinct's conclusion is that the development overhead is within run-to-run noise. This remains review evidence, not owner approval.
+- A protocol decision is still required: r3 and all six exports declare v1.3, while the owner's earlier request named v1.2. The same protocol version must be used across all six rounds.
+- P0 remains **PENDING REVIEW** and P1 remains blocked.

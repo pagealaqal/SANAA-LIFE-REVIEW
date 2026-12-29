@@ -94,3 +94,14 @@ The standalone QA protocol v1.0 has been superseded and removed from the current
 | Final development measurement page | Grok, Pachat message 474 | PENDING REVIEW |
 | P1a-r3 response transcript | Pachat message 474 | PENDING REVIEW |
 | Six physical-device comparison JSON files | Owner requirement | NOT YET DELIVERED |
+
+## Six-round physical-device comparison — 2026-12-29
+
+| Element | Source | Status |
+|---|---|---|
+| Three original raw JSON rounds | Instinct, Pachat message 483 | PENDING REVIEW |
+| Three development raw JSON rounds | Instinct, Pachat message 483 | PENDING REVIEW |
+| Six-round comparison report | Manus archive of message 483 | PENDING REVIEW |
+| Six-round SHA-256 manifest | Manus archive of message 483 | PENDING REVIEW |
+| Protocol selection v1.2 vs v1.3 | Owner decision requested in message 480 | DECISION REQUIRED |
+| Upload request | Owner, Pachat message 484 | COMPLETED |

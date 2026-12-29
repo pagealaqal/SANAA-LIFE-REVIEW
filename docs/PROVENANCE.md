@@ -71,3 +71,10 @@
 - `SANAA-002/P1a-r3/reports/P1a-r3-report.md` — Grok attachment from Pachat message 474.
 - `SANAA-002/P1a-r3/phone/measure-original.html` and `measure-dev.html` — Grok attachments from Pachat message 474; SHA-256 values are recorded in the response transcript and `SHA256SUMS.txt`.
 - `updates/2026-12-29/TEAM-RESPONSES-474.md` — delivery details, validation claims, fingerprints, and remaining six-round gate.
+
+## Six-round physical-device update — 2026-12-29
+
+- `SANAA-002/real-device/2026-12-29-six-rounds/rounds/round1-original.json` through `round6-dev.json` — six attachments from Instinct, Pachat message 483; all downloaded with range validation and parsed as JSON; all report `measurementValid = true` and v1.3.
+- `SANAA-002/real-device/2026-12-29-six-rounds/reports/SIX-ROUND-COMPARISON.md` — comparison summary using `test.summary` and median-of-three reporting.
+- `SANAA-002/real-device/2026-12-29-six-rounds/reports/SIX-ROUND-SHA256.txt` — hashes of the six raw JSON files.
+- `updates/2026-12-29/TEAM-RESPONSES-480-484.md` — protocol decision request, six-round result, and owner upload request.
