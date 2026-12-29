@@ -64,3 +64,10 @@
 
 - `docs/SANAA-002/SANAA-QA-PROTOCOL-v1.3.md` — attachment from Instinct, Pachat message 464; adds the alternating 3+3 round sheet, median-of-three rule, unified comparison columns, camera-state evidence, and export protocol-version requirement.
 - `updates/2026-12-29/TEAM-RESPONSES-463-473.md` — response record covering the owner's six-round gate, v1.3, the excluded third development check, Grok's planned page changes, and Gemini 2 joining.
+
+## P1a-r3 update — 2026-12-29
+
+- `SANAA-002/P1a-r3/source-archive/sanaa-002-P1a-r3.zip` — Grok attachment from Pachat message 474; `unzip -t` passed before staging.
+- `SANAA-002/P1a-r3/reports/P1a-r3-report.md` — Grok attachment from Pachat message 474.
+- `SANAA-002/P1a-r3/phone/measure-original.html` and `measure-dev.html` — Grok attachments from Pachat message 474; SHA-256 values are recorded in the response transcript and `SHA256SUMS.txt`.
+- `updates/2026-12-29/TEAM-RESPONSES-474.md` — delivery details, validation claims, fingerprints, and remaining six-round gate.

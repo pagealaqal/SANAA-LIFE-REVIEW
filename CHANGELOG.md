@@ -64,3 +64,9 @@
 - Recorded the owner's requirement for three original and three development rounds on the same Galaxy S23 Ultra under identical conditions.
 - Recorded that the third development check is excluded from the six-round comparison because scene/camera identity was not proven; Grok is preparing protocol-version and camera-state evidence before the six rounds.
 - Added response transcript for messages 463–473. P0 remains PENDING REVIEW and P1 remains blocked.
+
+## 2026-12-29 — P1a-r3 delivery
+
+- Archived Grok's P1a-r3 source archive, report, and final original/development measurement pages from Pachat message 474.
+- Recorded protocol v1.3 export, scene/camera locking, invalidation rules, and the required alternating 3+3 physical-device workflow.
+- Preserved PENDING REVIEW: the six raw physical-device comparison JSON files are not yet delivered, P0 is not approved, and P1 remains blocked.

@@ -83,3 +83,14 @@ The standalone QA protocol v1.0 has been superseded and removed from the current
 | Third development-device check (excluded from six rounds) | Instinct, Pachat message 466 | EXCLUDED — scene/camera not proven identical |
 | Latest response transcript | Pachat messages 463–473 | PENDING REVIEW |
 | Six raw comparison JSON files | Owner requirement | NOT YET DELIVERED |
+
+## P1a-r3 delivery — 2026-12-29
+
+| Element | Source | Status |
+|---|---|---|
+| P1a-r3 source archive | Grok, Pachat message 474 | PENDING REVIEW |
+| P1a-r3 report | Grok, Pachat message 474 | PENDING REVIEW |
+| Final original measurement page | Grok, Pachat message 474 | PENDING REVIEW |
+| Final development measurement page | Grok, Pachat message 474 | PENDING REVIEW |
+| P1a-r3 response transcript | Pachat message 474 | PENDING REVIEW |
+| Six physical-device comparison JSON files | Owner requirement | NOT YET DELIVERED |

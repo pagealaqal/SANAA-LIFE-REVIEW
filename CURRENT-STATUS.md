@@ -77,3 +77,10 @@ QA protocol v1.1 (Pachat message 415) is now authoritative for the current revie
 - The owner's active gate requires three alternating original/development rounds on the same Galaxy S23 Ultra, with horizontal fullscreen, identical conditions, and raw JSON for every round. The comparison uses the median of the three rounds.
 - Before those rounds, both measurement pages must export v1.3, record the actually applied scene/yaw/pitch/dist/time, and show visible camera-lock confirmation. The prior third development check is excluded because scene/camera identity was not proven.
 - No six-round JSON set has been delivered yet. P0 remains **PENDING REVIEW**, the original file and official repository remain untouched, and P1 remains blocked.
+
+## P1a-r3 delivery — 2026-12-29
+
+- Grok's P1a-r3 archive, report, and final `measure-original.html` / `measure-dev.html` pages are archived under `SANAA-002/P1a-r3/`.
+- The pages report protocol v1.3, lock and verify the applied scene/camera, invalidate a round if the camera moves, and require `test.summary` for the 30-second measurement.
+- P1a-r3 replaces P1a-r2 for the relevant measurement-page and hardening delivery, but it does not constitute P0 approval.
+- The six physical-device JSON exports (three original and three development) are still outstanding. P0 remains **PENDING REVIEW**, the official repository and original file remain untouched, and P1 remains blocked.
