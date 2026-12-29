@@ -112,3 +112,10 @@ QA protocol v1.1 (Pachat message 415) is now authoritative for the current revie
 The owner requested one unified P0 closure report in Pachat message 497. The report now combines the Manus review, Grok implementation section, Cue verification section, and Instinct code/measurement section. Grok and Instinct source sections are archived under `SANAA-002/reports/closure-inputs/`.
 
 The unified report records the four frames over 33 ms, the all-six SHA-256 match, the lack of demonstrated performance improvement, the empty `deviceLabel` limitation, the energy/frequency session difference, and the `measurementValid` pre-completion edge case. P0 remains **PENDING REVIEW**; the owner retains final approval, P1 remains blocked, and the official repository is untouched.
+
+## P1.1 architecture inspection — 2026-12-29
+
+- The owner approved the P1 execution plan and instructed Manus 2 to inspect the current structure before implementation. A static inspection was completed against the archived P1a-r3 source only; no game file or official repository was modified.
+- `SANAA-002/P1/P1.1-ARCHITECTURE-MAP-2026-12-29.md` records the actual entry point, existing input/camera/collision/bridge interfaces, exact candidate files, source hashes, and the proposed P1.1 change list.
+- The archive contains input and bridge interfaces but no complete independent player system. The current mobile layer moves the camera target directly; P1.1 should therefore begin with an isolated player state machine and input adapter, leaving camera binding, collision, interaction, and rendering for later approved slices.
+- Implementation remains blocked pending independent Instinct and Gemini 2 review of the architecture map and the owner's confirmation of the exact P1.1 scope.

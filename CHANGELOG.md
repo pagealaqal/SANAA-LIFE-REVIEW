@@ -91,3 +91,9 @@
 - Added Cue's verification contribution from message 498 and merged all four viewpoints into `SANAA-002/reports/P0-CLOSURE-REPORT-2026-12-29.md`.
 - Recorded the remaining `measurementValid` pre-completion edge case, empty `deviceLabel`, energy/frequency session difference, and the owner's retained final P0 decision.
 - Kept P1 blocked and the official repository and original game file untouched.
+
+## 2026-12-29 — P1.1 architecture inspection
+
+- Added the P1.1 architecture map and exact candidate-change list from the archived P1a-r3 source.
+- Recorded that the existing archive exposes input, bridge, camera, and collision interfaces but does not contain a complete independent Player System.
+- Kept implementation unstarted pending Instinct/Gemini 2 review and owner confirmation of the exact P1.1 slice.

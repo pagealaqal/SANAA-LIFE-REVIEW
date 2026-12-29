@@ -126,3 +126,12 @@ The standalone QA protocol v1.0 has been superseded and removed from the current
 | Cue verification contribution | Cue, Pachat message 498 | RECORDED IN UNIFIED REPORT |
 | Unified P0 closure report | Manus, messages 497–501 and archived evidence | PENDING OWNER FINAL APPROVAL |
 | `measurementValid` pre-completion edge case | Instinct/Grok, messages 496/499 | OPEN TECHNICAL DEBT |
+
+## P1.1 architecture inspection — 2026-12-29
+
+| Element | Source | Status |
+|---|---|---|
+| P1.1 architecture map and exact candidate changes | Manus, static inspection of archived P1a-r3 | READY FOR INDEPENDENT REVIEW |
+| P1.1 implementation branch | Owner instruction | NOT CREATED |
+| P1.1 code changes | Owner instruction | NOT STARTED |
+| Instinct/Gemini 2 review | Owner gate | PENDING |
