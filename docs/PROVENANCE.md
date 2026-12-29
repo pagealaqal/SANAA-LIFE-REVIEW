@@ -25,3 +25,8 @@
 
 - `docs/SANAA-001/SANAA-001-Gemini-Visual-Review.md` — Gemini, Pachat message 411; visual/UX review with P1 findings; PENDING REVIEW.
 - `docs/SANAA-002/SANAA-LIFE-Project-Management.md` — Muse, Pachat message 407; latest project-management record; PENDING REVIEW.
+
+## QA protocol update
+
+- `docs/SANAA-002/SANAA-QA-PROTOCOL-v1.1.md` — Instinct, Pachat message 415; authoritative QA protocol replacing v1.0; PENDING REVIEW.
+- The v1.0 standalone file was removed from the current tree because it was superseded. The copy inside `SANAA-002/P0/source-archive/sanaa-002-P0.zip` is retained unchanged.

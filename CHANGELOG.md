@@ -14,3 +14,9 @@
 - Added the latest SANAA LIFE project-management record from Pachat message 407.
 - Preserved the existing P0 snapshot and marked the added records PENDING REVIEW.
 - No official project file was modified and no merge was performed.
+
+## 2026-12-29 — QA protocol 1.1
+
+- Replaced the standalone QA protocol v1.0 with v1.1 from Instinct (Pachat message 415).
+- Recorded v1.1 as the authoritative protocol for the current review tree.
+- Preserved the original P0 source archive unchanged for historical traceability.

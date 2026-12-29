@@ -22,3 +22,8 @@
 | SANAA LIFE project-management record | Muse, Pachat message 407 | PENDING REVIEW |
 
 These two files complete the report set collected for the first P0 review delivery. No prior file was replaced.
+
+
+## QA protocol authority
+
+The standalone QA protocol v1.0 has been superseded and removed from the current tree. `docs/SANAA-002/SANAA-QA-PROTOCOL-v1.1.md` is the authoritative protocol for this review snapshot. The embedded copy inside the preserved P0 source archive is retained unchanged as historical source material.

@@ -25,3 +25,8 @@
 ## P0 completeness addendum
 
 The first P0 review snapshot now also includes the Gemini visual/UX review and the latest project-management record. The Gemini review flags the landscape 844×390 layout, safe-area handling, compressed desktop UI, and overlapping pins as P1 follow-up items. These additions remain **PENDING REVIEW**.
+
+
+## QA protocol update
+
+QA protocol v1.1 (Pachat message 415) is now authoritative for the current review tree. It supersedes the standalone v1.0 document and defines the four-line reference counter breakdown. The preserved P0 source archive remains byte-for-byte unchanged.
