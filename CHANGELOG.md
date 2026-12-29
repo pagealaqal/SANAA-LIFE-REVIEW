@@ -57,3 +57,10 @@
 
 - Added Instinct's message 457 clarification that `test.summary` and `live` cover different time windows, not conflicting measurements.
 - Updated the S23 Ultra review summary to label both values and use the post-warmup `test.summary` as the performance reference.
+
+## 2026-12-29 — QA protocol v1.3 and six-round gate
+
+- Archived Instinct's QA protocol v1.3 from Pachat message 464 without replacing v1.2.
+- Recorded the owner's requirement for three original and three development rounds on the same Galaxy S23 Ultra under identical conditions.
+- Recorded that the third development check is excluded from the six-round comparison because scene/camera identity was not proven; Grok is preparing protocol-version and camera-state evidence before the six rounds.
+- Added response transcript for messages 463–473. P0 remains PENDING REVIEW and P1 remains blocked.

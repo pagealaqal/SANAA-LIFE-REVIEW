@@ -59,3 +59,8 @@
 - `SANAA-002/real-device/2026-12-29-landscape/raw/SANAA-real-device-S23Ultra-landscape-2026-12-29.json` — attachment from Instinct, Pachat message 452; downloaded with authenticated ranged transfer, size 1,253,377 bytes, JSON validation passed.
 - `SANAA-002/real-device/2026-12-29-landscape/reports/S23Ultra-landscape-report.md` — Manus review summary derived from the raw attachment; raw values remain authoritative and the prose/JSON discrepancy is flagged.
 - `updates/2026-12-29/TEAM-RESPONSES-452-453.md` — response transcript and owner upload request.
+
+## Protocol and six-round gate update — 2026-12-29
+
+- `docs/SANAA-002/SANAA-QA-PROTOCOL-v1.3.md` — attachment from Instinct, Pachat message 464; adds the alternating 3+3 round sheet, median-of-three rule, unified comparison columns, camera-state evidence, and export protocol-version requirement.
+- `updates/2026-12-29/TEAM-RESPONSES-463-473.md` — response record covering the owner's six-round gate, v1.3, the excluded third development check, Grok's planned page changes, and Gemini 2 joining.

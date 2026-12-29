@@ -70,3 +70,10 @@ QA protocol v1.1 (Pachat message 415) is now authoritative for the current revie
 
 - Instinct clarified in Pachat message 457 that the apparent metric discrepancy is not a conflict: `test.summary` is the post-warmup measurement window (80.96 FPS, 3,686.5 average draw calls), while `live` includes the warmup session (77.35 FPS, 3,680.7 average draw calls).
 - The review summary now records both blocks with explicit scope labels and treats `test.summary` as the performance reference. P0 remains **PENDING REVIEW** and P1 remains frozen.
+
+## QA protocol v1.3 and six-round gate — 2026-12-29
+
+- Instinct's v1.3 protocol is archived under `docs/SANAA-002/SANAA-QA-PROTOCOL-v1.3.md`; it supersedes v1.2 for the next measurement run while prior versions remain preserved.
+- The owner's active gate requires three alternating original/development rounds on the same Galaxy S23 Ultra, with horizontal fullscreen, identical conditions, and raw JSON for every round. The comparison uses the median of the three rounds.
+- Before those rounds, both measurement pages must export v1.3, record the actually applied scene/yaw/pitch/dist/time, and show visible camera-lock confirmation. The prior third development check is excluded because scene/camera identity was not proven.
+- No six-round JSON set has been delivered yet. P0 remains **PENDING REVIEW**, the original file and official repository remain untouched, and P1 remains blocked.

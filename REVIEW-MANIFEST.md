@@ -73,3 +73,13 @@ The standalone QA protocol v1.0 has been superseded and removed from the current
 | S23 Ultra landscape review summary | Manus, derived from message 452 attachment | PENDING REVIEW |
 | Latest response transcript | Pachat messages 452–453 | PENDING REVIEW |
 | Owner upload request | Owner, Pachat message 453 | COMPLETED |
+
+## Protocol and six-round gate — 2026-12-29
+
+| Element | Source | Status |
+|---|---|---|
+| QA protocol v1.3 | Instinct, Pachat message 464 | PENDING REVIEW |
+| Six-round measurement gate and constraints | Owner, Pachat message 460 | ACTIVE CONSTRAINT |
+| Third development-device check (excluded from six rounds) | Instinct, Pachat message 466 | EXCLUDED — scene/camera not proven identical |
+| Latest response transcript | Pachat messages 463–473 | PENDING REVIEW |
+| Six raw comparison JSON files | Owner requirement | NOT YET DELIVERED |
