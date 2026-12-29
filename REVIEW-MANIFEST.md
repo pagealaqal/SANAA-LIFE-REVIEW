@@ -13,3 +13,12 @@
 | بروتوكول QA | Instinct، رسالة Pachat 400 | PENDING REVIEW |
 
 البصمات التفصيلية لجميع الملفات الملتزمة موجودة في `SHA256SUMS.txt`.
+
+## Addendum — P0 completeness update
+
+| Element | Source | Status |
+|---|---|---|
+| Gemini visual and UX review | Gemini, Pachat message 411 | PENDING REVIEW |
+| SANAA LIFE project-management record | Muse, Pachat message 407 | PENDING REVIEW |
+
+These two files complete the report set collected for the first P0 review delivery. No prior file was replaced.

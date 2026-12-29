@@ -20,3 +20,8 @@
 - كل ملف مستورد محفوظ كما استُلِم، باستثناء ملف ملاحظة Cue الذي حُفظ كنصّ مقتبس مع توثيق مصدره.
 
 - المرفق المنفصل لتقرير P0 مطابق تمامًا للنسخة المضمنة في ZIP (SHA-256: 12cd79250345828e9418a7aa1e4452e53344ab9385bf4a0e3210446d2e533ec5)؛ حُفظ كنسخة واحدة في الشجرة المفكوكة.
+
+## P0 completeness addendum
+
+- `docs/SANAA-001/SANAA-001-Gemini-Visual-Review.md` — Gemini, Pachat message 411; visual/UX review with P1 findings; PENDING REVIEW.
+- `docs/SANAA-002/SANAA-LIFE-Project-Management.md` — Muse, Pachat message 407; latest project-management record; PENDING REVIEW.

@@ -21,3 +21,7 @@
 ## حالة الملفات
 
 جميع عناصر اللقطة الأولى موسومة ضمنيًا **PENDING REVIEW** حتى يعتمدها المالك. لا توجد تغييرات على المستودع الرسمي، ولا دمج، ولا تعديل على نسخة HTML الأصلية.
+
+## P0 completeness addendum
+
+The first P0 review snapshot now also includes the Gemini visual/UX review and the latest project-management record. The Gemini review flags the landscape 844×390 layout, safe-area handling, compressed desktop UI, and overlapping pins as P1 follow-up items. These additions remain **PENDING REVIEW**.
