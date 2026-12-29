@@ -110,3 +110,9 @@
 - Recorded delivery commit `831d7a2d51a7b9ac9187daabaafe0d25b04affac`, package SHA-256 `5232f4810778f34c89d8dc3572a5ddcf5aef7a7167c17316641c4208b0747f0d`, `+249/-0` code/test scope, and the six passing Node tests.
 - Recorded final independent approvals from Cue (#580), Gemini 2 (#577), and Instinct (#578). P1.1 is now CLOSED in the review archive.
 - Preserved the boundary that P1.2 requires its own reviewed scope and evidence, and that the official repository and original game files remain untouched.
+
+## 2026-12-29 — repository separation policy and approved P1.1 publication
+
+- Recorded the clarified rule that all conversations, agent responses, initial files, and review evidence stay in `SANAA-LIFE-REVIEW`.
+- Recorded the sole approved P1.1-r4 publication to the isolated original-repository branch `p1.1-r4-delivery` at commit `089a794`; `main` was not changed and no PR was merged.
+- P1.2 remains review-only and has not been copied to the original repository.

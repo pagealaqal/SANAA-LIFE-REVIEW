@@ -133,3 +133,11 @@ The unified report records the four frames over 33 ms, the all-six SHA-256 match
 - The delivery is recorded at `updates/2026-12-29/P1.1-R4-FINAL-REVIEW.md`, including package hash `5232f481…7f0d`, `+249/-0` code/test scope, 6/6 Node tests, and the narrowed performance/allocation claim.
 - P1.2 is now eligible for its own reviewed, controlled start; no P1.2 implementation has been started by this archive update.
 - The official repository, original game files, and out-of-scope camera/rendering/collision/measurement files remain untouched.
+
+## Repository separation and approved publication — 2026-12-29
+
+- Policy confirmed by the owner: conversations, agent responses, initial files, reports, and review evidence remain in `SANAA-LIFE-REVIEW`.
+- Only an explicitly approved delivery may be copied to the original project repository. P1.1-r4 is the approved exception and was published only on the isolated branch `p1.1-r4-delivery` in `pagealaqal/yemen-game`; the original repository `main` was not modified and no PR was merged.
+- Original repository branch: https://github.com/pagealaqal/yemen-game/tree/p1.1-r4-delivery
+- Original repository commit: `089a794f4b7796459b3cf2bc2016a22bfa5b8c7c`; package SHA-256 remains `5232f4810778f34c89d8dc3572a5ddcf5aef7a7167c17316641c4208b0747f0d`.
+- P1.2 remains review-only in `SANAA-LIFE-REVIEW`; no P1.2 implementation has been copied to the original repository.
