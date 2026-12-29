@@ -26,3 +26,10 @@
 - Replaced the project-management document with the newer version attached in Pachat message 418.
 - Added `updates/2026-12-29/TEAM-RESPONSES.md` containing the new Grok and Instinct responses (messages 420–421) and attachment provenance.
 - Recorded the current P0/P1 status without marking any unfinished work as complete.
+
+## 2026-12-29 — P1a handoff and latest responses
+
+- Added the P1a report and source archive from Grok (Pachat message 424).
+- Added the latest team response record for messages 422–427.
+- Recorded the two engineering follow-ups from Instinct message 426 and Grok's pending corrected package in message 427.
+- Kept the transition to the player-system P1 explicitly pending owner phone validation and approval.

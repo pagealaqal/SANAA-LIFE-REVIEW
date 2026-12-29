@@ -37,3 +37,10 @@ QA protocol v1.1 (Pachat message 415) is now authoritative for the current revie
 - Instinct supplied a fixed-angle baseline: original 187 shadow + 3,498 scene draw calls = 3,685 total; P0 development 187 + 3,508 = 3,695, with the stated traffic-motion difference. The detailed four-line reference breakdown is recorded in `updates/2026-12-29/TEAM-RESPONSES.md`.
 - The latest Muse project-management document from message 418 supersedes the earlier copy from message 407.
 - P0 remains **PENDING REVIEW**; P1 has not started or been approved.
+
+## Latest P1a update — 2026-12-29
+
+- P1a package and report from Grok are now archived under `SANAA-002/P1a/`.
+- Reported validation: P1a reruns 52/52, additional draw-split tests 9/9, and P0 rerun 47/47; these are team-reported results from Chrome headless/mobile emulation, not a real-device validation.
+- Instinct reviewed P1a and identified two follow-up hardening items: disable a repeatedly failing bridge hook after its first failure, and show a warning when the bridge file is missing. Grok acknowledged both and is preparing an updated package.
+- The owner still needs to test `phone/measure-dev.html` on the Samsung S23 Ultra in landscape mode and decide whether to approve moving to the player-system P1. No player-system P1 work is approved yet.

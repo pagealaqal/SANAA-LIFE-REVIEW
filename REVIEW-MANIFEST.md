@@ -36,3 +36,12 @@ The standalone QA protocol v1.0 has been superseded and removed from the current
 | Measurement-panel work in progress | Grok, Pachat message 420 | NOT DELIVERED |
 | Fixed-angle performance baseline and measurement tool plan | Instinct, Pachat message 421 | PENDING REVIEW |
 | Team response transcript | Pachat messages 420–421 | PENDING REVIEW |
+
+## P1a handoff — 2026-12-29
+
+| Element | Source | Status |
+|---|---|---|
+| P1a report | Grok, Pachat message 424 | PENDING REVIEW |
+| P1a source archive | Grok, Pachat message 424 | PENDING REVIEW |
+| Latest team response transcript | Pachat messages 422–427 | PENDING REVIEW |
+| Bridge-hook failure hardening | Instinct 426, Grok 427 | NOT DELIVERED |
