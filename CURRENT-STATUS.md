@@ -84,3 +84,9 @@ QA protocol v1.1 (Pachat message 415) is now authoritative for the current revie
 - The pages report protocol v1.3, lock and verify the applied scene/camera, invalidate a round if the camera moves, and require `test.summary` for the 30-second measurement.
 - P1a-r3 replaces P1a-r2 for the relevant measurement-page and hardening delivery, but it does not constitute P0 approval.
 - The six physical-device JSON exports (three original and three development) are still outstanding. P0 remains **PENDING REVIEW**, the official repository and original file remain untouched, and P1 remains blocked.
+
+## P1a-r3 operational verification — 2026-12-29
+
+- Instinct executed both P1a-r3 measurement pages and verified JSON/CSV export, `measurementValid = true`, protocol v1.3, and identical engine-derived camera state (`hero`, yaw 0.03, pitch 0.19, dist 138, hour 12, `pinnedThroughout = true`).
+- The operational check preserved the original fingerprint `e660fe70…9f58` and recorded the r3 development fingerprint `02add8ed…4803`; it is not one of the six physical-device baseline rounds.
+- The six-round gate is now open, but the six raw S23 Ultra JSON exports (3 original + 3 development) remain undelivered. P0 remains **PENDING REVIEW** and P1 remains blocked.

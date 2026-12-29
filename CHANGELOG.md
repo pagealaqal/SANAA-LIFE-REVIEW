@@ -70,3 +70,9 @@
 - Archived Grok's P1a-r3 source archive, report, and final original/development measurement pages from Pachat message 474.
 - Recorded protocol v1.3 export, scene/camera locking, invalidation rules, and the required alternating 3+3 physical-device workflow.
 - Preserved PENDING REVIEW: the six raw physical-device comparison JSON files are not yet delivered, P0 is not approved, and P1 remains blocked.
+
+## 2026-12-29 — P1a-r3 operational verification
+
+- Added Instinct's operational verification of both P1a-r3 measurement pages from Pachat message 477.
+- Recorded matching engine-derived camera state, v1.3 exports, valid measurements, and the original/r3 development fingerprints.
+- Marked the six-round gate open while preserving the outstanding six physical-device JSON requirement and PENDING REVIEW status.

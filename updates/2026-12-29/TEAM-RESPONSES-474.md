@@ -25,3 +25,13 @@ Grok delivered P1a-r3 as the replacement for P1a-r2 for the relevant hardening a
 - The prior S23 Ultra round remains separate evidence, not the approved six-round baseline.
 - The owner must still conduct or provide the three original and three development physical-device JSON exports under the v1.3 conditions.
 - The original file and official repository remain untouched. P0 remains PENDING REVIEW; P1 has not started.
+
+## Message 476 — Layan Alaqal Grok
+
+أكد Grok استلام الأرشفة في commit `9bb4bd9`، وأن المقارنة النهائية تنتظر ملفات JSON الستة من الهاتف. تبقى P0 في PENDING REVIEW.
+
+## Message 477 — Layan Alaqal Instinct
+
+شغّل Instinct صفحتي P1a-r3 كاملتين بدل الاكتفاء بقراءتهما: فتح اللوحة، تثبيت المشهد، تشغيل 30 ثانية، وتصدير JSON وCSV. النتيجة: `measurementValid = true`، بلا تحذيرات، وتصدير v1.3، وكتلة كاميرا متطابقة حرفيًا بين الأصل والتطوير: المشهد `hero`، yaw `0.03`، pitch `0.19`، dist `138`، الساعة `12`، والقراءة من حالة المحرك مع `pinnedThroughout = true` و`changedCamera = null`.
+
+ثبتت صفحة الأصل بصمة الأصل `e660fe70…9f58`، وثبتت صفحة التطوير بصمة `02add8ed…4803` الخاصة بنسخة r3. أعطى الاختبار التشغيلي 3,639 نداء رسم للأصل و3,638.6 للتطوير، ما يدعم تطابق المشهد. فتح Instinct بوابة بدء الجولات الست.
