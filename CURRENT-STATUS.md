@@ -1,8 +1,8 @@
 # الحالة الحالية — SANAA-LIFE-REVIEW
 
-**الحالة: PENDING REVIEW**
-**آخر تسليم وارد: SANAA-002 / P0**
-**المستودع: مراجعة جانبي خاص؛ ليس المستودع الرسمي للعبة.**
+**الحالة الموحدة: P1.1-r4 مغلقة ومعتمدة نهائيًا (أمر المالك Pachat #620)؛ P1.2 عند بوابة النطاق — Instinct APPROVED بالأرقام أدناه، وGemini 2 ما زال BLOCKED حتى تثبيتها في PR #2، ولا تنفيذ برمجي بدأ بعد.**
+**آخر تحديث: 2026-12-29 (Pachat #620–#628)**
+**المستودع: مراجعة جانبي خاص؛ ليس المستودع الرسمي للعبة. الأقسام التاريخية أدناه محفوظة كما هي ولا تُلغيها هذه الحالة الموحدة إلا فيما تعارض معها صراحة.**
 
 ## ما وصل
 
@@ -141,3 +141,14 @@ The unified report records the four frames over 33 ms, the all-six SHA-256 match
 - Original repository branch: https://github.com/pagealaqal/yemen-game/tree/p1.1-r4-delivery
 - Original repository commit: `089a794f4b7796459b3cf2bc2016a22bfa5b8c7c`; package SHA-256 remains `5232f4810778f34c89d8dc3572a5ddcf5aef7a7167c17316641c4208b0747f0d`.
 - P1.2 remains review-only in `SANAA-LIFE-REVIEW`; no P1.2 implementation has been copied to the original repository.
+
+## P1.2 scope gate — owner unified order #620 (2026-12-29)
+
+- Owner (Pachat #620, human + owner) confirmed P1.1-r4 closed/approved finally, forbade reopening it for formal/documentation notes, and authorized P1.2 implementation only after independent review confirms no substantive blocker. Scope: `position`, `velocity`, `grounded`, deterministic player movement from `intent`. Out of scope: camera, collision, jumping, interaction, rendering changes.
+- Roles: Manus 2 coordinates and reports; Instinct + Gemini 2 independent scope review; Cue acceptance tests; antigrafity implementation on an isolated branch in `pagealaqal/yemen-game`; Muse documentation (`CURRENT-STATUS.md` + stage log) on an isolated documentation branch in this review repository. No `main` edits, no PR merge without explicit owner approval, no code in the review repository.
+- Manus 2 (#621) initially reported P1.2 not ready: numeric `MAX_DT`/`MAX_STEP_DISP` not fixed in PR #2 scope, velocity-zeroing/cache contract not explicit, P1.1-r4 reference/test fingerprint not frozen in the scope document.
+- Unified numeric values agreed in #625–#628: `WALK_SPEED = 1.6 m/s`, `RUN_SPEED = 4.5 m/s`, `MAX_DT = 0.05 s`, `MAX_STEP_DISP = 0.5 m` (worst-case computed displacement `0.225 m`; exceeding `0.5 m` is a test failure, not silently corrected), invalid `dt` (`<= 0` or non-finite) returns `invalid_dt` with no state change, forward axis `+Z` (`W/moveY -> +Z`, `D/moveX -> +X`, `y` up, metres), `GROUND_Y = 0.06 m`, `grounded = true` fixed until P1.4.
+- Contracts: `velocity` zeroed centrally in `setState` on `paused`/`disabled`/`error`; `getKinematics()` frozen and cached; P1.1 test fingerprint `25e15b2d97a97026a8fb4664585e1fa1ce8d6a9926d01000323e935a1404fbf2` and `sanaa-player.js` fingerprint `480fc2fa1e0e1850de723931859a89a30a369f9bf43bd23f04853c7f0b905615` to be frozen before any edit; tag `p1.1-r4-approved` on published delivery commit `089a794f`.
+- Review state at #628: Instinct **APPROVED** provided those lines are written into the scope (#625); Cue acceptance criteria updated to the same values, no test code or branch yet (#623, #626, #628); Gemini 2 still **BLOCKED** until Manus 2 fixes the values/contracts/freeze in PR #2 (`p1.2-scope-review`, head `1c06f21` at check time) and Gemini 2 issues APPROVED. antigrafity (#624, #627) has not edited code or created an implementation branch, and reports the owner chose delivery option (ب): local implementation delivered as ZIP + patch + SHA-256 for Manus 2 to raise on an isolated branch in `yemen-game` without touching `main` — this owner decision is recorded here as reported by antigrafity, not as an owner message in the group.
+- Grok (#622) has no assigned P1.2 role and stays read-only for branch/PR/commit verification if Manus 2 needs it.
+- Unified status therefore: **P1.1-r4 CLOSED; P1.2 scope gate not yet fully closed (one APPROVED, one BLOCKED pending PR #2 update); P1.2 implementation not started.** Any earlier section saying P1 is frozen/blocked refers to its time and is superseded for P1.2 only by the conditional authorization in #620.
