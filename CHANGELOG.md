@@ -97,3 +97,9 @@
 - Added the P1.1 architecture map and exact candidate-change list from the archived P1a-r3 source.
 - Recorded that the existing archive exposes input, bridge, camera, and collision interfaces but does not contain a complete independent Player System.
 - Kept implementation unstarted pending Instinct/Gemini 2 review and owner confirmation of the exact P1.1 slice.
+
+## 2026-12-29 — P1.1 plan revision after Instinct review
+
+- Recorded Instinct's independent finding that the initial plan was insufficient for execution.
+- Added an explicit P1.1 scope, four-file candidate list, numerical regression budget, diff cap, hash procedure, visual-acceptance boundary, and measurement guard.
+- Kept implementation blocked pending Gemini 2 review and owner approval of the revised scope.

@@ -135,3 +135,12 @@ The standalone QA protocol v1.0 has been superseded and removed from the current
 | P1.1 implementation branch | Owner instruction | NOT CREATED |
 | P1.1 code changes | Owner instruction | NOT STARTED |
 | Instinct/Gemini 2 review | Owner gate | PENDING |
+
+## P1.1 revised scope after Instinct review — 2026-12-29
+
+| Element | Source | Status |
+|---|---|---|
+| Instinct independent review | Pachat message 517 | REQUIRES PLAN REVISION |
+| Revised P1.1 scope and exact file list | Manus architecture map | READY FOR GEMINI 2 / OWNER REVIEW |
+| Performance regression budget | Manus, based on six-round baseline | PROPOSED — OWNER REVIEW |
+| P1.1 implementation | Owner gate | NOT STARTED |

@@ -119,3 +119,10 @@ The unified report records the four frames over 33 ms, the all-six SHA-256 match
 - `SANAA-002/P1/P1.1-ARCHITECTURE-MAP-2026-12-29.md` records the actual entry point, existing input/camera/collision/bridge interfaces, exact candidate files, source hashes, and the proposed P1.1 change list.
 - The archive contains input and bridge interfaces but no complete independent player system. The current mobile layer moves the camera target directly; P1.1 should therefore begin with an isolated player state machine and input adapter, leaving camera binding, collision, interaction, and rendering for later approved slices.
 - Implementation remains blocked pending independent Instinct and Gemini 2 review of the architecture map and the owner's confirmation of the exact P1.1 scope.
+
+## P1.1 plan revision after independent review — 2026-12-29
+
+- Instinct reviewed the initial P1.1 plan in message 517 and found it insufficient for execution because the objective, exact files, regression budget, visual acceptance owner, diff cap, and hash procedure were not explicit.
+- The architecture map now contains a revised scope: an isolated player state machine and input adapter only; exact candidate files are listed, measurement files and bridge/landscape internals are out of scope, and no implementation has started.
+- The revised acceptance budget is p50/p95 frame-time increase no greater than 2%, no more than 50 additional draw calls, no more than 50,000 additional triangles, and no JavaScript/runtime failures. Any breach requires owner decision.
+- P1.1 remains blocked pending Gemini 2 review and explicit owner approval of the revised scope. P1.2–P1.4 remain unstarted.

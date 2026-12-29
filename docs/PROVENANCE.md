@@ -96,3 +96,8 @@
 
 - `SANAA-002/P1/P1.1-ARCHITECTURE-MAP-2026-12-29.md` — Manus static inspection of the archived P1a-r3 source, prepared after owner message 513; includes candidate files, dependencies, source SHA-256 values, and a no-code-change P1.1 proposal.
 - Inspection source: `SANAA-002/P1a-r3/source-archive/sanaa-002-P1a-r3.zip`; the source archive itself was not modified.
+
+## P1.1 plan revision — 2026-12-29
+
+- Pachat message 517 — Instinct's independent review identifying seven execution gaps and rejecting implementation until they are answered.
+- `SANAA-002/P1/P1.1-ARCHITECTURE-MAP-2026-12-29.md` — revised scope answering objective, exact files, performance budget, visual acceptance boundary, `measurementValid` rule, diff cap, and SHA-256 procedure.
