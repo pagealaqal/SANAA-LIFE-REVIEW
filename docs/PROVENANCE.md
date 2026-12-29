@@ -30,3 +30,8 @@
 
 - `docs/SANAA-002/SANAA-QA-PROTOCOL-v1.1.md` — Instinct, Pachat message 415; authoritative QA protocol replacing v1.0; PENDING REVIEW.
 - The v1.0 standalone file was removed from the current tree because it was superseded. The copy inside `SANAA-002/P0/source-archive/sanaa-002-P0.zip` is retained unchanged.
+
+## New updates — 2026-12-29
+
+- `docs/SANAA-002/SANAA-LIFE-Project-Management.md` — latest attachment from Muse, Pachat message 418; supersedes the earlier message-407 copy.
+- `updates/2026-12-29/TEAM-RESPONSES.md` — verbatim new response record for Grok message 420 and Instinct message 421, plus the related message-418 attachment note.

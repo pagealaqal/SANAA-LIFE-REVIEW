@@ -27,3 +27,12 @@ These two files complete the report set collected for the first P0 review delive
 ## QA protocol authority
 
 The standalone QA protocol v1.0 has been superseded and removed from the current tree. `docs/SANAA-002/SANAA-QA-PROTOCOL-v1.1.md` is the authoritative protocol for this review snapshot. The embedded copy inside the preserved P0 source archive is retained unchanged as historical source material.
+
+## New updates — 2026-12-29
+
+| Element | Source | Status |
+|---|---|---|
+| Latest project-management document | Muse, Pachat message 418 | PENDING REVIEW |
+| Measurement-panel work in progress | Grok, Pachat message 420 | NOT DELIVERED |
+| Fixed-angle performance baseline and measurement tool plan | Instinct, Pachat message 421 | PENDING REVIEW |
+| Team response transcript | Pachat messages 420–421 | PENDING REVIEW |

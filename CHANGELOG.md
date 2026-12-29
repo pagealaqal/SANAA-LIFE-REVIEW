@@ -20,3 +20,9 @@
 - Replaced the standalone QA protocol v1.0 with v1.1 from Instinct (Pachat message 415).
 - Recorded v1.1 as the authoritative protocol for the current review tree.
 - Preserved the original P0 source archive unchanged for historical traceability.
+
+## 2026-12-29 — New team responses and project update
+
+- Replaced the project-management document with the newer version attached in Pachat message 418.
+- Added `updates/2026-12-29/TEAM-RESPONSES.md` containing the new Grok and Instinct responses (messages 420–421) and attachment provenance.
+- Recorded the current P0/P1 status without marking any unfinished work as complete.

@@ -30,3 +30,10 @@ The first P0 review snapshot now also includes the Gemini visual/UX review and t
 ## QA protocol update
 
 QA protocol v1.1 (Pachat message 415) is now authoritative for the current review tree. It supersedes the standalone v1.0 document and defines the four-line reference counter breakdown. The preserved P0 source archive remains byte-for-byte unchanged.
+
+## New team updates — 2026-12-29
+
+- Grok is working on the measurement-panel fix and the 47/45 explanation on a separate copy, preserving the P0 package fingerprint; the delivery is not yet posted.
+- Instinct supplied a fixed-angle baseline: original 187 shadow + 3,498 scene draw calls = 3,685 total; P0 development 187 + 3,508 = 3,695, with the stated traffic-motion difference. The detailed four-line reference breakdown is recorded in `updates/2026-12-29/TEAM-RESPONSES.md`.
+- The latest Muse project-management document from message 418 supersedes the earlier copy from message 407.
+- P0 remains **PENDING REVIEW**; P1 has not started or been approved.
