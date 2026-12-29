@@ -1,0 +1,328 @@
+diff --git a/SANAA-002/P1.4a/DELIVERY-METADATA.md b/SANAA-002/P1.4a/DELIVERY-METADATA.md
+new file mode 100644
+index 0000000..e633bd3
+--- /dev/null
++++ b/SANAA-002/P1.4a/DELIVERY-METADATA.md
+@@ -0,0 +1,12 @@
++# P1.4a isolated delivery — Collision Resolution (`v1.4.0`)
++
++- Scope: isolated collision resolver with dependency injection, tunneling prevention, explicit ground-layer reference, fail-closed bridge handling, bounded push-out, deep-frozen results, and no player/camera/page integration.
++- Branch: `p1.4a-collision-delivery`.
++- Base: approved P1.3-r3 commit `e8433c14c55b56d13764705d754695e9a6b7561c`.
++- Protected references unchanged by this delivery: `main` `89ed8e7d42111e9e7615be49062bbc871c048ee2`, r1 `c8ead6cd930af32fd4b4793721b9f82d835a48fd`, P1.2 delivery branch unchanged.
++- Delivery mode: local `ZIP` + `patch` + `SHA-256`; upload only to the independent P1.4a branch after review.
++- Actual acceptance test command: `node --test SANAA-002/P1.4a/tests/p1.4a-collision-test.mjs`.
++- Actual result on the working tree: `10/10 PASS`; `git diff --check` clean.
++- Security scope: no `child_process`, `exec`, `spawn`, `eval`, network calls, secret reads, timers, animation frames, or event listeners in the new module.
++- Integration status: intentionally deferred. This package does not modify `sanaa-bridge.js`, `dev/index.html`, the player system, the camera system, P1.1, P1.2, or P1.3.
++- Rollback: revert the P1.4a commit or reset the isolated branch to `e8433c14c55b56d13764705d754695e9a6b7561c`.
+diff --git a/SANAA-002/P1.4a/P1.4a-SHA256.txt b/SANAA-002/P1.4a/P1.4a-SHA256.txt
+new file mode 100644
+index 0000000..b860f60
+--- /dev/null
++++ b/SANAA-002/P1.4a/P1.4a-SHA256.txt
+@@ -0,0 +1,4 @@
++a740eca04395fd1da0284066c753ed71504de535e4691563a5677017931dbd86  SANAA-002/P1.4a/dev/js/sanaa-collision.js
++f72c8187cbf3ce9cebe1bd853512747dc3745ab66a00c26c1bf9b970b9356841  SANAA-002/P1.4a/tests/p1.4a-collision-test.mjs
++33e8aa3c6b5fab103ca780352a21046ee10184068d4ceb091e3211f4f40c2574  SANAA-002/P1.4a/docs/P1.4A-COLLISION.md
++5cb065ab9ecba6359e36bfe8753bc15f891d45a37c507d9c75dd02dac83c039a  SANAA-002/P1.4a/DELIVERY-METADATA.md
+diff --git a/SANAA-002/P1.4a/dev/js/sanaa-collision.js b/SANAA-002/P1.4a/dev/js/sanaa-collision.js
+new file mode 100644
+index 0000000..829bcd8
+--- /dev/null
++++ b/SANAA-002/P1.4a/dev/js/sanaa-collision.js
+@@ -0,0 +1,119 @@
++(() => {
++  'use strict';
++
++  const PLAYER_RADIUS = 0.35;
++  const GROUND_EPS = 0.05;
++  const MAX_RESOLVE_ITERS = 3;
++  const MAX_SUBSTEP_DIST = 0.35;
++  const AREA = Object.freeze({ minX: -1050, maxX: 750, minZ: -1050, maxZ: 1260 });
++  const finite = (value) => typeof value === 'number' && Number.isFinite(value);
++  const finiteVec = (value) => Boolean(value && typeof value === 'object' && finite(value.x) && finite(value.y) && finite(value.z));
++  const cloneVec = (value) => ({ x: value.x, y: value.y, z: value.z });
++  const freezeVec = (value) => Object.freeze({ x: value.x, y: value.y, z: value.z });
++  const freezeResult = (result) => Object.freeze({
++    ...result,
++    position: freezeVec(result.position),
++    normal: freezeVec(result.normal),
++  });
++  const defaultBounds = () => AREA;
++  const defaultIsBlocked = () => false;
++  const defaultQueryCircle = () => ({ blocked: false, normal: { x: 0, y: 0, z: 0 }, depth: 0 });
++  const defaultGroundHeightAt = () => 0;
++
++  function readBounds(source) {
++    const bounds = typeof source === 'function' ? source() : source;
++    if (!bounds || !finite(bounds.minX) || !finite(bounds.maxX) || !finite(bounds.minZ) || !finite(bounds.maxZ) || bounds.minX > bounds.maxX || bounds.minZ > bounds.maxZ) return null;
++    return bounds;
++  }
++
++  function clampToBounds(position, bounds, radius) {
++    return {
++      x: Math.min(bounds.maxX - radius, Math.max(bounds.minX + radius, position.x)),
++      y: position.y,
++      z: Math.min(bounds.maxZ - radius, Math.max(bounds.minZ + radius, position.z)),
++    };
++  }
++
++  function readHit(raw) {
++    if (raw === false || raw == null) return { blocked: false, normal: { x: 0, y: 0, z: 0 }, depth: 0 };
++    if (typeof raw === 'boolean') return { blocked: raw, normal: { x: 0, y: 0, z: 0 }, depth: raw ? 0 : 0 };
++    if (!raw || typeof raw !== 'object') return null;
++    const blocked = raw.blocked === undefined ? true : raw.blocked;
++    const normal = raw.normal || { x: 0, y: 0, z: 0 };
++    const depth = raw.depth === undefined ? 0 : raw.depth;
++    if (typeof blocked !== 'boolean' || !finiteVec(normal) || !finite(depth) || depth < 0) return null;
++    return { blocked, normal: cloneVec(normal), depth };
++  }
++
++  function createCollisionSystem(dependencies, options) {
++    const deps = dependencies && typeof dependencies === 'object' ? dependencies : {};
++    const opts = options && typeof options === 'object' ? options : {};
++    const radius = opts.radius === undefined ? PLAYER_RADIUS : opts.radius;
++    const maxIterations = opts.maxIterations === undefined ? MAX_RESOLVE_ITERS : opts.maxIterations;
++    const boundsSource = deps.bounds || defaultBounds;
++    const isBlocked = typeof deps.isBlocked === 'function' ? deps.isBlocked : defaultIsBlocked;
++    const queryCircle = typeof deps.queryCircle === 'function' ? deps.queryCircle : defaultQueryCircle;
++    const raycast2D = typeof deps.raycast2D === 'function' ? deps.raycast2D : null;
++    const groundHeightAt = typeof deps.groundHeightAt === 'function' ? deps.groundHeightAt : defaultGroundHeightAt;
++
++    function fail(prev, reason) {
++      return freezeResult({ ok: false, reason, position: cloneVec(prev), normal: { x: 0, y: 0, z: 0 }, depth: 0, grounded: false, blocked: true, iterations: 0 });
++    }
++
++    function resolve(prevPos, nextPos) {
++      if (!finiteVec(prevPos) || !finiteVec(nextPos) || !finite(radius) || radius <= 0 || !Number.isInteger(maxIterations) || maxIterations < 1 || maxIterations > MAX_RESOLVE_ITERS) return fail(finiteVec(prevPos) ? prevPos : { x: 0, y: 0, z: 0 }, 'invalid_input');
++      const bounds = (() => { try { return readBounds(boundsSource); } catch (_) { return null; } })();
++      if (!bounds || bounds.maxX - bounds.minX < radius * 2 || bounds.maxZ - bounds.minZ < radius * 2) return fail(prevPos, 'invalid_bounds');
++      const distance = Math.hypot(nextPos.x - prevPos.x, nextPos.z - prevPos.z);
++      if (!finite(distance)) return fail(prevPos, 'non_finite');
++      const steps = Math.max(1, Math.ceil(distance / MAX_SUBSTEP_DIST));
++      let current = cloneVec(prevPos), lastNormal = { x: 0, y: 0, z: 0 }, lastDepth = 0, iterations = 0;
++      for (let step = 1; step <= steps; step++) {
++        const t = step / steps;
++        let candidate = { x: prevPos.x + (nextPos.x - prevPos.x) * t, y: prevPos.y + (nextPos.y - prevPos.y) * t, z: prevPos.z + (nextPos.z - prevPos.z) * t };
++        candidate = clampToBounds(candidate, bounds, radius);
++        if (raycast2D) {
++          let rayHit;
++          try { rayHit = readHit(raycast2D(current, candidate, radius)); } catch (_) { return fail(prevPos, 'bridge_exception'); }
++          if (rayHit === null) return fail(prevPos, 'invalid_raycast');
++          if (rayHit.blocked && finiteVec(rayHit.normal) && rayHit.depth > 0) {
++            candidate.x += rayHit.normal.x * rayHit.depth;
++            candidate.z += rayHit.normal.z * rayHit.depth;
++            candidate = clampToBounds(candidate, bounds, radius);
++            lastNormal = rayHit.normal; lastDepth = rayHit.depth;
++          }
++        }
++        let accepted = false;
++        for (let attempt = 0; attempt < maxIterations; attempt++) {
++          iterations++;
++          let hit;
++          try { hit = readHit(queryCircle(candidate, radius)); } catch (_) { return fail(prevPos, 'bridge_exception'); }
++          if (hit === null) return fail(prevPos, 'invalid_query');
++          if (!hit.blocked) { accepted = true; break; }
++          if (!finiteVec(hit.normal) || !finite(hit.depth) || hit.depth <= 0) return fail(prevPos, 'invalid_contact');
++          candidate.x += hit.normal.x * hit.depth;
++          candidate.z += hit.normal.z * hit.depth;
++          candidate = clampToBounds(candidate, bounds, radius);
++          lastNormal = hit.normal; lastDepth = hit.depth;
++        }
++        if (!accepted) return fail(prevPos, 'unresolved_collision');
++        let finalBlocked;
++        try { finalBlocked = isBlocked(candidate, radius); } catch (_) { return fail(prevPos, 'bridge_exception'); }
++        if (typeof finalBlocked !== 'boolean') return fail(prevPos, 'invalid_blocked_result');
++        if (finalBlocked) return fail(prevPos, 'final_collision');
++        current = candidate;
++      }
++      let groundY;
++      try { groundY = groundHeightAt(current.x, current.z, prevPos.y); } catch (_) { return fail(prevPos, 'bridge_exception'); }
++      if (!finite(groundY)) return fail(prevPos, 'invalid_ground');
++      const grounded = current.y <= groundY + GROUND_EPS && prevPos.y >= current.y;
++      return freezeResult({ ok: true, reason: 'resolved', position: current, normal: lastNormal, depth: lastDepth, grounded, blocked: false, iterations });
++    }
++
++    return Object.freeze({ version: '1.4.0', PLAYER_RADIUS, GROUND_EPS, MAX_RESOLVE_ITERS, MAX_SUBSTEP_DIST, AREA, resolve });
++  }
++
++  const core = Object.freeze({ version: '1.4.0', PLAYER_RADIUS, GROUND_EPS, MAX_RESOLVE_ITERS, MAX_SUBSTEP_DIST, AREA, createCollisionSystem });
++  if (typeof module !== 'undefined' && module.exports) module.exports = core;
++  if (typeof window !== 'undefined' && !window.SanaaCollision) Object.defineProperty(window, 'SanaaCollision', { value: core, writable: false, configurable: false, enumerable: true });
++})();
+diff --git a/SANAA-002/P1.4a/docs/P1.4A-COLLISION.md b/SANAA-002/P1.4a/docs/P1.4A-COLLISION.md
+new file mode 100644
+index 0000000..a9cebee
+--- /dev/null
++++ b/SANAA-002/P1.4a/docs/P1.4A-COLLISION.md
+@@ -0,0 +1,54 @@
++# SANAA-002 / P1.4a — Collision Resolution (`v1.4.0`)
++
++## Scope
++
++P1.4a تضيف وحدة تصادم مستقلة للاعب، دون ربطها بـ`index.html` أو `sanaa-bridge.js` أو الكاميرا أو P1.4b (`interact`). الوحدة تعتمد على حقن الاعتماديات، وتُستخدم لاحقًا من تكامل اللاعب بعد اعتماد الحزمة.
++
++الملف الوحيد الخاص بالكود هو `dev/js/sanaa-collision.js`. لا توجد مؤقتات أو مستمعات أو شبكة أو تعديل لملفات P1.1–P1.3.
++
++## API والعقد
++
++```js
++const collision = SanaaCollision.createCollisionSystem({
++  isBlocked(position, radius),
++  queryCircle(position, radius),
++  raycast2D(from, to, radius),
++  groundHeightAt(x, z, refY),
++  bounds: { minX, maxX, minZ, maxZ },
++});
++
++const result = collision.resolve(prevPos, nextPos);
++```
++
++- الثوابت: `PLAYER_RADIUS=0.35m`، `GROUND_EPS=0.05m`، `MAX_RESOLVE_ITERS=3`، `MAX_SUBSTEP_DIST=0.35m`.
++- `bounds` الافتراضية: `{ minX:-1050, maxX:750, minZ:-1050, maxZ:1260 }`.
++- كل الإدخالات والمخرجات الرقمية يجب أن تكون finite.
++- `prevPos` و`nextPos` لا يتم تعديلهما؛ النتيجة مستقلة عنهما ومجمّدة بعمق (`result` و`position` و`normal`).
++- `refY` المرسل إلى `groundHeightAt` هو `prevPos.y`.
++- `grounded = nextY <= groundY + GROUND_EPS && prevPos.y >= nextY`.
++
++## ضمانات الأمان
++
++1. **منع النفق:** تقسيم الحركة إلى خطوات لا تتجاوز `MAX_SUBSTEP_DIST`، واستخدام `raycast2D` عند حقنه.
++2. **فشل آمن:** أي استثناء من اعتماديات الجسر أو نتيجة ناقصة/غير finite تعيد `prevPos` مع `ok:false` دون رمي الاستثناء أو تعديل جزئي.
++3. **حل التصادم:** حد أقصى ثلاث محاولات push-out لكل خطوة، ثم فشل آمن إذا بقي التصادم.
++4. **الحدود:** تطبيق قصّ `bounds` بعد كل push-out مع إبقاء نصف القطر داخل الحدود.
++5. **التحقق النهائي:** استدعاء `isBlocked` بعد الحل وقبل اعتماد الموضع.
++6. **النطاق:** لا `requestAnimationFrame` ولا timers ولا listeners ولا network ولا `eval`/تنفيذ أوامر.
++
++## الاختبارات
++
++`tests/p1.4a-collision-test.mjs` يحتوي 10 اختبارات قبول تشمل:
++
++- منع tunneling بخطوة كبيرة وعائق رفيع.
++- استخدام `raycast2D`.
++- الحدود الأربع مع نصف القطر.
++- `refY` والتمييز الصريح لـ`grounded`.
++- القيم غير finite ونتائج الجسر غير الصالحة.
++- استثناءات الاعتماديات والفشل الآمن.
++- استنفاد ثلاث محاولات push-out.
++- عدم تعديل المدخلات والتجميد العميق للمخرجات.
++
++## التكامل المؤجل والرجوع
++
++لا يوجد تكامل مع اللاعب أو الكاميرا في هذه المرحلة. نقطة الرجوع هي commit `e8433c14c55b56d13764705d754695e9a6b7561c`، وفرع التنفيذ المستقل هو `p1.4a-collision-delivery`. يمكن إسقاط commit P1.4a كاملًا دون المساس بـ`main` أو r1 أو P1.2 أو P1.3.
+diff --git a/SANAA-002/P1.4a/tests/p1.4a-collision-test.mjs b/SANAA-002/P1.4a/tests/p1.4a-collision-test.mjs
+new file mode 100644
+index 0000000..da5277d
+--- /dev/null
++++ b/SANAA-002/P1.4a/tests/p1.4a-collision-test.mjs
+@@ -0,0 +1,109 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import path from 'node:path';
++import { fileURLToPath } from 'node:url';
++import { createRequire } from 'node:module';
++
++const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
++const source = fs.readFileSync(path.join(root, 'dev/js/sanaa-collision.js'), 'utf8');
++const { createCollisionSystem, PLAYER_RADIUS, GROUND_EPS, MAX_RESOLVE_ITERS, MAX_SUBSTEP_DIST } = createRequire(import.meta.url)('../dev/js/sanaa-collision.js');
++const base = { x: 0, y: 0, z: 0 };
++const openDeps = { bounds: { minX: -2, maxX: 2, minZ: -2, maxZ: 2 }, isBlocked: () => false, queryCircle: () => ({ blocked: false }), groundHeightAt: () => 0 };
++
++ test('contract constants and frozen public surface', () => {
++  assert.equal(PLAYER_RADIUS, 0.35);
++  assert.equal(GROUND_EPS, 0.05);
++  assert.equal(MAX_RESOLVE_ITERS, 3);
++  assert.equal(MAX_SUBSTEP_DIST, 0.35);
++  const collision = createCollisionSystem(openDeps);
++  assert.equal(collision.version, '1.4.0');
++  assert.equal(Object.isFrozen(collision) && Object.isFrozen(collision.AREA), true);
++});
++
++test('small movement resolves without mutation and returns deeply frozen result', () => {
++  const collision = createCollisionSystem(openDeps);
++  const prev = { x: 0, y: 0, z: 0 }, next = { x: 0.2, y: 0, z: 0 };
++  const result = collision.resolve(prev, next);
++  assert.equal(result.ok, true);
++  assert.deepEqual(result.position, next);
++  assert.deepEqual(prev, { x: 0, y: 0, z: 0 });
++  assert.equal(Object.isFrozen(result) && Object.isFrozen(result.position) && Object.isFrozen(result.normal), true);
++  assert.equal(result.grounded, true);
++});
++
++test('large movement is subdivided and cannot tunnel through a thin obstacle', () => {
++  const collision = createCollisionSystem({
++    ...openDeps,
++    queryCircle: (p) => p.x > 0.8 ? { blocked: true, normal: { x: -1, y: 0, z: 0 }, depth: p.x - 0.8 } : { blocked: false },
++  });
++  const result = collision.resolve(base, { x: 1.8, y: 0, z: 0 });
++  assert.equal(result.ok, true);
++  assert.equal(result.position.x <= 0.8 + 1e-9, true);
++});
++
++test('raycast2D is used and pushes a swept contact out safely', () => {
++  let calls = 0;
++  const collision = createCollisionSystem({
++    ...openDeps,
++    raycast2D: (_from, to) => { calls++; return to.x > 0.4 ? { blocked: true, normal: { x: -1, y: 0, z: 0 }, depth: to.x - 0.4 } : { blocked: false }; },
++    queryCircle: () => ({ blocked: false }),
++  });
++  const result = collision.resolve(base, { x: 1, y: 0, z: 0 });
++  assert.equal(result.ok, true);
++  assert.equal(calls > 0, true);
++  assert.equal(result.position.x <= 0.4 + 1e-9, true);
++});
++
++test('world bounds keep the player radius inside all four edges', () => {
++  const collision = createCollisionSystem({ ...openDeps, bounds: { minX: -1, maxX: 1, minZ: -1, maxZ: 1 } });
++  const result = collision.resolve({ x: 0, y: 0, z: 0 }, { x: 4, y: 0, z: -4 });
++  assert.equal(result.ok, true);
++  assert.deepEqual(result.position, { x: 1 - PLAYER_RADIUS, y: 0, z: -1 + PLAYER_RADIUS });
++});
++
++test('refY is passed to groundHeightAt and grounded is explicit', () => {
++  let received;
++  const collision = createCollisionSystem({ ...openDeps, groundHeightAt: (x, z, refY) => { received = [x, z, refY]; return 0; } });
++  const result = collision.resolve({ x: 0, y: 0.2, z: 0 }, { x: 0, y: 0.02, z: 0 });
++  assert.deepEqual(received, [0, 0, 0.2]);
++  assert.equal(result.grounded, true);
++  const airborne = collision.resolve({ x: 0, y: 0.2, z: 0 }, { x: 0, y: 0.3, z: 0 });
++  assert.equal(airborne.grounded, false);
++});
++
++test('invalid contact values fail closed to the previous position', () => {
++  const collision = createCollisionSystem({ ...openDeps, queryCircle: () => ({ blocked: true, normal: { x: NaN, y: 0, z: 0 }, depth: 1 }) });
++  const result = collision.resolve(base, { x: 1, y: 0, z: 0 });
++  assert.equal(result.ok, false);
++  assert.equal(result.reason, 'invalid_query');
++  assert.deepEqual(result.position, base);
++});
++
++test('bridge exceptions fail closed without throwing or partial writes', () => {
++  for (const key of ['queryCircle', 'isBlocked', 'groundHeightAt', 'raycast2D']) {
++    const deps = { ...openDeps, [key]: () => { throw new Error(key); } };
++    const result = createCollisionSystem(deps).resolve(base, { x: 0.2, y: 0, z: 0 });
++    assert.equal(result.ok, false);
++    assert.equal(result.reason, 'bridge_exception');
++    assert.deepEqual(result.position, base);
++  }
++});
++
++test('three failed push-outs return the previous position', () => {
++  const collision = createCollisionSystem({ ...openDeps, queryCircle: () => ({ blocked: true, normal: { x: 1, y: 0, z: 0 }, depth: 0.1 }) });
++  const result = collision.resolve(base, { x: 0.2, y: 0, z: 0 });
++  assert.equal(result.ok, false);
++  assert.equal(result.reason, 'unresolved_collision');
++  assert.deepEqual(result.position, base);
++});
++
++test('inputs and returned vectors remain independent and outputs are immutable', () => {
++  const collision = createCollisionSystem(openDeps);
++  const prev = { x: 0, y: 0, z: 0 }, next = { x: 0.2, y: 0, z: 0 };
++  const result = collision.resolve(prev, next);
++  next.x = 9; prev.x = 8;
++  assert.equal(result.position.x, 0.2);
++  assert.throws(() => { result.position.x = 4; }, TypeError);
++  assert.equal(/requestAnimationFrame|setInterval|setTimeout|addEventListener|https?:\/\//.test(source), false);
++});
