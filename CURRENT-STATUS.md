@@ -44,3 +44,10 @@ QA protocol v1.1 (Pachat message 415) is now authoritative for the current revie
 - Reported validation: P1a reruns 52/52, additional draw-split tests 9/9, and P0 rerun 47/47; these are team-reported results from Chrome headless/mobile emulation, not a real-device validation.
 - Instinct reviewed P1a and identified two follow-up hardening items: disable a repeatedly failing bridge hook after its first failure, and show a warning when the bridge file is missing. Grok acknowledged both and is preparing an updated package.
 - The owner still needs to test `phone/measure-dev.html` on the Samsung S23 Ultra in landscape mode and decide whether to approve moving to the player-system P1. No player-system P1 work is approved yet.
+
+## Latest review correction — 2026-12-29
+
+- QA protocol v1.2 is now the authoritative standalone protocol. It retracts the invalid headless-window dimension examples and requires dimensions to be read from inside the page (`innerWidth`, `innerHeight`, `visualViewport`, `devicePixelRatio`, and drawing-buffer size).
+- Instinct's corrected DevTools measurement reports the landscape layout as valid at 844×390 with dpr 3, with no clipping or overlap; this remains an emulated-device result, not the owner's physical S23 Ultra measurement.
+- The owner's decision remains unchanged: P0 is **PENDING REVIEW**, no P1 start, and no changes to the original file or official repository.
+- Grok's two requested hardening fixes and final evidence package remain outstanding.

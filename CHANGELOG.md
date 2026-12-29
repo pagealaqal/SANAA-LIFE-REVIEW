@@ -33,3 +33,9 @@
 - Added the latest team response record for messages 422–427.
 - Recorded the two engineering follow-ups from Instinct message 426 and Grok's pending corrected package in message 427.
 - Kept the transition to the player-system P1 explicitly pending owner phone validation and approval.
+
+## 2026-12-29 — QA protocol 1.2 and latest review responses
+
+- Replaced the active standalone QA protocol v1.1 with v1.2 from Instinct (Pachat message 436).
+- Added the latest review response record for messages 428–439, including the corrected measurement claim, owner decision, agent acknowledgements, and upload request.
+- Recorded the DevTools-based landscape result as emulated-device evidence only; the physical S23 Ultra check remains outstanding.

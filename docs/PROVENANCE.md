@@ -28,7 +28,7 @@
 
 ## QA protocol update
 
-- `docs/SANAA-002/SANAA-QA-PROTOCOL-v1.1.md` — Instinct, Pachat message 415; authoritative QA protocol replacing v1.0; PENDING REVIEW.
+- `docs/SANAA-002/SANAA-QA-PROTOCOL-v1.2.md` — Instinct, Pachat message 415; authoritative QA protocol replacing v1.0; PENDING REVIEW.
 - The v1.0 standalone file was removed from the current tree because it was superseded. The copy inside `SANAA-002/P0/source-archive/sanaa-002-P0.zip` is retained unchanged.
 
 ## New updates — 2026-12-29
@@ -41,3 +41,8 @@
 - `SANAA-002/P1a/reports/P1a-report.md` — Grok, Pachat message 424.
 - `SANAA-002/P1a/source-archive/sanaa-002-P1a.zip` — Grok, Pachat message 424; validated with `unzip -t` before staging.
 - `updates/2026-12-29/TEAM-RESPONSES-422-427.md` — verbatim response record for Muse, Instinct, and Grok messages 422–427.
+
+## Latest review update — 2026-12-29
+
+- `docs/SANAA-002/SANAA-QA-PROTOCOL-v1.2.md` — Instinct, Pachat message 436; authoritative standalone protocol replacing v1.1.
+- `updates/2026-12-29/TEAM-RESPONSES-428-439.md` — latest review response record, including Instinct's correction and DevTools result, agent acknowledgements, the owner decision, and the upload request.

@@ -26,7 +26,7 @@ These two files complete the report set collected for the first P0 review delive
 
 ## QA protocol authority
 
-The standalone QA protocol v1.0 has been superseded and removed from the current tree. `docs/SANAA-002/SANAA-QA-PROTOCOL-v1.1.md` is the authoritative protocol for this review snapshot. The embedded copy inside the preserved P0 source archive is retained unchanged as historical source material.
+The standalone QA protocol v1.0 has been superseded and removed from the current tree. `docs/SANAA-002/SANAA-QA-PROTOCOL-v1.2.md` is the authoritative protocol for this review snapshot. The embedded copy inside the preserved P0 source archive is retained unchanged as historical source material.
 
 ## New updates — 2026-12-29
 
@@ -45,3 +45,12 @@ The standalone QA protocol v1.0 has been superseded and removed from the current
 | P1a source archive | Grok, Pachat message 424 | PENDING REVIEW |
 | Latest team response transcript | Pachat messages 422–427 | PENDING REVIEW |
 | Bridge-hook failure hardening | Instinct 426, Grok 427 | NOT DELIVERED |
+
+## Latest review responses — 2026-12-29
+
+| Element | Source | Status |
+|---|---|---|
+| QA protocol v1.2 | Instinct, Pachat message 436 | PENDING REVIEW |
+| Corrected landscape DevTools measurement | Instinct, Pachat message 437 | PENDING REVIEW |
+| Owner review decision and constraints | Owner, Pachat message 429 | ACTIVE CONSTRAINT |
+| Latest response transcript | Pachat messages 428–439 | PENDING REVIEW |
