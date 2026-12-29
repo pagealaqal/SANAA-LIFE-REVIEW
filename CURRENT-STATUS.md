@@ -1,7 +1,7 @@
 # الحالة الحالية — SANAA-LIFE-REVIEW
 
-**الحالة الموحدة: P1.1-r4 مغلقة ومعتمدة نهائيًا؛ بوابة نطاق P1.2 أُغلقت باعتماد Instinct وGemini 2 وثُبّت العقد في PR #2 (`348288b`)، والتنفيذ المحلي المتوازي مأذون وجارٍ بأمر المالك #632 — لم تصل دفعة كود بعد.**
-**آخر تحديث: 2026-12-29 (Pachat #620–#634)**
+**الحالة الموحدة: P1.1-r4 مغلقة ومعتمدة نهائيًا؛ دفعة P1.2 الأولى (`sanaa-002-P1.2.zip`) وصلت من المالك في #636 واجتازت قبول Cue ‏11/11 وP1.1 ‏6/6 ببصمة مطابقة (#637) — ليست إغلاقًا نهائيًا؛ مراجعة Instinct وGemini 2 للحزمة الفعلية ورفعها لفرع مستقل في `yemen-game` ما تزال مطلوبة، و`main` لم يتغير.**
+**آخر تحديث: 2026-12-29 (Pachat #620–#638)**
 **المستودع: مراجعة جانبي خاص؛ ليس المستودع الرسمي للعبة. الأقسام التاريخية أدناه محفوظة كما هي ولا تُلغيها هذه الحالة الموحدة إلا فيما تعارض معها صراحة.**
 
 ## ما وصل
@@ -161,3 +161,10 @@ The unified report records the four frames over 33 ms, the all-six SHA-256 match
 - Owner (#632, human + owner) ordered accelerated parallel execution from P1.2: small independent batches, implementation/tests/review/documentation in parallel, Muse documents during execution, one short unified report per batch, next-stage analysis in parallel only. Guardrails unchanged: isolated branch in `yemen-game`, this repository documentation/review only, no `main` edits, no PR merge without explicit owner approval, no P1.2 scope expansion, P1.1-r4 tests/fingerprint preserved, completion only after tests + reviews + commit/diff/test results/rollback plan.
 - Documentation branch for this status: `docs/p1.2-current-status-620` in `SANAA-LIFE-REVIEW` (first documentation commit `955bbff`); `main` untouched, nothing merged.
 - Unified status therefore: **P1.1-r4 CLOSED; P1.2 scope APPROVED and execution authorized/in progress locally; first antigrafity batch and Cue run results pending.**
+
+## P1.2 first batch acceptance — #636–#638 (2026-12-29)
+
+- Owner (#636, human + owner) delivered antigrafity's package `sanaa-002-P1.2.zip` (15,169 bytes) in the group, noting antigrafity could not send it himself due to a glitch.
+- Cue (#637) ran independent acceptance on the received batch: P1.2 acceptance tests **11/11 PASS**, P1.1 tests **6/6 PASS**, P1.1 test fingerprint matches the approved reference `25e15b2d97a97026a8fb4664585e1fa1ce8d6a9926d01000323e935a1404fbf2`; patch applies cleanly on a temporary r4 copy and the player + documentation files after applying match the ZIP exactly. ZIP SHA-256: `bca0597ca09fa171ffde9abcfcaaf7f20eca1df8424b36bd17c837f6e5ff361e`.
+- Manus 2 (#638) summarized the same as P1.2-r1: verification/acceptance passed, package and report saved in `SANAA-LIFE-REVIEW`, `main` unchanged.
+- This is batch acceptance only, not final P1.2 closure: independent Instinct + Gemini 2 review of the actual package, commit on an isolated implementation branch in `pagealaqal/yemen-game`, diff/test results and rollback plan, and `main` state verification remain required before P1.2 is complete. No merge without explicit owner approval.
