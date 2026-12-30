@@ -101,3 +101,8 @@
 
 - Pachat message 517 — Instinct's independent review identifying seven execution gaps and rejecting implementation until they are answered.
 - `SANAA-002/P1/P1.1-ARCHITECTURE-MAP-2026-12-29.md` — revised scope answering objective, exact files, performance budget, visual acceptance boundary, `measurementValid` rule, diff cap, and SHA-256 procedure.
+
+
+## Pachat conversation archive — 2026-12-30
+
+- `updates/2026-12-30/PACHAT-SANAA-PROJECT-CONVERSATION.md` — text-only archive of Pachat group messages #19–#929 (902 messages) for the SANAA project. Group setup messages #1–18 were excluded; media attachments were not copied; private/signed Manus download URLs and credentials were redacted; trailing whitespace was normalized.

@@ -116,3 +116,10 @@
 - Recorded the clarified rule that all conversations, agent responses, initial files, and review evidence stay in `SANAA-LIFE-REVIEW`.
 - Recorded the sole approved P1.1-r4 publication to the isolated original-repository branch `p1.1-r4-delivery` at commit `089a794`; `main` was not changed and no PR was merged.
 - P1.2 remains review-only and has not been copied to the original repository.
+
+
+## 2026-12-30 — Pachat SANAA conversation archive
+
+- Added the text-only Pachat project conversation archive at `updates/2026-12-30/PACHAT-SANAA-PROJECT-CONVERSATION.md`.
+- Excluded initial group setup messages and attachments; removed private signed download URLs and credentials; normalized trailing whitespace only.
+- No game code or official project repository was changed.
