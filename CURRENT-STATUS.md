@@ -141,3 +141,11 @@ The unified report records the four frames over 33 ms, the all-six SHA-256 match
 - Original repository branch: https://github.com/pagealaqal/yemen-game/tree/p1.1-r4-delivery
 - Original repository commit: `089a794f4b7796459b3cf2bc2016a22bfa5b8c7c`; package SHA-256 remains `5232f4810778f34c89d8dc3572a5ddcf5aef7a7167c17316641c4208b0747f0d`.
 - P1.2 remains review-only in `SANAA-LIFE-REVIEW`; no P1.2 implementation has been copied to the original repository.
+
+
+## Pachat SANAA update through #1180 — 2026-12-31
+
+- The Pachat review memo covering messages #1094–#1180 is archived at `updates/2026-12-31/PACHAT-SANAA-REVIEW-UPDATE-2026-12-31.md`. In #1180, the owner explicitly confirmed that the prior confirmation attributed to them was correct.
+- Player rig `v8` remains approved; no change was made to the approved file. NPC pass 2 was submitted in #1168–#1169, with reported 30/30 manifest matches and 0 Khronos errors, but final NPC approval remains pending independent Gemini 2/OpenCode verification.
+- Cue’s #1175 visual review found no visible collar/jaw opening, but spotting on the neck/collar/shoulder in LOD1/especially LOD2 at 55 cm. The current direction is LOD0 for close characters, move LOD1/LOD2 transitions farther out, and have Instinct investigate the texture/map cause with a follow-up image.
+- No merge to `main` or public release is recorded. This archive update does not modify the official game repository or original game assets.

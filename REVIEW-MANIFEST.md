@@ -157,3 +157,12 @@ The standalone QA protocol v1.0 has been superseded and removed from the current
 | P1.1 final review record | Manus archive | ARCHIVED — `updates/2026-12-29/P1.1-R4-FINAL-REVIEW.md` |
 | P1.2 implementation | Controlled transition | NOT STARTED |
 | Official repository/original game files | Owner constraint | UNMODIFIED |
+
+
+## Pachat review update — 2026-12-31
+
+| Element | Source | Status |
+|---|---|---|
+| SANAA Pachat review update, messages #1094–#1180 | Manus review memo; owner confirmation in #1180 | ARCHIVED — `updates/2026-12-31/PACHAT-SANAA-REVIEW-UPDATE-2026-12-31.md` |
+| NPC pass 2 final acceptance | Independent verification and follow-up visual inspection pending at #1180 | NOT YET APPROVED |
+| Official game repository / original assets | Owner separation policy | UNMODIFIED |
