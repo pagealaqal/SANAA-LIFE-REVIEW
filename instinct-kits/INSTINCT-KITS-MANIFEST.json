@@ -1,0 +1,29 @@
+{
+  "source": "Pachat #1616 from Layan Alaqal Instinct",
+  "restore": "Concatenate parts in order and base64-decode; verify sha256 of the zip.",
+  "files": [
+    {
+      "path": "kit-a.zip",
+      "bytes": 6411985,
+      "sha256": "52f74129e45daaff276d498da1bce25cfb8ec4f7931c74f4fa792ecf501109d0",
+      "parts": [
+        "instinct-kits/kit-a.zip.b64.part00",
+        "instinct-kits/kit-a.zip.b64.part01",
+        "instinct-kits/kit-a.zip.b64.part02"
+      ]
+    },
+    {
+      "path": "kit-b.zip",
+      "bytes": 13396153,
+      "sha256": "03cc47c664819b23cb67c76553ee6254f1b4958e44998482b11ee09666488a7b",
+      "parts": [
+        "instinct-kits/kit-b.zip.b64.part00",
+        "instinct-kits/kit-b.zip.b64.part01",
+        "instinct-kits/kit-b.zip.b64.part02",
+        "instinct-kits/kit-b.zip.b64.part03",
+        "instinct-kits/kit-b.zip.b64.part04",
+        "instinct-kits/kit-b.zip.b64.part05"
+      ]
+    }
+  ]
+}
