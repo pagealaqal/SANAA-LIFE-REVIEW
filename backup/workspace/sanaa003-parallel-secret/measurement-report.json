@@ -1,0 +1,22 @@
+{
+  "source": "sanaa-003-character-second-gear-variant.glb",
+  "source_sha256": "e5466754b8e840d4c251cacc6664218ff5566c20dc4c0924754a953dc2d0dfbc",
+  "modified": "sanaa-003-character-second-gear-variant-capsule035.glb",
+  "modified_sha256": "2f45e02b27cc7dc5785ec8c9a85c3038737655c1987bdc2501ce7f4b225ceb91",
+  "vertices": 3615,
+  "triangles": 4820,
+  "raw_height": 0.998046875,
+  "scale_to_1.75m": 1.7534246575342465,
+  "max_radius_before_m": 0.40344878640310805,
+  "vertices_over_0.35_before": 235,
+  "max_radius_after_m": 0.348,
+  "vertices_over_0.35_after": 0,
+  "vertices_changed": 471,
+  "max_displacement_m": 0.05544878640310808,
+  "mean_displacement_changed_m": 0.027356009601324484,
+  "changed_y_fraction_range": [
+    0.42857142857142855,
+    0.6594911937377691
+  ],
+  "method": "radial smooth compression, knee 0.30 m, waist band y-fraction 0.38-0.66 (full 0.42-0.62), target max 0.348 m; normals recomputed, tangents re-orthogonalised"
+}
