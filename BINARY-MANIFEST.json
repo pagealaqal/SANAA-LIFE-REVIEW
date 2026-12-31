@@ -1,0 +1,251 @@
+{
+  "restore": "Concatenate parts in order and base64-decode; verify sha256.",
+  "files": [
+    {
+      "path": "workspace/goals/pachat-inbox-watch/hidden_files/model-muse2-shots/front.png",
+      "bytes": 52752,
+      "sha256": "d677602b0268f3446f1ded0bfb9ed5f0ed0d6d610171efc8264d6695eacd8557",
+      "parts": [
+        "binary-b64-small/000-front.png.b64.part00.s00"
+      ]
+    },
+    {
+      "path": "workspace/goals/pachat-inbox-watch/hidden_files/model-muse2-shots/side.png",
+      "bytes": 40521,
+      "sha256": "775cd0d1b2e1d5d7a005e1e4a592d37964458643bf15fe60c17682253e3b00f2",
+      "parts": [
+        "binary-b64-small/001-side.png.b64.part00.s00"
+      ]
+    },
+    {
+      "path": "workspace/goals/pachat-inbox-watch/hidden_files/p1.4a-r2-review/sanaa-002-P1.4a-r2.zip",
+      "bytes": 12837,
+      "sha256": "5db7961a57699271318f3b70630ef10f13acd1ff0ff63794314570b740a5682d",
+      "parts": [
+        "binary-b64-small/002-sanaa-002-P1.4a-r2.zip.b64.part00.s00"
+      ]
+    },
+    {
+      "path": "workspace/goals/pachat-inbox-watch/hidden_files/p1.4a-review/sanaa-002-P1.4a.zip",
+      "bytes": 5946,
+      "sha256": "948bc9be46d453f7112c3f8c9c50c32a856d704c645d00f3badeec70d4aeb3d9",
+      "parts": [
+        "binary-b64-small/003-sanaa-002-P1.4a.zip.b64.part00.s00"
+      ]
+    },
+    {
+      "path": "workspace/goals/pachat-inbox-watch/hidden_files/player-belt0.35.glb",
+      "bytes": 5097112,
+      "sha256": "71a84283522815dcdc0e80f26747f3d139a99a60dcb14acaf82bd2686127888c",
+      "parts": [
+        "binary-b64-small/004-player-belt0.35.glb.b64.part00.s00",
+        "binary-b64-small/004-player-belt0.35.glb.b64.part00.s01",
+        "binary-b64-small/004-player-belt0.35.glb.b64.part00.s02"
+      ]
+    },
+    {
+      "path": "workspace/goals/pachat-inbox-watch/hidden_files/player-belt0.35.zip",
+      "bytes": 5014862,
+      "sha256": "8ee61f87406094e188c7e6815b21f95436747ec12badd90c8d76aef1479ef031",
+      "parts": [
+        "binary-b64-small/005-player-belt0.35.zip.b64.part00.s00",
+        "binary-b64-small/005-player-belt0.35.zip.b64.part00.s01",
+        "binary-b64-small/005-player-belt0.35.zip.b64.part00.s02"
+      ]
+    },
+    {
+      "path": "workspace/goals/pachat-inbox-watch/hidden_files/r2-684/sanaa-002-P1.3-r2.zip",
+      "bytes": 20643,
+      "sha256": "b80540eb3cc3ecb8d30159e6bea87c94954d9c774f4bf8cf80faceeec8cf9c37",
+      "parts": [
+        "binary-b64-small/006-sanaa-002-P1.3-r2.zip.b64.part00.s00"
+      ]
+    },
+    {
+      "path": "workspace/goals/pachat-inbox-watch/hidden_files/r2-684/testtree/SANAA-002/P1.2-r1/sanaa-002-P1.2.zip",
+      "bytes": 15169,
+      "sha256": "bca0597ca09fa171ffde9abcfcaaf7f20eca1df8424b36bd17c837f6e5ff361e",
+      "parts": [
+        "binary-b64-small/007-sanaa-002-P1.2.zip.b64.part00.s00"
+      ]
+    },
+    {
+      "path": "workspace/goals/pachat-inbox-watch/hidden_files/r3-697/sanaa-002-P1.3-r3.zip",
+      "bytes": 22260,
+      "sha256": "cabf43d97be58199736dd9e5e35cff21278d64a36c4009344f3696a38b07e2b9",
+      "parts": [
+        "binary-b64-small/008-sanaa-002-P1.3-r3.zip.b64.part00.s00"
+      ]
+    },
+    {
+      "path": "workspace/goals/pachat-inbox-watch/hidden_files/r3-697/testtree/SANAA-002/P1.2-r1/sanaa-002-P1.2.zip",
+      "bytes": 15169,
+      "sha256": "bca0597ca09fa171ffde9abcfcaaf7f20eca1df8424b36bd17c837f6e5ff361e",
+      "parts": [
+        "binary-b64-small/009-sanaa-002-P1.2.zip.b64.part00.s00"
+      ]
+    },
+    {
+      "path": "workspace/goals/pachat-inbox-watch/hidden_files/visual-review/media-generation-landscape-16-9-game-character-0-883388aa-d18a-477c-8cd5-818ee86f91dc.webp",
+      "bytes": 292950,
+      "sha256": "cc450fc9d0a9fc5e27ff83798297d9c72a16d9152f1312b7b6c323de8ecd1b0f",
+      "parts": [
+        "binary-b64-small/010-media-generation-landscape-16-9-game-character-0-883388aa-d18a-477c-8cd5-818ee86f91dc.webp.b64.part00.s00"
+      ]
+    },
+    {
+      "path": "workspace/goals/pachat-inbox-watch/hidden_files/visual-review-stylized/media-generation-landscape-16-9-game-character-0-c0a5c4c9-c707-4dcd-ad7d-0c6cb0e3e6b6.webp",
+      "bytes": 462380,
+      "sha256": "209d50bb5abc45d6e0cd10553c43205e4749e8e2f80109adbf94786b9686d1b8",
+      "parts": [
+        "binary-b64-small/011-media-generation-landscape-16-9-game-character-0-c0a5c4c9-c707-4dcd-ad7d-0c6cb0e3e6b6.webp.b64.part00.s00"
+      ]
+    },
+    {
+      "path": "workspace/goals/pachat-inbox-watch/hidden_files/work/yemen-game-p13-r2/SANAA-002/P1.2-r1/sanaa-002-P1.2.zip",
+      "bytes": 15169,
+      "sha256": "bca0597ca09fa171ffde9abcfcaaf7f20eca1df8424b36bd17c837f6e5ff361e",
+      "parts": [
+        "binary-b64-small/012-sanaa-002-P1.2.zip.b64.part00.s00"
+      ]
+    },
+    {
+      "path": "workspace/sanaa003-parallel-secret/SANAA-003-character-files.zip",
+      "bytes": 8495157,
+      "sha256": "3dd8482d7b517f2c6a0dbd248438a96258b6eee57f7835136e9066a53775c1ac",
+      "parts": [
+        "binary-b64-small/013-SANAA-003-character-files.zip.b64.part00.s00",
+        "binary-b64-small/013-SANAA-003-character-files.zip.b64.part00.s01",
+        "binary-b64-small/013-SANAA-003-character-files.zip.b64.part00.s02",
+        "binary-b64-small/013-SANAA-003-character-files.zip.b64.part01.s00",
+        "binary-b64-small/013-SANAA-003-character-files.zip.b64.part01.s01"
+      ]
+    },
+    {
+      "path": "workspace/sanaa003-parallel-secret/preview-front-color.png",
+      "bytes": 75857,
+      "sha256": "a50f4925e5f14753c40ca8c420372695ffcbcd8a8da5868188d8e08880e92fd7",
+      "parts": [
+        "binary-b64-small/014-preview-front-color.png.b64.part00.s00"
+      ]
+    },
+    {
+      "path": "workspace/sanaa003-parallel-secret/preview-front.png",
+      "bytes": 40988,
+      "sha256": "55760f8d8a06c67056c645974cbcc38ef47a42eeb3346777f997613028a7ffa1",
+      "parts": [
+        "binary-b64-small/015-preview-front.png.b64.part00.s00"
+      ]
+    },
+    {
+      "path": "workspace/sanaa003-parallel-secret/preview-orig-front-color.png",
+      "bytes": 78794,
+      "sha256": "091f94d33c8d45d0904ad9ad92cedf14e2ead1e30859c4def7db13bd0c4e0878",
+      "parts": [
+        "binary-b64-small/016-preview-orig-front-color.png.b64.part00.s00"
+      ]
+    },
+    {
+      "path": "workspace/sanaa003-parallel-secret/preview-orig-side-color.png",
+      "bytes": 53721,
+      "sha256": "1507f8ee03f7fc551b06c3d60fe74f2d94d404cbbb769b9bc925e6fe04dba020",
+      "parts": [
+        "binary-b64-small/017-preview-orig-side-color.png.b64.part00.s00"
+      ]
+    },
+    {
+      "path": "workspace/sanaa003-parallel-secret/preview-side-color.png",
+      "bytes": 53725,
+      "sha256": "6445f7b59b1c90d7897d348b7d38a51e995344cb85f44b685e946e347cb3ff41",
+      "parts": [
+        "binary-b64-small/018-preview-side-color.png.b64.part00.s00"
+      ]
+    },
+    {
+      "path": "workspace/sanaa003-parallel-secret/preview-side.png",
+      "bytes": 56930,
+      "sha256": "8f0100c894f32d98ef355d8dadede9a16881150ec64f326063cbd26c55c6d575",
+      "parts": [
+        "binary-b64-small/019-preview-side.png.b64.part00.s00"
+      ]
+    },
+    {
+      "path": "workspace/sanaa003-parallel-secret/sanaa-003-character-face-accurate-fullbody.glb",
+      "bytes": 3573476,
+      "sha256": "04bc2b927ac3ac3fecf8c1f54f5d8d0d8a6c933956c1a805c8856ac9e8eb0b72",
+      "parts": [
+        "binary-b64-small/020-sanaa-003-character-face-accurate-fullbody.glb.b64.part00.s00",
+        "binary-b64-small/020-sanaa-003-character-face-accurate-fullbody.glb.b64.part00.s01"
+      ]
+    },
+    {
+      "path": "workspace/sanaa003-parallel-secret/sanaa-003-character-second-gear-variant-capsule035.glb",
+      "bytes": 5097096,
+      "sha256": "2f45e02b27cc7dc5785ec8c9a85c3038737655c1987bdc2501ce7f4b225ceb91",
+      "parts": [
+        "binary-b64-small/021-sanaa-003-character-second-gear-variant-capsule035.glb.b64.part00.s00",
+        "binary-b64-small/021-sanaa-003-character-second-gear-variant-capsule035.glb.b64.part00.s01",
+        "binary-b64-small/021-sanaa-003-character-second-gear-variant-capsule035.glb.b64.part00.s02"
+      ]
+    },
+    {
+      "path": "workspace/sanaa003-parallel-secret/sanaa-003-character-second-gear-variant.glb",
+      "bytes": 5097096,
+      "sha256": "e5466754b8e840d4c251cacc6664218ff5566c20dc4c0924754a953dc2d0dfbc",
+      "parts": [
+        "binary-b64-small/022-sanaa-003-character-second-gear-variant.glb.b64.part00.s00",
+        "binary-b64-small/022-sanaa-003-character-second-gear-variant.glb.b64.part00.s01",
+        "binary-b64-small/022-sanaa-003-character-second-gear-variant.glb.b64.part00.s02"
+      ]
+    },
+    {
+      "path": "workspace/user/files/sanaa-003-head_0_ukyr.bin",
+      "bytes": 3954104,
+      "sha256": "c82b355179d6b5a84c018eea285825e015e337bb2ff1098c21aeee4fe062c711",
+      "parts": [
+        "binary-b64-small/023-sanaa-003-head_0_ukyr.bin.b64.part00.s00",
+        "binary-b64-small/023-sanaa-003-head_0_ukyr.bin.b64.part00.s01"
+      ]
+    },
+    {
+      "path": "workspace/your_files/manus-head-front.png",
+      "bytes": 171380,
+      "sha256": "6bdd1de9b035d452654ac5347952ba5a57fe267faf134a4433cf1869122a0870",
+      "parts": [
+        "binary-b64-small/024-manus-head-front.png.b64.part00.s00"
+      ]
+    },
+    {
+      "path": "workspace/your_files/manus-head-side.png",
+      "bytes": 155709,
+      "sha256": "51c92737c7a9d27a7cbf4f6fc83de41855c85f2bc18ba42e04dd4b9d4aa284ea",
+      "parts": [
+        "binary-b64-small/025-manus-head-side.png.b64.part00.s00"
+      ]
+    },
+    {
+      "path": "workspace/your_files/sanaa003-front-color.png",
+      "bytes": 75857,
+      "sha256": "a50f4925e5f14753c40ca8c420372695ffcbcd8a8da5868188d8e08880e92fd7",
+      "parts": [
+        "binary-b64-small/026-sanaa003-front-color.png.b64.part00.s00"
+      ]
+    },
+    {
+      "path": "workspace/your_files/sanaa003-orig-front-color.png",
+      "bytes": 78794,
+      "sha256": "091f94d33c8d45d0904ad9ad92cedf14e2ead1e30859c4def7db13bd0c4e0878",
+      "parts": [
+        "binary-b64-small/027-sanaa003-orig-front-color.png.b64.part00.s00"
+      ]
+    },
+    {
+      "path": "workspace/your_files/sanaa003-side-color.png",
+      "bytes": 53725,
+      "sha256": "6445f7b59b1c90d7897d348b7d38a51e995344cb85f44b685e946e347cb3ff41",
+      "parts": [
+        "binary-b64-small/028-sanaa003-side-color.png.b64.part00.s00"
+      ]
+    }
+  ]
+}
