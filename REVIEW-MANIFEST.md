@@ -166,3 +166,16 @@ The standalone QA protocol v1.0 has been superseded and removed from the current
 | SANAA Pachat review update, messages #1094–#1180 | Manus review memo; owner confirmation in #1180 | ARCHIVED — `updates/2026-12-31/PACHAT-SANAA-REVIEW-UPDATE-2026-12-31.md` |
 | NPC pass 2 final acceptance | Independent verification and follow-up visual inspection pending at #1180 | NOT YET APPROVED |
 | Official game repository / original assets | Owner separation policy | UNMODIFIED |
+
+
+## SANAA-007 delivery — 2026-12-31
+
+| العنصر | التفاصيل | الحالة |
+|---|---|---|
+| لقطة ملفات المهمة | `updates/2026-12-31/SANAA-007-delivery/SANAA-005/` — 112 ملفًا | PENDING REVIEW |
+| أرشيف المشروع الأساسي | 55,229,485 بايت؛ SHA-256 `1fa120dbb8d58d1c469ce4d8f9a7768849883f0183f51628f6fd960c5f12f34a` | سليم |
+| أرشيف المركبات | 90,033,740 بايت؛ SHA-256 `55d1c2fa1b0649cda4de6450c1aacb2337ee40f49dee572f7c9495f8f7957d64` | سليم |
+| الأرشيف الكامل بعد إعادة التجميع | 145,263,203 بايت؛ SHA-256 `9f45aae46160e0af92bae1f3ec2af9ed1e8659db672c26c3e9d4c8db7fa2c851` | مطابق للأجزاء |
+| بيان أسماء الملفات والأحجام والبصمات | `updates/2026-12-31/SANAA-007-delivery/FILE-MANIFEST.tsv` | مرفق |
+| APK | غير مبني: لا Android/Gradle/SDK/adb | غير متاح |
+| الفرع الرسمي `main` | لم يُعدّل | UNMODIFIED |

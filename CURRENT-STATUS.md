@@ -1,8 +1,8 @@
 # الحالة الحالية — SANAA-LIFE-REVIEW
 
 **الحالة: PENDING REVIEW**
-**آخر تسليم وارد: SANAA-002 / P0**
-**المستودع: مراجعة جانبي خاص؛ ليس المستودع الرسمي للعبة.**
+**آخر تسليم وارد: SANAA-007 — 2026-12-31**
+**المستودع: فرع النسخ الاحتياطي العام `backup-2026-12-31`؛ ليس المستودع الرسمي للعبة.**
 
 ## ما وصل
 
@@ -149,3 +149,13 @@ The unified report records the four frames over 33 ms, the all-six SHA-256 match
 - Player rig `v8` remains approved; no change was made to the approved file. NPC pass 2 was submitted in #1168–#1169, with reported 30/30 manifest matches and 0 Khronos errors, but final NPC approval remains pending independent Gemini 2/OpenCode verification.
 - Cue’s #1175 visual review found no visible collar/jaw opening, but spotting on the neck/collar/shoulder in LOD1/especially LOD2 at 55 cm. The current direction is LOD0 for close characters, move LOD1/LOD2 transitions farther out, and have Instinct investigate the texture/map cause with a follow-up image.
 - No merge to `main` or public release is recorded. This archive update does not modify the official game repository or original game assets.
+
+
+## SANAA-007 backup delivery — 2026-12-31
+
+- حُفظت لقطة ملفات `SANAA-005` مع الأرشيفات وبيان الاستعادة في `updates/2026-12-31/SANAA-007-delivery/` على الفرع `backup-2026-12-31` فقط. لم يُعدّل `main` ولم يحدث دمج إلى المستودع الرسمي.
+- تشمل اللقطة 8 شخصيات يمنية و20 ملف مركبة GLB، والتقرير العربي ودليل التشغيل ونتائج الاختبارات ولقطات الظهور/الإخفاء.
+- النتائج المسجلة: اختبارات المدينة 95/95؛ تحقق الشخصيات 376/376 و54/54؛ تطابق بصمات المركبات 20/20. اختُبر العرض باستخدام Chromium/SwiftShader، وليس GPU هاتف فعلي.
+- لم يُبنَ APK لغياب مشروع Android/Capacitor وGradle وAndroid SDK و`sdkmanager` و`adb`. لا توجد تغييرات غلاف مستضاف ضمن هذه اللقطة.
+- مقاطع المركبات الداخلية ترجمة جذر فقط والعجلات ثابتة؛ محاكاة المرور تتولى حركة المركبات في المدينة. حالة التسليم **PENDING REVIEW**، ولم يُتحقق مستقلًا من تراخيص الأصول.
+- المصدر هو مجلد `SANAA-005/` من الفرع المحلي `sanaa-007-roster-cleanup-apk-manus2` عند HEAD الأساس `4fe5e84`. هذه لقطة ملفات المهمة وليست نسخة كاملة من تاريخ أو جميع فروع `yemen-game`؛ بقيت تغييرات ذلك المستودع محلية وغير ملتزمة/غير مدفوعة.

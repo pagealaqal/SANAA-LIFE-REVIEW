@@ -123,3 +123,11 @@
 - Added the text-only Pachat project conversation archive at `updates/2026-12-30/PACHAT-SANAA-PROJECT-CONVERSATION.md`.
 - Excluded initial group setup messages and attachments; removed private signed download URLs and credentials; normalized trailing whitespace only.
 - No game code or official project repository was changed.
+
+
+## 2026-12-31 — SANAA-007 backup delivery — PENDING REVIEW
+
+- Added the complete `SANAA-005/` task snapshot, two independently valid ZIP archives, size-safe parts of the full delivery ZIP, a restoration guide, and per-file SHA-256 manifest under `updates/2026-12-31/SANAA-007-delivery/`.
+- Recorded the 8-character / 20-vehicle integration, test totals, and limitations.
+- The source `yemen-game` working branch remains local and uncommitted; this review-branch snapshot does not copy all repository history or other branches.
+- Published only on `backup-2026-12-31`; `main` and the official game repository were not modified. APK remains unavailable because Android build tooling/project files are absent.
