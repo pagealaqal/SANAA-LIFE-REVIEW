@@ -1,0 +1,55 @@
+SANAA-005 delivery manifest — 2026-12-31
+
+Workspace: SANAA-005 (local source); authorized backup branch: pagealaqal/SANAA-LIFE-REVIEW:backup-2026-12-31.
+No main-branch changes. No source files deleted. Git push state is documented in the handoff result.
+
+Pachat #1646 source character archive:
+  file: evidence/source-packages/yemeni_character_pack_animated_1646.zip
+  bytes: 35820923
+  sha256: b1f6600ea411915134620e157f3a36b334dcfe4d11db6eefbea6024d0bbf4d52
+  ZIP CRC: PASS; 8 GLBs + README_ar.md; total uncompressed GLB bytes: 37,487,980
+
+Active character replacements (ZIP entry -> city/assets/yemeni-roster path):
+  yemeni_youth_brown_animated.glb -> city/assets/yemeni-roster/01-young-man-brown-blazer.glb | 4622084 bytes | SHA-256 393b7900fd347ed9d70230717fd505a2724dd728d987d7eb068a3a41d913290c
+  yemeni_youth_navy_animated.glb -> city/assets/yemeni-roster/02-young-man-navy-blazer.glb | 4742492 bytes | SHA-256 e18d40c0ab1ec793e3ce35bcf079f40424f960efca08d0020a5778a9ce7402df
+  yemeni_youth_charcoal_animated.glb -> city/assets/yemeni-roster/03-young-man-grey-blazer.glb | 4997680 bytes | SHA-256 4bbda8c85b211e94100e933f50314a9499f1a9cb95f0d069f4f4e76138fb0530
+  yemeni_woman_abaya_animated.glb -> city/assets/yemeni-roster/04-woman-hijab-abaya.glb | 4426336 bytes | SHA-256 84d6150ffb890b2fb572d37251b6fb6a628c942b125790f4dea6d2f36a57ef8c
+  yemeni_seller_animated.glb -> city/assets/yemeni-roster/05-vendor-fruit-seller.glb | 4783888 bytes | SHA-256 cf18b97a0dd3332dcbd46b2c0e2e9e7f7843138d99125e10c23a9cdb8a69ea6d
+  yemeni_bus_driver_animated.glb -> city/assets/yemeni-roster/06-bus-driver.glb | 4136052 bytes | SHA-256 9c5265d0521b90953023c8c2bf0e9dfac5564895290bedef828cbd66b98539f5
+  yemeni_soldier_animated.glb -> city/assets/yemeni-roster/07-soldier.glb | 5404500 bytes | SHA-256 e30d71a4c6171274c9a0efa54c2cf200ce9a49df189b64dff39d14eca32e8ef2
+  yemeni_traffic_officer_animated.glb -> city/assets/yemeni-roster/08-traffic-officer.glb | 4374948 bytes | SHA-256 4f8f49bc1d8593ce83b9229cfc12457bfeaa42644aaa36ee22c4804f79a6a934
+
+Prior eight roster files retained for rollback:
+  evidence/pre-1646-yemeni-roster/01-young-man-brown-blazer.glb | 857104 bytes | SHA-256 735f63c4ba9b334af44161067961d2f29df59bc23ea1ca5f6b7842d131e74a4d
+  evidence/pre-1646-yemeni-roster/02-young-man-navy-blazer.glb | 857104 bytes | SHA-256 83aaf00e25996b3739779ddd9d7a580eead58abd196291e2529ecc4482e30869
+  evidence/pre-1646-yemeni-roster/03-young-man-grey-blazer.glb | 854964 bytes | SHA-256 293eddc208a5956a0748a4d50e82a28080bf82ff76c24fe60b4c9b7b0ab3cad3
+  evidence/pre-1646-yemeni-roster/04-woman-hijab-abaya.glb | 828956 bytes | SHA-256 8ba1d7949c8cf0a765d029fd83029bfd3373b14858912a22b156ce3f33aeacfd
+  evidence/pre-1646-yemeni-roster/05-vendor-fruit-seller.glb | 773500 bytes | SHA-256 49c3e2491ac90d8ff4813399398f12a214ff7a3963f81c551afd93f0f100e781
+  evidence/pre-1646-yemeni-roster/06-bus-driver.glb | 591048 bytes | SHA-256 f1f87415641fe2c85f81b19d4bf8084904cf401674ccfd2070d30c12b5e83406
+  evidence/pre-1646-yemeni-roster/07-soldier.glb | 807904 bytes | SHA-256 63e5d41e4eae109e3426282233f957430b22d3df80f9b58b92d0ea139ecc5290
+  evidence/pre-1646-yemeni-roster/08-traffic-officer.glb | 625796 bytes | SHA-256 267f23cf155c083953229e3098b0c44d395facc2e35c944ac59279e986fb1f8c
+
+Vehicle GLB bundle:
+  files in city/assets/vehicles/*.glb: 20
+  total GLB bytes: 91820840
+  standalone archive: evidence/delivery/SANAA-005-VEHICLE-PACK-2026-12-31.zip
+  archive bytes: 90032186
+  archive SHA-256: d208fd38c89040d77c9fc14a791714e23a40a5b3230407b6d6382289bf6c5793
+  component hashes: city/assets/vehicles/SHA256SUMS.txt
+
+Player v8:
+  path: city/assets/sanaa-003-player-rigged-v8.glb | 9,965,840 bytes | SHA-256 980e7ee0cc3011fee65c6c32849ec5f31f6133425d56489f067236bb07e6f7a1
+
+Validation:
+  city integration: 95/95 passed; failures=[]; finishedAt=2026-12-31T17:31:10Z; simStepMs=0.4317
+  package inspection: eight GLBs loaded in Three.js r160; 3 embedded clips each; no page errors.
+  visual evidence: evidence/10_1646_glb_character_montage.png and evidence/01d_1646_character_roster_in_scene.png.
+  prior assets restored/checked with: sha256sum -c evidence/pre-1646-yemeni-roster/SHA256SUMS.txt (run from project root).
+
+Restoration (run from SANAA-005 project root):
+  cp evidence/pre-1646-yemeni-roster/*.glb city/assets/yemeni-roster/
+  sha256sum -c evidence/pre-1646-yemeni-roster/SHA256SUMS.txt
+  python3 tests/city-integration-verify.py
+
+Temporary Sandbox preview (not production hosting): https://8093-iipfpkko01upxlju7ye3c-0a0148de.us5.manus.computer/index.html
+APK: not built; repository lacks Android/Gradle project and the environment lacks Android SDK/adb.
