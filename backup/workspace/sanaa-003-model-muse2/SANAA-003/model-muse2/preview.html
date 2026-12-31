@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>SANAA-003 — نموذج muse2 المقارن داخل مشهد صنعاء</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0e1622;
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+  #app{position:fixed;inset:0} canvas{display:block;touch-action:none}
+  .panel{position:fixed;z-index:10;color:#fff;background:rgba(12,18,28,.74);
+    backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);
+    border-radius:14px;padding:10px 14px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+  #title{top:12px;right:12px;max-width:min(80vw,400px)}
+  #title h1{font-size:17px;margin:0 0 4px;font-weight:800}
+  #title p{font-size:12.5px;line-height:1.75;margin:0;color:#dbe7f5}
+  #stats{top:12px;left:12px;font-size:12px;line-height:1.85;direction:ltr;
+    text-align:left;font-variant-numeric:tabular-nums}
+  #bar{bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;
+    flex-wrap:wrap;justify-content:center;width:max-content;max-width:96vw;padding:8px}
+  button{appearance:none;border:1px solid rgba(255,255,255,.25);
+    background:rgba(255,255,255,.10);color:#fff;border-radius:999px;
+    padding:9px 15px;font-size:14px;font-weight:700;cursor:pointer}
+  button.on{background:#c9973f;border-color:#e8c37a;color:#1c1408}
+  #loading{position:fixed;inset:0;z-index:20;display:flex;align-items:center;
+    justify-content:center;color:#fff;background:linear-gradient(160deg,#16263c,#0e1622);
+    font-size:17px;font-weight:700;text-align:center;padding:20px}
+  @media(max-width:640px){#title h1{font-size:15px}#title p{display:none}#stats{font-size:11px}}
+</style>
+<script type="importmap">
+{"imports":{
+  "three":"../../three.module.js",
+  "three/addons/controls/OrbitControls.js":"../../OrbitControls.js"
+}}
+</script>
+</head>
+<body>
+<div id="loading">جارٍ بناء مشهد صنعاء والشخصية…</div>
+<div id="app"></div>
+<div class="panel" id="title">
+  <h1>شخصية SANAA-003 — نموذج muse2 المقارن</h1>
+  <p>طول الشخصية 1.75 وحدة بالضبط، واقفة أمام باب خشبي ارتفاعه 2.20 وحدة
+     في واجهة بيت برجي صنعاني بزخارف جصية بيضاء وقمريات. المسطرة بجانبها
+     بعلامات كل 0.25 وحدة. اسحب للتدوير وقرّب بعجلة الفأرة أو بإصبعين.</p>
+</div>
+<div class="panel" id="stats">FPS: —<br>Draw calls: —<br>Triangles: —<br>Model parts: —</div>
+<div class="panel" id="bar">
+  <button id="btnIdle" class="on">وقوف idle</button>
+  <button id="btnWalk">مشي walk</button>
+  <button data-cam="front">واجهة</button>
+  <button data-cam="side">جانب</button>
+  <button data-cam="door">عند الباب</button>
+  <button data-cam="wide">مشهد عام</button>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { buildCharacter, applyAnimation } from './js/build-character.js';
+import { TOTAL_HEIGHT_UNITS, computeBounds } from './js/model-spec.js';
+
+/* ---------- renderer / scene / camera ---------- */
+const app = document.getElementById('app');
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+app.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x9fc7e8);
+scene.fog = new THREE.Fog(0x9fc7e8, 40, 110);
+
+const camera = new THREE.PerspectiveCamera(46, innerWidth / innerHeight, 0.1, 200);
+camera.position.set(3.4, 2.0, 5.6);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0.5, 1.05, -0.4);
+controls.enableDamping = true;
+controls.minDistance = 1.2;
+controls.maxDistance = 40;
+controls.maxPolarAngle = Math.PI * 0.52;
+
+scene.add(new THREE.HemisphereLight(0xcfe6ff, 0x8a6f4d, 0.95));
+const sun = new THREE.DirectionalLight(0xfff1d6, 2.6);
+sun.position.set(14, 20, 10);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -16; sun.shadow.camera.right = 16;
+sun.shadow.camera.top = 18; sun.shadow.camera.bottom = -6;
+sun.shadow.camera.far = 70; sun.shadow.bias = -0.0004;
+scene.add(sun);
+
+/* ---------- procedural textures (no external assets) ---------- */
+function canvasTex(w, h, draw, rx = 1, ry = 1) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+const rnd = (() => { let s = 987654321; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+const brickTex = canvasTex(512, 512, (g, w, h) => {
+  g.fillStyle = '#7c5238'; g.fillRect(0, 0, w, h);
+  const rows = 14, rh = h / rows;
+  for (let r = 0; r < rows; r++) {
+    let x = (r % 2) * -32;
+    while (x < w) {
+      const bw = 58 + rnd() * 26, tone = 128 + rnd() * 52;
+      g.fillStyle = `rgb(${tone + 22},${tone - 14},${tone - 52})`;
+      g.beginPath(); g.roundRect(x + 2, r * rh + 2, bw - 4, rh - 4, 4); g.fill();
+      x += bw;
+    }
+  }
+}, 2, 3);
+const stoneTex = canvasTex(512, 512, (g, w, h) => {
+  g.fillStyle = '#6f5f4a'; g.fillRect(0, 0, w, h);
+  const rows = 6, rh = h / rows;
+  for (let r = 0; r < rows; r++) {
+    let x = (r % 2) * -40;
+    while (x < w) {
+      const bw = 90 + rnd() * 80, tone = 118 + rnd() * 46;
+      g.fillStyle = `rgb(${tone + 18},${tone - 2},${tone - 38})`;
+      g.beginPath(); g.roundRect(x + 3, r * rh + 3, bw - 6, rh - 6, 9); g.fill();
+      x += bw;
+    }
+  }
+}, 6, 6);
+const woodTex = canvasTex(256, 512, (g, w, h) => {
+  g.fillStyle = '#5a3d22'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 5; i++) {
+    g.fillStyle = `rgba(${40 + rnd() * 30},${24 + rnd() * 18},10,.55)`;
+    g.fillRect(i * (w / 5) + 2, 0, w / 5 - 4, h);
+  }
+  g.fillStyle = 'rgba(20,12,5,.8)';
+  for (let i = 1; i < 5; i++) g.fillRect(i * (w / 5) - 1, 0, 2, h);
+});
+
+const MAT = {
+  brick: new THREE.MeshStandardMaterial({ map: brickTex, roughness: 0.95 }),
+  stone: new THREE.MeshStandardMaterial({ map: stoneTex, roughness: 1 }),
+  gypsum: new THREE.MeshStandardMaterial({ color: 0xf4ecd9, roughness: 0.85 }),
+  wood: new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.9 }),
+  darkWood: new THREE.MeshStandardMaterial({ color: 0x4a3018, roughness: 0.9 }),
+  glass: new THREE.MeshStandardMaterial({ color: 0x1d2c38, roughness: 0.25, metalness: 0.35 }),
+  qamariya: new THREE.MeshStandardMaterial({ color: 0xffc978, emissive: 0xff9a3c, emissiveIntensity: 0.35, roughness: 0.5 }),
+  brass: new THREE.MeshStandardMaterial({ color: 0xc9973f, roughness: 0.35, metalness: 0.85 })
+};
+function box(w, h, d, mat, x, y, z, parent) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x, y, z);
+  m.castShadow = true; m.receiveShadow = true;
+  (parent || scene).add(m);
+  return m;
+}
+
+/* ---------- Sanaa tower houses ---------- */
+function windowUnit(parent, x, y, z, scale = 1) {
+  // White gypsum frame, dark casement, semicircular qamariya fanlight.
+  const g = new THREE.Group(); g.position.set(x, y, z); g.scale.setScalar(scale);
+  parent.add(g);
+  box(0.62, 0.98, 0.07, MAT.gypsum, 0, 0, 0, g);
+  box(0.46, 0.82, 0.09, MAT.glass, 0, -0.02, 0.01, g);
+  box(0.05, 0.82, 0.10, MAT.darkWood, 0, -0.02, 0.015, g);
+  const fan = new THREE.Mesh(
+    new THREE.CircleGeometry(0.30, 24, 0, Math.PI), MAT.qamariya);
+  fan.position.set(0, 0.50, 0.045); g.add(fan);
+  const fanFrame = new THREE.Mesh(
+    new THREE.TorusGeometry(0.30, 0.035, 8, 24, Math.PI), MAT.gypsum);
+  fanFrame.position.set(0, 0.50, 0.045); fanFrame.castShadow = true; g.add(fanFrame);
+  // Gypsum diamond below the sill.
+  const dia = box(0.16, 0.16, 0.05, MAT.gypsum, 0, -0.66, 0.01, g);
+  dia.rotation.z = Math.PI / 4;
+  return g;
+}
+
+function towerHouse({ x, z, w, h, d, floors, rotY = 0, door = false }) {
+  const g = new THREE.Group();
+  g.position.set(x, 0, z); g.rotation.y = rotY;
+  scene.add(g);
+  const body = box(w, h, d, MAT.brick, 0, h / 2, 0, g);
+  body.castShadow = true;
+  // Stone ground floor band.
+  box(w + 0.06, 1.1, d + 0.06, MAT.stone, 0, 0.55, 0, g);
+  const front = d / 2;
+  const cols = Math.max(2, Math.round(w / 1.5));
+  for (let f = 0; f < floors; f++) {
+    const y = 1.9 + f * ((h - 2.4) / Math.max(1, floors - 0.4));
+    // White frieze band between floors.
+    box(w + 0.05, 0.14, 0.06, MAT.gypsum, 0, y - 0.95, front + 0.01, g);
+    for (let c = 0; c < cols; c++) {
+      const wx = -w / 2 + (c + 0.5) * (w / cols);
+      if (door && f === 0 && Math.abs(wx + w / 4) < 1.05) continue;
+      windowUnit(g, wx, y, front + 0.02, f === floors - 1 ? 0.9 : 1);
+    }
+  }
+  // Roof parapet with white merlons.
+  box(w + 0.1, 0.22, d + 0.1, MAT.gypsum, 0, h + 0.08, 0, g);
+  const merlons = Math.floor(w / 0.55);
+  for (let i = 0; i <= merlons; i++) {
+    box(0.26, 0.34, 0.12, MAT.gypsum, -w / 2 + i * (w / merlons), h + 0.34, front, g);
+  }
+  if (door) {
+    // Reference door: 2.20 units high, 1.10 wide, gypsum frame + step.
+    const dx = -w / 4;
+    box(1.34, 2.44, 0.10, MAT.gypsum, dx, 1.22, front + 0.02, g);
+    box(1.10, 2.20, 0.12, MAT.wood, dx, 1.10, front + 0.05, g);
+    box(0.04, 2.20, 0.13, MAT.darkWood, dx, 1.10, front + 0.055, g);
+    for (const sx of [-0.28, 0.28]) {
+      const knob = new THREE.Mesh(new THREE.SphereGeometry(0.045, 14, 10), MAT.brass);
+      knob.position.set(dx + sx, 1.05, front + 0.14); knob.castShadow = true; g.add(knob);
+    }
+    const fan = new THREE.Mesh(new THREE.CircleGeometry(0.42, 24, 0, Math.PI), MAT.qamariya);
+    fan.position.set(dx, 2.44, front + 0.08); g.add(fan);
+    box(1.5, 0.14, 0.55, MAT.stone, dx, 0.07, front + 0.30, g);
+  }
+  return g;
+}
+
+// Main house behind the character; flanking towers form the street.
+towerHouse({ x: 0, z: -3.4, w: 6.4, h: 11.5, d: 3.4, floors: 4, door: true });
+towerHouse({ x: -6.2, z: -2.6, w: 4.6, h: 9.0, d: 3.2, floors: 3, rotY: 0.10 });
+towerHouse({ x: 6.4, z: -2.8, w: 5.0, h: 13.0, d: 3.4, floors: 5, rotY: -0.08 });
+towerHouse({ x: -7.5, z: 3.5, w: 4.4, h: 8.0, d: 3.0, floors: 3, rotY: Math.PI / 2.4 });
+towerHouse({ x: 8.0, z: 4.0, w: 4.8, h: 10.0, d: 3.2, floors: 4, rotY: -Math.PI / 2.4 });
+
+/* ---------- street ground ---------- */
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60),
+  new THREE.MeshStandardMaterial({ map: stoneTex, roughness: 1 }));
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+box(14, 0.09, 1.6, MAT.stone, 0, 0.045, -1.15); // raised pavement by the facade
+
+/* ---------- character + measuring ruler ---------- */
+const built = buildCharacter(THREE);
+built.group.position.set(0.9, 0.09, -0.55); // on the pavement, beside the door
+scene.add(built.group);
+
+function textSprite(text, scale = 0.16) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 96;
+  const g = c.getContext('2d');
+  g.font = '700 52px system-ui, sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = 'rgba(10,16,26,.75)';
+  g.beginPath(); g.roundRect(28, 14, 200, 68, 16); g.fill();
+  g.fillStyle = '#fff'; g.fillText(text, 128, 50);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false }));
+  sp.scale.set(scale * 2.4, scale * 0.9, 1);
+  return sp;
+}
+const ruler = new THREE.Group();
+ruler.position.set(1.62, 0.09, -0.55);
+scene.add(ruler);
+box(0.035, 2.0, 0.035, MAT.darkWood, 0, 1.0, 0, ruler);
+for (let i = 0; i <= 8; i++) {
+  const y = i * 0.25, major = i % 2 === 0;
+  box(major ? 0.20 : 0.12, 0.018, 0.02, MAT.gypsum, -0.08, y, 0, ruler);
+  if (major && i > 0) {
+    const label = textSprite(y.toFixed(2));
+    label.position.set(0.30, y, 0);
+    ruler.add(label);
+  }
+}
+// Crown marker at the character's exact height.
+box(0.34, 0.022, 0.02, MAT.brass, -0.14, TOTAL_HEIGHT_UNITS, 0, ruler);
+const crownLabel = textSprite('1.75');
+crownLabel.position.set(0.30, TOTAL_HEIGHT_UNITS, 0);
+ruler.add(crownLabel);
+
+/* ---------- UI: animation + camera presets ---------- */
+let state = 'idle';
+const btnIdle = document.getElementById('btnIdle');
+const btnWalk = document.getElementById('btnWalk');
+function setState(next) {
+  state = next;
+  btnIdle.classList.toggle('on', state === 'idle');
+  btnWalk.classList.toggle('on', state === 'walk');
+}
+btnIdle.onclick = () => setState('idle');
+btnWalk.onclick = () => setState('walk');
+const CAMERAS = {
+  front: [[0.9, 1.35, 3.4], [0.9, 0.95, -0.55]],
+  side: [[4.2, 1.3, -0.4], [0.9, 0.95, -0.55]],
+  door: [[0.7, 1.5, 2.9], [-0.9, 1.1, -1.2]],
+  wide: [[7.5, 4.5, 10.5], [0, 2.2, -1.5]]
+};
+document.querySelectorAll('[data-cam]').forEach((b) => {
+  b.onclick = () => {
+    const [pos, target] = CAMERAS[b.dataset.cam];
+    camera.position.set(...pos);
+    controls.target.set(...target);
+  };
+});
+// Deep-linkable state for screenshots/comparison: ?anim=walk&cam=side
+const params = new URLSearchParams(location.search);
+if (params.get('anim') === 'walk') setState('walk');
+if (CAMERAS[params.get('cam')]) {
+  const [pos, target] = CAMERAS[params.get('cam')];
+  camera.position.set(...pos);
+  controls.target.set(...target);
+}
+
+/* ---------- loop + stats ---------- */
+const statsEl = document.getElementById('stats');
+const bounds = computeBounds();
+let fps = 0, last = performance.now(), statTimer = 0;
+const clock = new THREE.Clock();
+let firstFrame = true;
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = clock.getDelta();
+  const t = clock.elapsedTime;
+  applyAnimation(built, state, t);
+  controls.update();
+  renderer.render(scene, camera);
+  if (firstFrame) {
+    firstFrame = false;
+    document.getElementById('loading').style.display = 'none';
+    window.__modelReady = {
+      partCount: built.partCount,
+      height: bounds.height,
+      drawCalls: renderer.info.render.calls,
+      triangles: renderer.info.render.triangles
+    };
+  }
+  const now = performance.now();
+  if (now > last) fps = fps * 0.92 + (1000 / (now - last)) * 0.08;
+  last = now;
+  statTimer += dt;
+  if (statTimer > 0.4) {
+    statTimer = 0;
+    statsEl.innerHTML =
+      'FPS: ' + fps.toFixed(0) + '<br>' +
+      'Draw calls: ' + renderer.info.render.calls + '<br>' +
+      'Triangles: ' + renderer.info.render.triangles.toLocaleString('en') + '<br>' +
+      'Model parts: ' + built.partCount + ' · Height: ' + bounds.height.toFixed(2);
+  }
+}
+animate();
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>

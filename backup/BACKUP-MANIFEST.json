@@ -1,0 +1,600 @@
+{
+  "date": "2026-12-31",
+  "note": "Binary assets remain in pagealaqal/yemen-game branches and Pachat packages; hashes listed. Secret/credential files excluded.",
+  "files": [
+    {
+      "path": "workspace/sanaa-003-delivery/SANAA-003/SANAA-003-SHA256.txt",
+      "bytes": 577,
+      "sha256": "8663fa45dcdb8a045dbc61077d6d5fc18df652855de33e3b229506fa5daf4fee",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/sanaa-003-delivery/SANAA-003/DELIVERY-METADATA.md",
+      "bytes": 4300,
+      "sha256": "1f91509301a9ae08ac2baa79008cc2af962ab615973ee1b288865060035117af",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/sanaa-003-delivery/SANAA-003/tests/sanaa-003-player-test.mjs",
+      "bytes": 26023,
+      "sha256": "2b9b01e8e69ba332c9ff20ad0f0316559a7a80b046f915f6516c043412e4cfab",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/sanaa-003-delivery/SANAA-003/docs/SANAA-003-CHARACTER-CONTRACT.md",
+      "bytes": 11848,
+      "sha256": "96ab387ed851c298fce46f361662586740d2731482558d79550b8bc09a507b46",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/sanaa-003-delivery/SANAA-003/dev/js/sanaa-character.js",
+      "bytes": 6255,
+      "sha256": "121890b604d54ae905a6198f4020f5c3a379566b21b73e91d8d4174fafc63d77",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/sanaa-003-delivery/SANAA-003/dev/js/sanaa-bridge-adapter.js",
+      "bytes": 9985,
+      "sha256": "e71b6f8e274701aeaad4d15a519e9f3642ab67a742f2b5594b7f0bd0dd699791",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/sanaa-003-delivery/SANAA-003/dev/js/sanaa-player-controller.js",
+      "bytes": 21799,
+      "sha256": "480df4a2afc937a9d94851159ef2e83fd356f0f40368092c41c42ed6056d3cf2",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/sanaa-003-model-muse2/three.module.js",
+      "bytes": 1272972,
+      "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/sanaa-003-model-muse2/OrbitControls.js",
+      "bytes": 29868,
+      "sha256": "5a44a9e86a2a0fb11933eed69bc2cd33c76a496854c1aed6ed776efa87d7b064",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/sanaa-003-model-muse2/SANAA-003/model-muse2/preview.html",
+      "bytes": 15164,
+      "sha256": "5635a9671fb56bb33df29f8ceebd42fa76e9538ebc48e4aeca7a94768db1fcdd",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/sanaa-003-model-muse2/SANAA-003/model-muse2/js/model-spec.js",
+      "bytes": 13187,
+      "sha256": "e43f017e02a31a39700749942b3e36d6aec5537df51190a3f14aed1fd7406665",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/sanaa-003-model-muse2/SANAA-003/model-muse2/js/build-character.js",
+      "bytes": 5058,
+      "sha256": "7eabab783c1b8187c1dc047f382e06e02f9a6824e4a7b24d154dd2b6bdaf3fa3",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/sanaa-003-model-muse2/SANAA-003/model-muse2/test/model-spec.test.mjs",
+      "bytes": 6576,
+      "sha256": "4faa16b1708fce8cc3fc87108e8d7abf5e7d37cb8984367d8fe101bc70d1cb74",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/sanaa-003-model-muse2/SANAA-003/dev/js/sanaa-character.js",
+      "bytes": 6283,
+      "sha256": "430301f9a5c9583311ea656451b4ded346d0d94475f76984b52e9f64cb9b307a",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/sanaa003-muse2/SANAA-003/model-muse2/player-model.js",
+      "bytes": 25091,
+      "sha256": "428aae85cfca7c9f79eac71beee8c40ffddbed20fb6c03d56799178ffc00ef1c",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/sanaa003-muse2/SANAA-003/model-muse2/preview.html",
+      "bytes": 20191,
+      "sha256": "5ad46cace6e588765cb04cac90aab4a54c910872c779edbf8696dc958c5cf236",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/sanaa003-muse2/SANAA-003/model-muse2/README.md",
+      "bytes": 8528,
+      "sha256": "02e0724fd067e57f5191453228a8b88236c2bed1b171f84560affbe5465e285c",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/sanaa003-muse2/SANAA-003/model-muse2/SHA256SUMS.txt",
+      "bytes": 419,
+      "sha256": "b552f0b14739dce575d3b5c31cf7b1ac5564a1ea5782849954f9c09584bc9e9c",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/sanaa003-muse2/SANAA-003/model-muse2/tests/player-model.test.mjs",
+      "bytes": 11430,
+      "sha256": "ba60eae06089ee2d1d5c5183a0e0775327447d3c03a9199a9588a7b70568a71a",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/GOAL.md",
+      "bytes": 496,
+      "sha256": "ae8201438c96123f4cd0177910f43e8f29efdeead4bfc5b622e583e43bc335ea",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/files/P1.3-delivery-report.md",
+      "bytes": 1691,
+      "sha256": "24deca04f8a973cb51c0ae75135d6e4f9e0de6af9a3712d22c932c6593e845c9",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/baseline.txt",
+      "bytes": 1010,
+      "sha256": "765eefc5d5761f75be2f2d5caaf507f62d5b250d1d39a7c3d8141cafa1574ffa",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/p1.3-paths.bin",
+      "bytes": 242,
+      "sha256": "267da847688b1935975dcf4e3d3c0d7e8d833c25877dc9f3a7747306d883dc7c",
+      "kind": "binary-reference"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game.muse-github-snapshot-sync.json",
+      "bytes": 595,
+      "sha256": "a6353a89e430c3c92ce17ef599564bfd82df5cc1fd54732dd2f37e58070787d6",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/GLTFExporter.js",
+      "bytes": 77705,
+      "sha256": "25f46cc39855fa8bd9fc65e993cb9aaed5ba533a77eddedeae5774fece998793",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/OrbitControls.js",
+      "bytes": 29868,
+      "sha256": "5a44a9e86a2a0fb11933eed69bc2cd33c76a496854c1aed6ed776efa87d7b064",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/THREE-LICENSE.txt",
+      "bytes": 1081,
+      "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/TextureUtils.js",
+      "bytes": 2367,
+      "sha256": "1b84a7fde8745dd614f62b6ca8108b592144278c07891a0cbe8cdf8e15796efa",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/grok.html",
+      "bytes": 50415,
+      "sha256": "55d839dec9d1c417c16f0834140c47a359774f022ea5e7127f2d45a54f0af789",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/index.html",
+      "bytes": 1988,
+      "sha256": "edd70a7ad31243f66176a04a9079580d1af0893c46168310b9e2642bc0e2a9be",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/muse.html",
+      "bytes": 24592,
+      "sha256": "76c8c8ad68bc5c90c340b4ff917102e553507eae0de0a6c7b7dfabc7b4ac4d2f",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/three.module.js",
+      "bytes": 1272972,
+      "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/reference/p1.1-dev-index.html",
+      "bytes": 451424,
+      "sha256": "f8ac1074f1b53ed66568db2b088ab5bccedfe07899de6676cfc5da2b6e160115",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/reference/p1.1-player-test.mjs",
+      "bytes": 5616,
+      "sha256": "25e15b2d97a97026a8fb4664585e1fa1ce8d6a9926d01000323e935a1404fbf2",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/description",
+      "bytes": 73,
+      "sha256": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/packed-refs",
+      "bytes": 139,
+      "sha256": "a16ee0e2a7c4e2a357d74613f36400383ff2f20b3665582005165e11c36697d8",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/HEAD",
+      "bytes": 48,
+      "sha256": "6f234d7929d62d544b2b34ad80d6abb402d90defb72254c55756a705ff739047",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/config",
+      "bytes": 379,
+      "sha256": "f75f0e672235e1ede2964710e5e976dd29b206c61b1a4a4a1324ea7f49f61ae8",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/FETCH_HEAD",
+      "bytes": 112,
+      "sha256": "31dbaaf06d25c90099477136c56005deb3fef7a300bcb3567e956ca012323bbc",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/shallow",
+      "bytes": 41,
+      "sha256": "abe00dd398dc7e21494d3f5874183693d61ba2d5dcaf2f6b204689db707d7df1",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/index",
+      "bytes": 1919,
+      "sha256": "7b54178eae41219f9ada490f6ad6bea973ce90ca2ef0377b323ba777a459e6f3",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/hooks/applypatch-msg.sample",
+      "bytes": 478,
+      "sha256": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/hooks/commit-msg.sample",
+      "bytes": 896,
+      "sha256": "1f74d5e9292979b573ebd59741d46cb93ff391acdd083d340b94370753d92437",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/hooks/fsmonitor-watchman.sample",
+      "bytes": 4726,
+      "sha256": "e0549964e93897b519bd8e333c037e51fff0f88ba13e086a331592bf801fa1d0",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/hooks/post-update.sample",
+      "bytes": 189,
+      "sha256": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/hooks/pre-applypatch.sample",
+      "bytes": 424,
+      "sha256": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/hooks/pre-commit.sample",
+      "bytes": 1643,
+      "sha256": "f9af7d95eb1231ecf2eba9770fedfa8d4797a12b02d7240e98d568201251244a",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/hooks/pre-merge-commit.sample",
+      "bytes": 416,
+      "sha256": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/hooks/pre-push.sample",
+      "bytes": 1374,
+      "sha256": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/hooks/pre-rebase.sample",
+      "bytes": 4898,
+      "sha256": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/hooks/pre-receive.sample",
+      "bytes": 544,
+      "sha256": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/hooks/prepare-commit-msg.sample",
+      "bytes": 1492,
+      "sha256": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/hooks/push-to-checkout.sample",
+      "bytes": 2783,
+      "sha256": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/hooks/sendemail-validate.sample",
+      "bytes": 2308,
+      "sha256": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/hooks/update.sample",
+      "bytes": 3650,
+      "sha256": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/info/exclude",
+      "bytes": 240,
+      "sha256": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/logs/HEAD",
+      "bytes": 188,
+      "sha256": "8732e43b27371cb8d43abf642610fb20a59a9c12acb7fd59190623d145257f44",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/refs/heads/p1.2-player-kinematics-delivery",
+      "bytes": 41,
+      "sha256": "8831d7fa0489abcfefc953685d204226ec582da802b8c6039e25cc160cd94487",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/objects/pack/pack-46d89354efcee63355b42a41ea56e2f664f757a4.pack",
+      "bytes": 343282,
+      "sha256": "1177c91dad9eea38c2072b9d3037127679c25a3ec61a6c460d87bc56f26deb90",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/objects/pack/pack-46d89354efcee63355b42a41ea56e2f664f757a4.rev",
+      "bytes": 196,
+      "sha256": "f65bd461bb457e476c8d92e8f6f42b087e70d6b62e4dc5bca5e36abf2a7a2b22",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/objects/pack/pack-46d89354efcee63355b42a41ea56e2f664f757a4.idx",
+      "bytes": 2080,
+      "sha256": "4b01bd45c5663c0cb3e67d2e31b3d32636a613719cfbb3d8f7a2804e984142d3",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/objects/08/9a794f4b7796459b3cf2bc2016a22bfa5b8c7c",
+      "bytes": 196,
+      "sha256": "d65d44e751792e10806722ef72ba9362ae617eef3a78d9e72b095a3ccd14bd5f",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/objects/76/badb73106650fab343731e54e88b5e4fdc91d1",
+      "bytes": 339,
+      "sha256": "4ecac80be56bfe024318d949f92e414893755f845bbda4b6d28f685483c1aaa6",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/objects/6b/14d041bbba5fec537c7cf82fe53b392837b7b0",
+      "bytes": 50,
+      "sha256": "f4d4542229dcd103d4ed023c0bdb9c73798cba1886761e7640f14331ed2567fa",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/objects/e0/97d3c4841f415417f7f3dd588bd0dcf35ab190",
+      "bytes": 310,
+      "sha256": "4f1b703375d793960e6423fbde0e1cfd0ec7c4934b8b12079833ba054b2099ea",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/objects/7e/54beab8efd00dfc60b4b852873a415c3038568",
+      "bytes": 426,
+      "sha256": "018dd0140f6f49aeeba007521875e9b2c9d7bdde86e695cb74e4ce890250f8b1",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/objects/eb/faaff98d14cee6a647faef31ee22ec9852cec8",
+      "bytes": 702,
+      "sha256": "4323481cf4ad2ac3d5a6e27b3d683631c4f9e1a81092147728a0b4f4699bc3b0",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/objects/1b/d73f43acff1f46b8612ce829ac099d0a91821d",
+      "bytes": 164,
+      "sha256": "0324e2cea8ecc16efd748b2f625d5b8c71dc363b39ed63068886ae4049d4d758",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/objects/e6/8f36d853c0682c6c03b382917118cbb1cb2f67",
+      "bytes": 3729,
+      "sha256": "a7f6d7bcd3302e3b818dd60f45d5a6f94dded5e5d9650ebb68c780d9fc3685c7",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/objects/e6/65681e9f0b75bb1a9bd1d859365d472d49af00",
+      "bytes": 65,
+      "sha256": "8b9bd653c8306772e7aa2ce810004b55553b8c1105e50b279ddb38b5864c8dcc",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/objects/e6/9de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 15,
+      "sha256": "164c5fa8067facf1a43f09ce3d0e35ebf53a7f5723ecbf15a8667cfc53c26f6c",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/objects/16/b4b915d1cbddf97d9197bff5e58bcbb03aecba",
+      "bytes": 7473,
+      "sha256": "bcd4cbca04a7963e918a9d015e7d850733bf4e45693a75e77dba0ad3a542d165",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/objects/6e/46a01c58bb969f3f091f9adfea42c11979f907",
+      "bytes": 84,
+      "sha256": "eb59414bc8990b474a5bd7cbe35061189f9fb5d436cd3d3f96cbce79dc18fd52",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/objects/4a/25a764525f9cbe30389379f3c6bfa19a5f3193",
+      "bytes": 142546,
+      "sha256": "0d0624491b7a573c8c904efba5c2bdeb30f1ae6b0c43e44075e7340f07a5c72c",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/objects/28/2d4f1a1d85c2f458e64823b89cd31fa07ffa91",
+      "bytes": 60,
+      "sha256": "db0a42b813baebd0a77f624c65bb4e3193bebaf199fc97909f2bccfafbaefba1",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/objects/65/d04839fef004aa86891c7fce0c8fc4d4262b41",
+      "bytes": 65,
+      "sha256": "fb4d1d026e776642c0a7c2c7e304816cef7e72c19ecf39e9ba67077559faf618",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/objects/bc/a18d87e58cb07c768261695b8e7852302558fd",
+      "bytes": 1858,
+      "sha256": "32731fcc077c37b4e414b971f718d2f12ccdd9cc3e8542c2d713ae7b2784c50b",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/objects/d5/13e6e1fac1fd0c73d62b226cf4c6871e1adc89",
+      "bytes": 131845,
+      "sha256": "f39143cb8917dd91dde9405a2a720ebd98d4eaf1eb1b21554d75e5936be4aee6",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/objects/c7/0334aea6c218d65b2460146d68d892e84aa2e9",
+      "bytes": 1791,
+      "sha256": "e7d32893f6fc854ab647b5c78aa7f647ce00c9c49fc2627ffc34a470241025c0",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/.git/logs/refs/heads/p1.2-player-kinematics-delivery",
+      "bytes": 188,
+      "sha256": "8732e43b27371cb8d43abf642610fb20a59a9c12acb7fd59190623d145257f44",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/SANAA-002/P1.2-r1/DELIVERY-METADATA.md",
+      "bytes": 649,
+      "sha256": "9c81f5a2b080134c92c90d1efc6254a2a67f601472b19435241c536200786fc7",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/SANAA-002/P1.2-r1/P1.2-SHA256.txt",
+      "bytes": 1366,
+      "sha256": "6d33b0cd66300087d7589b5feda4c6fb2625325f83a9d863c35901e1dd54b78c",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/SANAA-002/P1.2-r1/SANAA-P1.2.patch",
+      "bytes": 20093,
+      "sha256": "db24bdb17273ee3f2fc4c6488cfc5ee5520d55bec524351b7999f27fe591a967",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/SANAA-002/P1.2-r1/sanaa-002-P1.2.zip",
+      "bytes": 15169,
+      "sha256": "bca0597ca09fa171ffde9abcfcaaf7f20eca1df8424b36bd17c837f6e5ff361e",
+      "kind": "binary-reference"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/SANAA-002/P1.3/SANAA-P1.3.patch",
+      "bytes": 26216,
+      "sha256": "d09664a0d63f868ed1fb7f4362a07c0a05b3202f9bc0a83c3b7d080bda52b4f6",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/SANAA-002/P1.3/DELIVERY-METADATA.md",
+      "bytes": 1133,
+      "sha256": "786da7078c617e6cccabe446aa065eec8fde3aaf9b664efaef65e982729a4956",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/SANAA-002/P1.3/P1.3-SHA256.txt",
+      "bytes": 466,
+      "sha256": "791a6072f3900c8593a6364b7f00105037b628e21f65c6a98402dc890dcd1368",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/SANAA-002/P1.2-r1/docs/P1.2-PLAYER-KINEMATICS.md",
+      "bytes": 3046,
+      "sha256": "ead69020968c9226647a8099b5db1b9deb1a31b2814da7e2ec402e84fdcf7491",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/SANAA-002/P1.2-r1/tests/p1.2-player-kinematics-test.mjs",
+      "bytes": 6072,
+      "sha256": "171cb5e8ec14885ed9a36a1e69fa28fe2749761c322425682e4d163f860c79fa",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/SANAA-002/P1.2-r1/dev/js/sanaa-player.js",
+      "bytes": 14695,
+      "sha256": "deabdb29d9aa84022ff62fcfedb434060e522e76362456b9cd0eae8091732f93",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/SANAA-002/P1.3/tests/p1.3-player-camera-follow-test.mjs",
+      "bytes": 9867,
+      "sha256": "25649f405f4d66e4e196809a7613bdfceaeebca43781ea4a55630abd3bad517c",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/SANAA-002/P1.3/docs/P1.3-PLAYER-CAMERA-FOLLOW.md",
+      "bytes": 5436,
+      "sha256": "12f5bf3485dcd4a510c9a0e5b8ab9125b3abde6a90e69407747f13367b4d1b76",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game/SANAA-002/P1.3/dev/js/sanaa-camera.js",
+      "bytes": 9722,
+      "sha256": "d653dc692b84d12ae1ec194ccd542c3e4dc4c868fad458b421db816e95d6e1c5",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/test-tree/dev/index.html",
+      "bytes": 451424,
+      "sha256": "f8ac1074f1b53ed66568db2b088ab5bccedfe07899de6676cfc5da2b6e160115",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/test-tree/tests/p1.2-player-kinematics-test.mjs",
+      "bytes": 6072,
+      "sha256": "171cb5e8ec14885ed9a36a1e69fa28fe2749761c322425682e4d163f860c79fa",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/test-tree/tests/p1.1-player-test.mjs",
+      "bytes": 5616,
+      "sha256": "25e15b2d97a97026a8fb4664585e1fa1ce8d6a9926d01000323e935a1404fbf2",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/test-tree/dev/js/sanaa-player.js",
+      "bytes": 14695,
+      "sha256": "deabdb29d9aa84022ff62fcfedb434060e522e76362456b9cd0eae8091732f93",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "memory/topics/sanaa-life.md",
+      "bytes": 24970,
+      "sha256": "7101f3935138ac94e91a4bb0ce770900705e8183fe64717410f2c9d78431fae0",
+      "kind": "uploaded-text"
+    },
+    {
+      "path": "workspace/goals/sanaa-life/GOAL.md",
+      "bytes": 558,
+      "sha256": "7d334a1c5a5dbc124d4810911b0bcea86d37fcae234d14760812d6e1d04f6a49",
+      "kind": "uploaded-text"
+    }
+  ]
+}

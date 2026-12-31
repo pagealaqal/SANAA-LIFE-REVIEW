@@ -1,0 +1,10 @@
+base branch p1.2-player-kinematics-delivery @ 3bd24b930b32964cc27caa74cdee4ba8bdb4b474
+sanaa-002-P1.2.zip bca0597ca09fa171ffde9abcfcaaf7f20eca1df8424b36bd17c837f6e5ff361e (matches approved)
+dev/js/sanaa-player.js deabdb29d9aa84022ff62fcfedb434060e522e76362456b9cd0eae8091732f93 (matches P1.2-SHA256.txt)
+tests/p1.2-player-kinematics-test.mjs 171cb5e8ec14885ed9a36a1e69fa28fe2749761c322425682e4d163f860c79fa (matches)
+docs/P1.2-PLAYER-KINEMATICS.md ead69020968c9226647a8099b5db1b9deb1a31b2814da7e2ec402e84fdcf7491 (matches)
+SANAA-P1.2.patch db24bdb17273ee3f2fc4c6488cfc5ee5520d55bec524351b7999f27fe591a967 (matches)
+tests/p1.1-player-test.mjs 25e15b2d97a97026a8fb4664585e1fa1ce8d6a9926d01000323e935a1404fbf2 (matches, from p1.1-r4-delivery archive)
+dev/index.html f8ac1074f1b53ed66568db2b088ab5bccedfe07899de6676cfc5da2b6e160115 (matches manifest, from p1.1-r4-delivery archive)
+baseline tests: P1.1 6/6, P1.2 6/6 (reconstructed tree, node --test)
+p1.3-player-camera-follow branch: absent on remote before work

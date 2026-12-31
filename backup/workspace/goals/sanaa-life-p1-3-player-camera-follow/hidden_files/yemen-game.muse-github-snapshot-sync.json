@@ -1,0 +1,17 @@
+[
+  {
+    "owner": "pagealaqal",
+    "repo": "yemen-game",
+    "branch": "p1.3-player-camera-follow",
+    "source_dir": "/home/hatch/workspace/goals/sanaa-life-p1-3-player-camera-follow/hidden_files/yemen-game",
+    "commit_sha": "c8ead6cd930af32fd4b4793721b9f82d835a48fd",
+    "paths": [
+      "SANAA-002/P1.3/DELIVERY-METADATA.md",
+      "SANAA-002/P1.3/P1.3-SHA256.txt",
+      "SANAA-002/P1.3/SANAA-P1.3.patch",
+      "SANAA-002/P1.3/dev/js/sanaa-camera.js",
+      "SANAA-002/P1.3/docs/P1.3-PLAYER-CAMERA-FOLLOW.md",
+      "SANAA-002/P1.3/tests/p1.3-player-camera-follow-test.mjs"
+    ]
+  }
+]
